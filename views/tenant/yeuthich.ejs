@@ -1,0 +1,34 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+
+<div class="container tenant-shell">
+  <%- include('../partials/menu-nguoithue') %>
+  <h1 class="font-display" style="font-size:28px; margin-bottom:24px;">Phòng trọ đã lưu (<%= rooms.length %>)</h1>
+
+  <% if (rooms.length === 0) { %>
+    <div class="panel">Chưa có phòng nào được lưu. <a href="/search" style="color:var(--accent-primary); font-weight:600;">Khám phá phòng trọ</a>.</div>
+  <% } else { %>
+    <div class="room-grid">
+      <% rooms.forEach(room => { %>
+        <article class="room-card">
+          <div class="room-card-img">
+            <img src="<%= room.images[0] %>" alt="<%= room.title %>">
+          </div>
+          <div class="room-card-body">
+            <h3 class="room-card-title"><a href="/rooms/<%= room._id %>"><%= room.title %></a></h3>
+            <div class="room-card-price" style="margin-bottom:12px;"><%= formatVND(room.price) %>/tháng</div>
+            <div style="display:flex; gap:10px;">
+              <a href="/rooms/<%= room._id %>" class="btn btn-primary btn-sm">Xem chi tiết</a>
+              <form action="/tenant/favorites/<%= room._id %>" method="POST">
+                <button type="submit" class="btn btn-outline btn-sm">Bỏ lưu</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/chantrang') %>

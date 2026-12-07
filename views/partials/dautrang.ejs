@@ -1,0 +1,99 @@
+<header class="qn-header">
+  <div class="qn-header-inner">
+    <a href="/" class="qn-brand">
+      <span class="qn-brand-mark">QNRent</span>
+    </a>
+
+    <nav class="qn-nav" aria-label="Điều hướng chính">
+      <a href="/" class="qn-nav-link <%= currentPath === '/' ? 'active' : '' %>">Trang chủ</a>
+      <a href="/search" class="qn-nav-link <%= currentPath === '/search' ? 'active' : '' %>">Tìm phòng trọ</a>
+      <a href="/student-posts" class="qn-nav-link <%= currentPath === '/student-posts' ? 'active' : '' %>">Sinh viên tìm trọ</a>
+      <% if (!currentUser) { %>
+        <a href="/huongdanthue" class="qn-nav-link <%= currentPath === '/huongdanthue' ? 'active' : '' %>">Hướng dẫn thuê</a>
+        <a href="/#chu-tro" class="qn-nav-link">Dành cho chủ trọ</a>
+      <% } else if (currentUser.role === 'nguoithue') { %>
+        <a href="/huongdanthue" class="qn-nav-link <%= currentPath === '/huongdanthue' ? 'active' : '' %>">Hướng dẫn thuê</a>
+        <a href="/messages" class="qn-nav-link <%= currentPath.startsWith('/messages') ? 'active' : '' %>">Tin nhắn<%= (typeof unreadMessages !== 'undefined' && unreadMessages > 0) ? ' (' + unreadMessages + ')' : '' %></a>
+        <a href="/notifications" class="qn-nav-link <%= currentPath === '/notifications' ? 'active' : '' %>">Thông báo<%= unreadNotifications > 0 ? ' (' + unreadNotifications + ')' : '' %></a>
+      <% } else if (currentUser.role === 'chutro') { %>
+        <a href="/landlord/rooms" class="qn-nav-link <%= currentPath.startsWith('/landlord/rooms') ? 'active' : '' %>">Đăng tin cho thuê</a>
+        <a href="/messages" class="qn-nav-link <%= currentPath.startsWith('/messages') ? 'active' : '' %>">Tin nhắn<%= (typeof unreadMessages !== 'undefined' && unreadMessages > 0) ? ' (' + unreadMessages + ')' : '' %></a>
+        <a href="/notifications" class="qn-nav-link <%= currentPath === '/notifications' ? 'active' : '' %>">Thông báo<%= unreadNotifications > 0 ? ' (' + unreadNotifications + ')' : '' %></a>
+      <% } else if (currentUser.role === 'quantri') { %>
+        <a href="/admin" class="qn-nav-link <%= currentPath.startsWith('/admin') ? 'active' : '' %>">Quản trị Hệ thống</a>
+      <% } %>
+    </nav>
+
+    <div class="qn-header-actions">
+      <% if (currentUser) { %>
+        <button type="button" id="qn-account-trigger" class="qn-account-trigger" aria-expanded="false">
+          <span class="qn-avatar">
+            <% if (currentUser.avatar) { %>
+              <img src="<%= currentUser.avatar %>" alt="<%= currentUser.fullName %>">
+            <% } else { %>
+              <%= currentUser.fullName.charAt(0).toUpperCase() %>
+            <% } %>
+          </span>
+          <span>Xin chào, <%= currentUser.fullName %></span>
+        </button>
+
+        <div id="qn-account-dropdown" class="qn-dropdown">
+          <div class="qn-dropdown-head">
+            <span class="qn-avatar">
+              <% if (currentUser.avatar) { %>
+                <img src="<%= currentUser.avatar %>" alt="<%= currentUser.fullName %>">
+              <% } else { %>
+                <%= currentUser.fullName.charAt(0).toUpperCase() %>
+              <% } %>
+            </span>
+            <div style="min-width:0;">
+              <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= currentUser.fullName %></div>
+              <div style="font-size:11px; color:#6B7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= currentUser.email %></div>
+              <div style="font-size:10px; text-transform:uppercase; color:#1D4ED8; font-weight:700; margin-top:2px;">
+                <%= currentUser.role === 'nguoithue' ? 'Người thuê' : currentUser.role === 'chutro' ? 'Chủ trọ' : 'Quản trị viên' %>
+              </div>
+            </div>
+          </div>
+
+          <div class="qn-dropdown-list">
+            <a href="/profile" class="qn-dropdown-item">Hồ sơ cá nhân</a>
+            <% if (currentUser.role === 'nguoithue') { %>
+              <a href="/tenant" class="qn-dropdown-item">Quản lý thuê trọ</a>
+              <a href="/tenant/favorites" class="qn-dropdown-item">Phòng yêu thích</a>
+              <a href="/messages" class="qn-dropdown-item">Tin nhắn</a>
+            <% } else if (currentUser.role === 'chutro') { %>
+              <a href="/landlord" class="qn-dropdown-item">Bảng điều khiển chủ trọ</a>
+              <a href="/landlord/rooms" class="qn-dropdown-item">Quản lý phòng trọ</a>
+              <a href="/messages" class="qn-dropdown-item">Tin nhắn</a>
+            <% } else if (currentUser.role === 'quantri') { %>
+              <a href="/admin" class="qn-dropdown-item">Bảng điều khiển Admin</a>
+              <a href="/admin/users" class="qn-dropdown-item">Quản lý người dùng</a>
+              <a href="/admin/rooms" class="qn-dropdown-item">Kiểm duyệt tin đăng</a>
+            <% } %>
+            <form action="/logout" method="POST" style="margin-top:6px; padding-top:6px; border-top:1px solid #E2DFD7;">
+              <button type="submit" class="qn-btn qn-btn-outline" style="width:100%; min-height:36px; font-size:13px;">Đăng xuất</button>
+            </form>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/login" class="qn-btn qn-btn-outline">Đăng nhập</a>
+        <a href="/register" class="qn-btn qn-btn-primary">Đăng ký</a>
+      <% } %>
+
+      <button type="button" id="qn-mobile-toggle" class="qn-mobile-toggle" aria-expanded="false">Danh mục</button>
+    </div>
+  </div>
+
+  <div id="qn-mobile-drawer" class="qn-mobile-drawer">
+    <a href="/">Trang chủ</a>
+    <a href="/search">Tìm phòng trọ</a>
+    <a href="/student-posts">Sinh viên tìm trọ</a>
+    <% if (currentUser) { %>
+      <a href="/profile">Hồ sơ cá nhân</a>
+      <a href="/<%= currentUser.role %>">Bảng điều khiển</a>
+    <% } else { %>
+      <a href="/login">Đăng nhập</a>
+      <a href="/register">Đăng ký</a>
+    <% } %>
+  </div>
+</header>

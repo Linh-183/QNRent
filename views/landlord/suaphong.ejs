@@ -1,0 +1,97 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+
+<div class="landlord-layout">
+  <%- include('../partials/menu-chutro') %>
+  <main class="landlord-main">
+    <%- include('../partials/thongbaonhanh') %>
+    <div style="margin-bottom:20px;">
+      <a href="/landlord/rooms" style="font-size:13px; color:#1D4ED8; font-weight:600;">Quay lại danh sách phòng</a>
+    </div>
+    <div class="panel" style="max-width:720px;">
+      <h1 class="font-display" style="font-size:26px; margin-bottom:20px;">Chỉnh sửa phòng <%= room.roomCode %></h1>
+      <form action="/landlord/rooms/<%= room._id %>/edit" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label class="form-label">Tiêu đề tin đăng</label>
+          <input type="text" name="title" value="<%= room.title %>" class="form-control" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Mã phòng</label>
+            <input type="text" name="roomCode" value="<%= room.roomCode %>" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trạng thái phòng</label>
+            <select name="status" class="form-control">
+              <option value="available" <%= room.status === 'available' ? 'selected' : '' %>>Còn trống</option>
+              <option value="rented" <%= room.status === 'rented' ? 'selected' : '' %>>Đã thuê</option>
+              <option value="maintenance" <%= room.status === 'maintenance' ? 'selected' : '' %>>Đang sửa chữa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Giá thuê (VNĐ/tháng)</label>
+            <input type="number" name="price" value="<%= room.price %>" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Diện tích (m²)</label>
+            <input type="number" name="area" value="<%= room.area %>" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loại phòng</label>
+            <select name="roomType" class="form-control">
+              <option value="Phòng trọ" <%= room.roomType === 'Phòng trọ' ? 'selected' : '' %>>Phòng trọ</option>
+              <option value="Chung cư mini" <%= room.roomType === 'Chung cư mini' ? 'selected' : '' %>>Chung cư mini</option>
+              <option value="Ký túc xá" <%= room.roomType === 'Ký túc xá' ? 'selected' : '' %>>Ký túc xá</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số người tối đa</label>
+            <input type="number" name="maxOccupants" value="<%= room.maxOccupants %>" class="form-control" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tiện nghi (cách nhau dấu phẩy)</label>
+          <input type="text" name="amenities" value="<%= room.amenities.join(', ') %>" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Thay ảnh mới (tối đa 5 ảnh, để trống nếu giữ ảnh cũ)</label>
+          <input type="file" name="roomImages" multiple accept="image/*" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mô tả chi tiết</label>
+          <textarea name="description" class="form-control" rows="3"><%= room.description %></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="background:#0B192C;">Lưu thay đổi</button>
+        <div class="form-group">
+          <label class="form-label">Lý do thay đổi giá (nếu có đổi giá)</label>
+          <input type="text" name="priceChangeReason" class="form-control" placeholder="VD: Cập nhật nội thất, điều chỉnh theo thị trường...">
+        </div>
+      </form>
+
+      <div style="margin-top:24px; padding-top:16px; border-top:1px solid #E5E7EB;">
+        <h3 style="font-size:15px; font-weight:700; margin-bottom:10px;">Lịch sử thay đổi giá phòng</h3>
+        <p style="font-size:12px; color:#6B7280; margin-bottom:10px;">Giá hiện tại: <strong><%= formatVND(room.price) %></strong></p>
+        <% const hist = (room.priceHistory || []).slice().reverse(); %>
+        <% if (hist.length === 0) { %>
+          <p style="font-size:13px; color:#6B7280;">Chưa có lần thay đổi giá nào được ghi nhận.</p>
+        <% } else { %>
+          <table class="table" style="width:100%; font-size:13px;">
+            <thead><tr><th>Thời điểm</th><th>Giá cũ</th><th>Giá mới</th><th>Lý do</th></tr></thead>
+            <tbody>
+              <% hist.forEach(h => { %>
+                <tr>
+                  <td><%= new Date(h.changedAt).toLocaleString('vi-VN') %></td>
+                  <td><%= formatVND(h.oldPrice) %></td>
+                  <td><strong><%= formatVND(h.newPrice) %></strong></td>
+                  <td><%= h.reason || '—' %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </main>
+</div>
+
+<%- include('../partials/chantrang') %>

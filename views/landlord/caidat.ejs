@@ -1,0 +1,20 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+
+<div class="landlord-layout">
+  <%- include('../partials/menu-chutro') %>
+  <main class="landlord-main">
+    <h1 class="font-display" style="font-size:28px; margin-bottom:24px;">Cài đặt tài khoản Chủ trọ</h1>
+    <div class="panel" style="max-width:520px;">
+      <p><strong>Họ tên:</strong> <%= currentUser.fullName %></p>
+      <p><strong>Email:</strong> <%= currentUser.email %></p>
+      <p><strong>Số điện thoại:</strong> <%= currentUser.phone %></p>
+      <p><strong>Trạng thái xác minh:</strong>
+        <span class="badge <%= currentUser.isVerified ? 'badge-ok' : 'badge-warn' %>">
+          <%= currentUser.isVerified ? 'Đã xác minh' : 'Đang chờ Admin xác minh' %>
+        </span>
+      </p>
+    </div>
+  </main>
+</div>
+<%- include('../partials/chantrang') %>

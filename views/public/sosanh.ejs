@@ -1,0 +1,61 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+
+<main class="container" style="padding:40px 24px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+    <div>
+      <div class="section-kicker">Đối chiếu lựa chọn</div>
+      <h1 class="font-display" style="font-size:28px; color:#0B192C;">So sánh phòng trọ (<%= rooms.length %>)</h1>
+    </div>
+    <a href="/search" class="btn btn-outline btn-sm">Quay lại tìm phòng</a>
+  </div>
+
+  <% if (rooms.length === 0) { %>
+    <div class="panel" style="text-align:center; padding:40px; color:#6B7280;">
+      Chưa có phòng nào được chọn để so sánh. Hãy chọn từ trang <a href="/search" style="color:#1D4ED8; font-weight:600;">Tìm phòng</a>.
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <% rooms.forEach(r => { %>
+              <th><a href="/rooms/<%= r._id %>" style="color:#0B192C;"><%= r.title %></a></th>
+            <% }) %>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Giá thuê</strong></td>
+            <% rooms.forEach(r => { %><td class="font-mono" style="color:#9A4D22; font-weight:700;"><%= formatVND(r.price) %>/tháng</td><% }) %>
+          </tr>
+          <tr>
+            <td><strong>Diện tích</strong></td>
+            <% rooms.forEach(r => { %><td><%= r.area %> m²</td><% }) %>
+          </tr>
+          <tr>
+            <td><strong>Phường / Địa chỉ</strong></td>
+            <% rooms.forEach(r => { %><td>Phường <%= r.ward %> — <%= r.address %></td><% }) %>
+          </tr>
+          <tr>
+            <td><strong>Số người tối đa</strong></td>
+            <% rooms.forEach(r => { %><td><%= r.maxOccupants %> người</td><% }) %>
+          </tr>
+          <tr>
+            <td><strong>Giá điện / nước</strong></td>
+            <% rooms.forEach(r => { %>
+              <td><%= r.property ? formatVND(r.property.electricityPrice) + '/kWh · ' + formatVND(r.property.waterPrice) + '/m³' : 'Theo nhà nước' %></td>
+            <% }) %>
+          </tr>
+          <tr>
+            <td><strong>Tiện nghi</strong></td>
+            <% rooms.forEach(r => { %><td><%= r.amenities.join(', ') %></td><% }) %>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/chantrang') %>

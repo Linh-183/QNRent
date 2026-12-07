@@ -1,0 +1,29 @@
+{
+  "name": "qnrent",
+  "version": "1.0.0",
+  "description": "QNRent - Nền tảng tìm kiếm và quản lý nhà trọ dành cho sinh viên tại Quy Nhơn",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "qnrent",
+    "proptech",
+    "quy-nhon",
+    "ejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "QNRent",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.3.1",
+    "multer": "^2.5.0"
+  }
+}

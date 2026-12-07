@@ -1,0 +1,143 @@
+/* 1. TENANT: Calm Editorial Workspace (Top Sub-nav + Clean Reading Rhythm) */
+.tenant-shell { padding: 32px 0 64px; }
+.tenant-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.tenant-tab {
+  padding: 12px 18px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  transition: all var(--transition);
+}
+.tenant-tab:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.tenant-tab.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+/* 2. LANDLORD: Modern SaaS Operations Console (Left Sidebar + Bento KPIs + Charts) */
+.landlord-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 73px);
+}
+.landlord-sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-hairline);
+  padding: 28px 16px;
+}
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0 12px 12px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+.sidebar-link:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.sidebar-link.active { background: var(--accent-soft); color: var(--accent-primary); }
+.landlord-main { padding: 32px 36px; }
+
+/* 3. ADMIN: High-Contrast Governance Console (Dark Slate Bar + Audit Tables) */
+.admin-bar {
+  background: var(--bg-dark);
+  color: var(--text-inverse);
+  padding: 14px 0;
+}
+.admin-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.admin-nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.admin-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #CBD5E1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+.admin-nav a.active, .admin-nav a:hover {
+  background: var(--bg-dark-elevated);
+  color: #fff;
+}
+.admin-main { padding: 36px 0 64px; }
+
+/* Shared Dashboard Panels & KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+}
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+}
+.panel-title {
+  font-size: 17px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .landlord-layout { grid-template-columns: 1fr; }
+  .landlord-sidebar { border-right: none; border-bottom: 1px solid var(--border-hairline); }
+  .grid-2 { grid-template-columns: 1fr; }
+}

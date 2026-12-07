@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — QNRent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
+  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
+  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background-color: #FAF9F6; color: #111827; }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#111827] antialiased">
+  <%- include('../partials/dautrang') %>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+      <section class="md:col-span-5 rounded-2xl bg-[#0B192C] text-white p-8 lg:p-10 flex flex-col justify-between shadow-lg">
+        <div>
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-[#93C5FD] mb-4">QNRent · Quy Nhơn</span>
+          <h1 class="text-3xl font-extrabold tracking-tight leading-tight mb-4">
+            Chào mừng bạn quay lại QNRent.
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Đăng nhập để quản lý lịch hẹn xem phòng, theo dõi hóa đơn điện nước hoặc đăng tin phòng trọ mới.
+          </p>
+        </div>
+        <div class="mt-10 pt-6 border-t border-white/15 text-xs text-slate-300">
+          Hỗ trợ sinh viên ĐH Quy Nhơn &amp; chủ trọ tại TP. Quy Nhơn.
+        </div>
+      </section>
+
+      <section class="md:col-span-7 rounded-2xl bg-white border border-gray-200 p-8 lg:p-10 shadow-sm flex flex-col justify-center">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-[#0B192C]">Đăng nhập tài khoản</h2>
+          <p class="text-sm text-gray-500 mt-1">Nhập email và mật khẩu của bạn.</p>
+        </div>
+
+        <% if (typeof flash !== 'undefined' && flash) { %>
+          <div class="mb-5 rounded-xl px-4 py-3 text-sm font-medium <%= flash.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-700 border border-green-200' %>">
+            <%= flash.message %>
+          </div>
+        <% } %>
+
+        <form action="/login" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Email *</label>
+            <input type="email" name="email" required placeholder="email@qnrent.vn" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold text-[#0B192C]">Mật khẩu *</label>
+              <a href="/forgot-password" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Quên mật khẩu?</a>
+            </div>
+            <input type="password" name="password" required placeholder="••••••••" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
+          </div>
+
+          <button type="submit" class="w-full min-h-[44px] rounded-xl bg-[#0B192C] text-white font-semibold text-sm hover:bg-[#1D4ED8] active:scale-[0.98] transition-all">
+            Đăng nhập
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-500">
+          Chưa có tài khoản? <a href="/register" class="font-semibold text-[#1D4ED8] hover:underline">Đăng ký ngay</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/header.js"></script>
+</body>
+</html>

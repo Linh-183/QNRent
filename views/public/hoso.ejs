@@ -1,0 +1,43 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+
+<div class="container" style="padding:48px 24px; max-width:620px;">
+  <div class="panel">
+    <div class="section-kicker">Tài khoản cá nhân</div>
+    <h1 class="font-display" style="font-size:28px; margin-bottom:20px;">Trang cá nhân — <%= currentUser.fullName %></h1>
+
+    <div style="margin-bottom:20px; padding:12px 16px; background:var(--bg-elevated); border-radius:var(--radius-sm); font-size:13px;">
+      Vai trò: <strong><%= currentUser.role.toUpperCase() %></strong> |
+      Trạng thái xác minh: <strong><%= currentUser.isVerified ? 'Đã xác minh' : 'Chưa xác minh' %></strong>
+    </div>
+
+    <form action="/profile" method="POST">
+      <div class="form-group">
+        <label class="form-label">Họ và tên</label>
+        <input type="text" name="fullName" value="<%= currentUser.fullName %>" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email đăng nhập</label>
+        <input type="email" value="<%= currentUser.email %>" class="form-control" disabled>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Số điện thoại</label>
+        <input type="text" name="phone" value="<%= currentUser.phone %>" class="form-control">
+      </div>
+      <% if (currentUser.role === 'tenant') { %>
+        <div class="form-group">
+          <label class="form-label">Trường đại học</label>
+          <input type="text" name="university" value="<%= currentUser.university %>" class="form-control">
+        </div>
+      <% } %>
+      <div class="form-group">
+        <label class="form-label">Đổi mật khẩu mới (để trống nếu không đổi)</label>
+        <input type="password" name="newPassword" class="form-control" minlength="6" placeholder="Tối thiểu 6 ký tự">
+      </div>
+      <button type="submit" class="btn btn-primary">Lưu thông tin cá nhân</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/chantrang') %>

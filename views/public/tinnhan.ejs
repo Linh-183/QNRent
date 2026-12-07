@@ -1,0 +1,169 @@
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+
+<main class="container" style="padding:24px 16px; max-width:1100px;">
+  <div style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <div>
+      <div class="section-kicker">Trao đổi trực tiếp</div>
+      <h1 class="font-display" style="font-size:24px; color:#0B192C; margin:0;">Tin nhắn</h1>
+    </div>
+    <span style="font-size:12px; color:#10B981; font-weight:600;">● Tự động cập nhật</span>
+  </div>
+
+  <div style="display:grid; grid-template-columns:minmax(220px, 280px) 1fr; gap:16px; height:70vh; min-height:480px;">
+    <aside class="panel" style="padding:12px; margin:0; overflow-y:auto; display:flex; flex-direction:column;">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#6B7280; margin-bottom:10px; padding:0 4px;">
+        Danh sách liên hệ (<%= contacts.length %>)
+      </div>
+      <% if (contacts.length === 0) { %>
+        <p style="font-size:13px; color:#6B7280; padding:0 4px;">Chưa có người liên hệ.</p>
+      <% } else { %>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <% contacts.forEach(c => { %>
+            <% const isActive = activeContact && activeContact._id.toString() === c._id.toString(); %>
+            <a href="/messages?to=<%= c._id %>"
+               style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; text-decoration:none; border:1px solid <%= isActive ? '#0B192C' : '#E5E7EB' %>; background:<%= isActive ? '#0B192C' : '#FFFFFF' %>; color:<%= isActive ? '#FFFFFF' : '#111827' %>; min-width:0;">
+              <span style="width:34px; height:34px; border-radius:50%; background:<%= isActive ? '#1E3A5F' : '#E5E7EB' %>; color:<%= isActive ? '#FFFFFF' : '#0B192C' %>; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0;">
+                <%= c.fullName.charAt(0).toUpperCase() %>
+              </span>
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= c.fullName %></div>
+                <div style="font-size:11px; opacity:0.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= c.email %></div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </aside>
+
+    <section class="panel" style="padding:0; margin:0; display:flex; flex-direction:column; overflow:hidden;">
+      <% if (!activeContact) { %>
+        <div style="margin:auto; text-align:center; color:#6B7280; padding:24px;">
+          Chọn một liên hệ bên trái để bắt đầu trò chuyện.
+        </div>
+      <% } else { %>
+        <div style="padding:14px 18px; border-bottom:1px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; background:#F9FAFB;">
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:15px; color:#0B192C;"><%= activeContact.fullName %></div>
+            <div style="font-size:12px; color:#6B7280;"><%= activeContact.phone || activeContact.email %></div>
+          </div>
+        </div>
+
+        <div id="chat-box" style="flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:#F3F4F6;">
+          <% if (messages.length === 0) { %>
+            <div id="chat-empty" style="margin:auto; color:#6B7280; font-size:13px;">Chưa có tin nhắn nào. Hãy gửi lời chào!</div>
+          <% } else { %>
+            <% messages.forEach(m => { %>
+              <% const isMe = m.sender.toString() === currentUser._id.toString(); %>
+              <div style="display:flex; justify-content:<%= isMe ? 'flex-end' : 'flex-start' %>;">
+                <div style="max-width:72%; padding:9px 13px; border-radius:14px; font-size:13px; line-height:1.45; background:<%= isMe ? '#0B192C' : '#FFFFFF' %>; color:<%= isMe ? '#FFFFFF' : '#111827' %>; box-shadow:0 1px 2px rgba(0,0,0,0.06); word-break:break-word;">
+                  <div><%= m.content %></div>
+                  <div style="font-size:10px; opacity:0.65; margin-top:4px; text-align:right;">
+                    <%= new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) %>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+
+        <div style="padding:8px 16px; border-top:1px solid #E5E7EB; display:flex; gap:6px; flex-wrap:wrap; background:#F9FAFB;">
+          <button type="button" class="qn-quick-reply" data-msg="Chào bạn, phòng này hiện vẫn còn trống ạ." style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Phòng còn trống</button>
+          <button type="button" class="qn-quick-reply" data-msg="Bạn muốn ghé xem phòng lúc mấy giờ ạ?" style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Hẹn giờ xem</button>
+          <button type="button" class="qn-quick-reply" data-msg="Em muốn đặt lịch xem phòng này trong tuần ạ." style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Xin xem phòng</button>
+        </div>
+        <form id="chat-form" action="/messages" method="POST" style="padding:12px 16px; border-top:1px solid #E5E7EB; display:flex; gap:10px; background:#FFFFFF;">
+          <input type="hidden" name="receiverId" value="<%= activeContact._id %>">
+          <input type="text" id="chat-input" name="content" class="form-control" placeholder="Nhập tin nhắn..." autocomplete="off" required style="flex:1;">
+          <button type="submit" class="btn btn-primary" style="padding:0 20px;">Gửi</button>
+        </form>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<% if (activeContact) { %>
+<script>
+  (function () {
+    const myId = '<%= currentUser._id %>';
+    const targetId = '<%= activeContact._id %>';
+    const chatBox = document.getElementById('chat-box');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    let lastCount = <%= messages.length %>;
+
+    function scrollToBottom() {
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    scrollToBottom();
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function appendMessage(m) {
+      const empty = document.getElementById('chat-empty');
+      if (empty) empty.remove();
+      const isMe = String(m.sender) === myId;
+      const time = new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const wrapper = document.createElement('div');
+      wrapper.style.display = 'flex';
+      wrapper.style.justifyContent = isMe ? 'flex-end' : 'flex-start';
+      wrapper.innerHTML = `
+        <div style="max-width:72%; padding:9px 13px; border-radius:14px; font-size:13px; line-height:1.45; background:${isMe ? '#0B192C' : '#FFFFFF'}; color:${isMe ? '#FFFFFF' : '#111827'}; box-shadow:0 1px 2px rgba(0,0,0,0.06); word-break:break-word;">
+          <div>${escapeHtml(m.content)}</div>
+          <div style="font-size:10px; opacity:0.65; margin-top:4px; text-align:right;">${time}</div>
+        </div>
+      `;
+      chatBox.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    const evtSource = new EventSource('/messages/stream');
+    evtSource.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.message && String(data.message.sender) === targetId) {
+          appendMessage(data.message);
+        }
+      } catch {}
+    };
+
+    document.querySelectorAll('.qn-quick-reply').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chatInput.value = btn.getAttribute('data-msg') || '';
+        chatInput.focus();
+      });
+    });
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const content = chatInput.value.trim();
+      if (!content) return;
+      chatInput.value = '';
+      try {
+        const res = await fetch('/messages/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ receiverId: targetId, content })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.message) appendMessage(data.message);
+        } else {
+          chatInput.value = content;
+          chatForm.submit();
+        }
+      } catch {
+        chatInput.value = content;
+        chatForm.submit();
+      }
+    });
+  })();
+</script>
+<% } %>
+
+<%- include('../partials/chantrang') %>
