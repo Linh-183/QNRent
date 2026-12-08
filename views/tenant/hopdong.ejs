@@ -28,20 +28,25 @@
         <% contracts.forEach(c => { %>
           <tr>
             <td>
-              <strong><%= c.room.roomCode %> — <%= c.room.title %></strong><br>
-              <span style="font-size:12px; color:var(--text-muted);"><%= c.property.name %></span>
+              <strong><%= c.room ? ((c.room.roomCode ? c.room.roomCode + ' — ' : '') + c.room.title) : 'Phòng đã xóa' %></strong><br>
+              <span style="font-size:12px; color:var(--text-muted);"><%= c.property ? c.property.name : '—' %></span>
             </td>
             <td><%= new Date(c.startDate).toLocaleDateString('vi-VN') %> - <%= new Date(c.endDate).toLocaleDateString('vi-VN') %></td>
             <td class="font-mono"><%= formatVND(c.monthlyRent) %></td>
             <td class="font-mono"><%= formatVND(c.deposit) %></td>
-            <td><%= c.landlord.fullName %> (<%= c.landlord.phone %>)</td>
+            <td><%= c.landlord ? (c.landlord.fullName + (c.landlord.phone ? ' (' + c.landlord.phone + ')' : '')) : 'Chủ trọ' %></td>
             <td>
               <span class="badge <%= c.status === 'active' ? 'badge-ok' : 'badge-neutral' %>"><%= c.status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' %></span>
+              <% if (c.tenantSignedAt) { %>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Đã ký: <%= new Date(c.tenantSignedAt).toLocaleDateString('vi-VN') %></div>
+              <% } %>
               <% if (c.status === 'active') { %>
                 <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
-                  <form action="/tenant/contracts/<%= c._id %>/sign" method="POST" data-confirm="Xác nhận đồng ý và ký hợp đồng thuê phòng này?">
-                    <button type="submit" class="btn btn-primary btn-sm">Ký xác nhận</button>
-                  </form>
+                  <% if (!c.tenantSignedAt) { %>
+                    <form action="/tenant/contracts/<%= c._id %>/sign" method="POST" data-confirm="Xác nhận đồng ý và ký hợp đồng thuê phòng này?">
+                      <button type="submit" class="btn btn-primary btn-sm">Ký xác nhận</button>
+                    </form>
+                  <% } %>
                   <form action="/tenant/contracts/<%= c._id %>/renew" method="POST" data-confirm="Gia hạn hợp đồng thêm 6 tháng?">
                     <button type="submit" class="btn btn-outline btn-sm">Gia hạn 6 tháng</button>
                   </form>

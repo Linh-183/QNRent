@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const Room = require('../models/Room');
 const Booking = require('../models/Booking');
@@ -38,8 +39,12 @@ exports.favorites = async (req, res) => {
 };
 
 exports.toggleFavorite = async (req, res) => {
-  const user = await User.findById(req.user._id);
   const roomId = req.params.roomId;
+  if (!mongoose.isValidObjectId(roomId)) {
+    req.session.flash = { type: 'error', message: 'Mã phòng không hợp lệ.' };
+    return res.redirect(req.get('Referer') || '/tenant/favorites');
+  }
+  const user = await User.findById(req.user._id);
   const idx = user.favorites.findIndex(id => id.toString() === roomId);
   if (idx > -1) {
     user.favorites.splice(idx, 1);
@@ -66,6 +71,10 @@ exports.bookings = async (req, res) => {
 };
 
 exports.createBooking = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.roomId)) {
+    req.session.flash = { type: 'error', message: 'Mã phòng không hợp lệ.' };
+    return res.redirect('/search');
+  }
   const room = await Room.findById(req.params.roomId);
   if (!room || room.status !== 'available' || room.approvalStatus !== 'approved') {
     req.session.flash = { type: 'error', message: 'Phòng hiện không khả dụng để đặt lịch hoặc gửi yêu cầu thuê.' };
@@ -123,14 +132,29 @@ exports.invoices = async (req, res) => {
 };
 
 exports.payInvoice = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    req.session.flash = { type: 'error', message: 'Mã hóa đơn không hợp lệ.' };
+    return res.redirect('/tenant/invoices');
+  }
   const update = { status: 'paid', paidAt: new Date() };
   if (req.file) {
     update.receiptImage = '/uploads/' + req.file.filename;
   }
-  await Invoice.findOneAndUpdate(
-    { _id: req.params.id, tenant: req.user._id },
-    update
+  const invoice = await Invoice.findOneAndUpdate(
+    { _id: req.params.id, tenant: req.user._id, status: 'unpaid' },
+    update,
+    { new: true }
   );
+  if (!invoice) {
+    req.session.flash = { type: 'error', message: 'Hóa đơn không tồn tại hoặc đã được thanh toán.' };
+    return res.redirect('/tenant/invoices');
+  }
+  await Notification.create({
+    user: invoice.landlord,
+    title: 'Thanh toán hóa đơn',
+    content: `${req.user.fullName} đã xác nhận thanh toán hóa đơn kỳ ${invoice.month}.`,
+    link: '/landlord/invoices'
+  });
   req.session.flash = { type: 'success', message: 'Đã xác nhận thanh toán và lưu biên lai.' };
   res.redirect('/tenant/invoices');
 };
@@ -150,6 +174,15 @@ exports.maintenance = async (req, res) => {
 
 exports.createMaintenance = async (req, res) => {
   const { roomId, title, description, priority } = req.body;
+  if (!roomId || !mongoose.isValidObjectId(roomId)) {
+    req.session.flash = { type: 'error', message: 'Phòng không hợp lệ.' };
+    return res.redirect('/tenant/maintenance');
+  }
+  const activeContract = await Contract.findOne({ room: roomId, tenant: req.user._id, status: 'active' });
+  if (!activeContract) {
+    req.session.flash = { type: 'error', message: 'Bạn chỉ có thể gửi yêu cầu sửa chữa cho phòng đang thuê.' };
+    return res.redirect('/tenant/maintenance');
+  }
   const room = await Room.findById(roomId);
   if (!room) {
     req.session.flash = { type: 'error', message: 'Phòng không hợp lệ.' };
@@ -168,25 +201,44 @@ exports.createMaintenance = async (req, res) => {
 };
 
 exports.createReview = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.roomId)) {
+    req.session.flash = { type: 'error', message: 'Mã phòng không hợp lệ.' };
+    return res.redirect('/search');
+  }
   const hasRentedOrViewed =
     (await Contract.exists({ room: req.params.roomId, tenant: req.user._id })) ||
-    (await Booking.exists({ room: req.params.roomId, tenant: req.user._id, status: 'approved' }));
+    (await Booking.exists({ room: req.params.roomId, tenant: req.user._id, status: 'confirmed' }));
   if (!hasRentedOrViewed) {
     req.session.flash = { type: 'error', message: 'Chỉ người đã từng xem hoặc thuê phòng mới có thể đánh giá.' };
     return res.redirect(`/rooms/${req.params.roomId}`);
   }
+  const alreadyReviewed = await Review.exists({ room: req.params.roomId, tenant: req.user._id });
+  if (alreadyReviewed) {
+    req.session.flash = { type: 'error', message: 'Bạn đã đánh giá phòng này rồi.' };
+    return res.redirect(`/rooms/${req.params.roomId}`);
+  }
   const { rating, comment } = req.body;
+  const cleanComment = (comment || '').trim();
+  if (!cleanComment) {
+    req.session.flash = { type: 'error', message: 'Vui lòng nhập nội dung đánh giá.' };
+    return res.redirect(`/rooms/${req.params.roomId}`);
+  }
+  const numericRating = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)));
   await Review.create({
     room: req.params.roomId,
     tenant: req.user._id,
-    rating: Number(rating) || 5,
-    comment
+    rating: numericRating,
+    comment: cleanComment
   });
   req.session.flash = { type: 'success', message: 'Cảm ơn bạn đã gửi đánh giá.' };
   res.redirect(`/rooms/${req.params.roomId}`);
 };
 
 exports.createReport = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.roomId)) {
+    req.session.flash = { type: 'error', message: 'Mã phòng không hợp lệ.' };
+    return res.redirect('/search');
+  }
   await Report.create({
     reporter: req.user._id,
     targetRoom: req.params.roomId,
@@ -223,6 +275,10 @@ exports.createStudentPost = async (req, res) => {
 };
 
 exports.closeStudentPost = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    req.session.flash = { type: 'error', message: 'Mã bài đăng không hợp lệ.' };
+    return res.redirect('/student-posts');
+  }
   await StudentPost.findOneAndUpdate(
     { _id: req.params.id, author: req.user._id },
     { status: 'closed' }
@@ -232,6 +288,10 @@ exports.closeStudentPost = async (req, res) => {
 };
 
 exports.cancelBooking = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    req.session.flash = { type: 'error', message: 'Mã lịch hẹn không hợp lệ.' };
+    return res.redirect('/tenant/bookings');
+  }
   await Booking.findOneAndUpdate(
     { _id: req.params.id, tenant: req.user._id, status: 'pending' },
     { status: 'cancelled' }
@@ -240,38 +300,11 @@ exports.cancelBooking = async (req, res) => {
   res.redirect('/tenant/bookings');
 };
 
-exports.reserveRoom = async (req, res) => {
-  const now = new Date();
-  const room = await Room.findOneAndUpdate(
-    {
-      _id: req.params.roomId,
-      status: 'available',
-      approvalStatus: 'approved',
-      $or: [{ reservedBy: null }, { reservedBy: { $exists: false } }, { reservedUntil: { $lt: now } }]
-    },
-    {
-      reservedBy: req.user._id,
-      reservedUntil: new Date(Date.now() + 24 * 60 * 60 * 1000)
-    },
-    { new: true }
-  );
-  if (!room) {
-    req.session.flash = { type: 'error', message: 'Phòng không còn trống hoặc đã có người giữ chỗ.' };
-    return res.redirect(`/rooms/${req.params.roomId}`);
-  }
-
-  await Notification.create({
-    user: room.landlord,
-    title: 'Phòng vừa được giữ chỗ 24h',
-    content: `${req.user.fullName} vừa đặt cọc giữ chỗ 24h cho phòng "${room.title}".`,
-    link: '/landlord/rooms'
-  });
-
-  req.session.flash = { type: 'success', message: 'Đã giữ phòng trong 24 giờ.' };
-  res.redirect(`/rooms/${room._id}`);
-};
-
 exports.signContract = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    req.session.flash = { type: 'error', message: 'Mã hợp đồng không hợp lệ.' };
+    return res.redirect('/tenant/contracts');
+  }
   const contract = await Contract.findOneAndUpdate(
     { _id: req.params.id, tenant: req.user._id, status: 'active' },
     { $set: { tenantSignedAt: new Date() } },
@@ -290,13 +323,21 @@ exports.signContract = async (req, res) => {
 };
 
 exports.renewContract = async (req, res) => {
-  const contract = await Contract.findOne({ _id: req.params.id, tenant: req.user._id, status: 'active' });
-  if (contract) {
-    const newEnd = new Date(contract.endDate);
-    newEnd.setMonth(newEnd.getMonth() + 6);
-    contract.endDate = newEnd;
-    await contract.save();
-    req.session.flash = { type: 'success', message: 'Đã gia hạn hợp đồng thêm 6 tháng.' };
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    req.session.flash = { type: 'error', message: 'Mã hợp đồng không hợp lệ.' };
+    return res.redirect('/tenant/contracts');
   }
+  const contract = await Contract.findOne({ _id: req.params.id, tenant: req.user._id, status: 'active' }).populate('room', 'title roomCode');
+  if (!contract) {
+    req.session.flash = { type: 'error', message: 'Không tìm thấy hợp đồng đang hoạt động.' };
+    return res.redirect('/tenant/contracts');
+  }
+  await Notification.create({
+    user: contract.landlord,
+    title: 'Yêu cầu gia hạn hợp đồng',
+    content: `${req.user.fullName} đề nghị gia hạn hợp đồng phòng "${contract.room?.title || contract.room?.roomCode || ''}" thêm 6 tháng.`,
+    link: '/landlord/contracts'
+  });
+  req.session.flash = { type: 'success', message: 'Đã gửi yêu cầu gia hạn hợp đồng đến chủ trọ.' };
   res.redirect('/tenant/contracts');
 };

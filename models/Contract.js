@@ -11,7 +11,8 @@ const contractSchema = new mongoose.Schema({
   deposit: { type: Number, required: true },
   assets: { type: String, default: 'Giường, tủ, bàn học, chìa khóa phòng' },
   rules: { type: String, default: 'Giữ gìn vệ sinh chung, đóng tiền đúng hạn' },
-  status: { type: String, enum: ['active', 'ended', 'terminated'], default: 'active' }
+  status: { type: String, enum: ['active', 'ended', 'terminated'], default: 'active' },
+  tenantSignedAt: { type: Date }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Contract', contractSchema);

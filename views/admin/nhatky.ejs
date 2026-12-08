@@ -17,8 +17,20 @@
         </tr>
       </thead>
       <tbody>
-  <!-- Thêm dữ liệu EJS tại đây -->
-</tbody>
+        <% if (!logs || logs.length === 0) { %>
+          <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Chưa có nhật ký hoạt động nào.</td></tr>
+        <% } else { %>
+          <% logs.forEach(log => { %>
+            <tr>
+              <td class="font-mono" style="font-size:12px; white-space:nowrap;"><%= log.createdAt ? new Date(log.createdAt).toLocaleString('vi-VN') : '—' %></td>
+              <td><strong><%= log.actorName || 'Hệ thống' %></strong></td>
+              <td><span class="badge badge-neutral"><%= log.role || 'system' %></span></td>
+              <td><%= log.action %></td>
+              <td style="color:var(--text-secondary);"><%= log.target || '—' %></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
     </table>
   </div>
 </main>

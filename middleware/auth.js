@@ -3,7 +3,7 @@ const Notification = require('../models/Notification');
 const Message = require('../models/Message');
 
 function formatVND(amount) {
-  return new Intl.NumberFormat('vi-VN').format(amount || 0) + ' đ';
+  return Math.round(Number(amount) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' VNĐ';
 }
 
 async function attachUser(req, res, next) {

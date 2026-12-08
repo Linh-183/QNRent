@@ -90,7 +90,7 @@
     <a href="/student-posts">Sinh viên tìm trọ</a>
     <% if (currentUser) { %>
       <a href="/profile">Hồ sơ cá nhân</a>
-      <a href="/<%= currentUser.role %>">Bảng điều khiển</a>
+      <a href="<%= currentUser.role === 'chutro' ? '/landlord' : currentUser.role === 'quantri' ? '/admin' : '/tenant' %>">Bảng điều khiển</a>
     <% } else { %>
       <a href="/login">Đăng nhập</a>
       <a href="/register">Đăng ký</a>

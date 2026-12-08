@@ -83,12 +83,22 @@ exports.sendMessage = async (req, res) => {
     req.session.flash = { type: 'error', message: 'Người nhận hoặc nội dung tin nhắn không hợp lệ.' };
     return res.redirect('/messages');
   }
+  if (String(receiverId) === String(req.user._id)) {
+    req.session.flash = { type: 'error', message: 'Không thể gửi tin nhắn cho chính mình.' };
+    return res.redirect('/messages');
+  }
+  const receiverExists = await User.exists({ _id: receiverId, isActive: true });
+  if (!receiverExists) {
+    req.session.flash = { type: 'error', message: 'Người nhận không tồn tại.' };
+    return res.redirect('/messages');
+  }
 
-  await Message.create({
+  const msg = await Message.create({
     sender: req.user._id,
     receiver: receiverId,
     content: content.trim()
   });
+  pushSse(receiverId, { message: msg });
 
   res.redirect(`/messages?to=${receiverId}`);
 };

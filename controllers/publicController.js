@@ -40,11 +40,12 @@ exports.search = async (req, res) => {
   const { q, ward, minPrice, maxPrice, minArea, roomType, maxOccupants, amenity, status, sort, page } = req.query;
   const filter = { approvalStatus: 'approved' };
 
-  if (q) {
+  if (q && q.trim()) {
+    const safeQ = q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     filter.$or = [
-      { title: { $regex: q, $options: 'i' } },
-      { address: { $regex: q, $options: 'i' } },
-      { ward: { $regex: q, $options: 'i' } }
+      { title: { $regex: safeQ, $options: 'i' } },
+      { address: { $regex: safeQ, $options: 'i' } },
+      { ward: { $regex: safeQ, $options: 'i' } }
     ];
   }
   if (ward) filter.ward = ward;
@@ -159,7 +160,11 @@ exports.roomDetail = async (req, res) => {
 };
 
 exports.compareRooms = async (req, res) => {
-  const ids = (req.query.ids || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  const ids = (req.query.ids || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(id => mongoose.isValidObjectId(id))
+    .slice(0, 3);
   const rooms = ids.length > 0
     ? await Room.find({ _id: { $in: ids } }).populate('property landlord', 'name electricityPrice waterPrice fullName').lean()
     : [];
@@ -175,10 +180,10 @@ exports.studentPosts = async (req, res) => {
 
   if (q && q.trim()) {
     const rx = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    filter.$or = [{ title: rx }, { content: rx }, { preferredWard: rx }];
+    filter.$or = [{ title: rx }, { description: rx }, { ward: rx }];
   }
   if (ward && ward !== 'all') {
-    filter.preferredWard = ward;
+    filter.ward = ward;
   }
   if (minBudget || maxBudget) {
     filter.budget = {};
@@ -199,7 +204,7 @@ exports.studentPosts = async (req, res) => {
 
   if (university && university.trim()) {
     const uRx = new RegExp(university.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    allPosts = allPosts.filter(p => uRx.test(p.author?.university || '') || uRx.test(p.content || ''));
+    allPosts = allPosts.filter(p => uRx.test(p.author?.university || '') || uRx.test(p.description || ''));
   }
 
   const totalCount = allPosts.length;
@@ -265,7 +270,7 @@ exports.updateProfile = async (req, res) => {
   } else if (avatar !== undefined) {
     user.avatar = (avatar || '').trim();
   }
-  if (user.role === 'tenant') user.university = (university || '').trim();
+  if (user.role === 'nguoithue') user.university = (university || '').trim();
 
   if (newPassword && newPassword.trim().length > 0) {
     if (newPassword.trim().length < 6) {

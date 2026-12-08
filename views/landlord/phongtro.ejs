@@ -185,6 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <%- include('../partials/dautrang') %>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full flex flex-col gap-gutter-lg">
+        <%- include('../partials/thongbaonhanh') %>
 
         <!-- ĐĂNG TIN & THÊM PHÒNG MỚI -->
         <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -281,12 +282,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <!-- ROOMS TABLE -->
+        <%
+          const allRooms = rooms || [];
+          const rentedCount = allRooms.filter(r => r.status === 'rented').length;
+          const availableCount = allRooms.filter(r => r.status === 'available').length;
+        %>
         <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant overflow-hidden">
           <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
             <div class="flex flex-wrap gap-1.5">
-              <span class="rounded-sm bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm">Tất cả (0)</span>
-              <span class="rounded-sm border border-light-outline-variant bg-light-background px-3 py-1 font-label text-label-sm text-light-on-surface">Đang cho thuê (0)</span>
-              <span class="rounded-sm border border-light-outline-variant bg-light-background px-3 py-1 font-label text-label-sm text-light-on-surface">Còn trống (0)</span>
+              <span class="rounded-sm bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm">Tất cả (<%= allRooms.length %>)</span>
+              <span class="rounded-sm border border-light-outline-variant bg-light-background px-3 py-1 font-label text-label-sm text-light-on-surface">Đang cho thuê (<%= rentedCount %>)</span>
+              <span class="rounded-sm border border-light-outline-variant bg-light-background px-3 py-1 font-label text-label-sm text-light-on-surface">Còn trống (<%= availableCount %>)</span>
             </div>
             <input type="text" placeholder="Tìm mã phòng, tên dãy trọ..." class="rounded border border-light-outline-variant bg-light-background px-3 py-1.5 font-body text-body-md">
           </div>
@@ -298,25 +304,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <th class="px-gutter-lg py-3">Phòng</th>
                   <th class="px-gutter-md py-3">Cơ sở &amp; Diện tích</th>
                   <th class="px-gutter-md py-3">Giá thuê &amp; Điện/Nước</th>
-                  <th class="px-gutter-md py-3">Khách thuê hiện tại</th>
+                  <th class="px-gutter-md py-3">Kiểm duyệt</th>
                   <th class="px-gutter-md py-3">Trạng thái</th>
                   <th class="px-gutter-lg py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
-  <% if (!rooms || rooms.length === 0) { %>
+  <% if (allRooms.length === 0) { %>
     <tr>
       <td colspan="6" class="px-4 py-8 text-center text-sm text-light-on-surface-variant">Chưa có phòng nào được đăng.</td>
     </tr>
   <% } else { %>
-    <% rooms.forEach(r => { %>
+    <% allRooms.forEach(r => { %>
       <tr class="border-t border-light-outline-variant text-sm">
-        <td class="px-4 py-3 font-semibold text-[#0B192C]"><%= r.roomNumber || r.title %></td>
+        <td class="px-4 py-3 font-semibold text-[#0B192C]">
+          <%= r.roomCode || r.title %>
+          <% if (r.roomCode && r.title) { %>
+            <div class="text-xs font-normal text-light-on-surface-variant"><%= r.title %></div>
+          <% } %>
+        </td>
         <td class="px-4 py-3 text-light-on-surface-variant"><%= r.ward || '' %> · <%= r.area || 0 %> m²</td>
         <td class="px-4 py-3 font-mono text-[#1D4ED8]"><%= (r.price || 0).toLocaleString('vi-VN') %>đ</td>
-        <td class="px-4 py-3 text-light-on-surface-variant">—</td>
-        <td class="px-4 py-3"><span class="rounded-sm bg-[#DCFCE7] text-[#14532D] px-2 py-0.5 text-xs font-semibold"><%= r.status === 'rented' ? 'Đang thuê' : 'Còn trống' %></span></td>
-        <td class="px-4 py-3"><a href="/rooms/<%= r._id %>" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Xem</a></td>
+        <td class="px-4 py-3">
+          <span class="rounded-sm px-2 py-0.5 text-xs font-semibold <%= r.approvalStatus === 'approved' ? 'bg-[#DCFCE7] text-[#14532D]' : r.approvalStatus === 'rejected' ? 'bg-[#FFDAD6] text-[#93000A]' : 'bg-[#FEF3C7] text-[#78350F]' %>">
+            <%= r.approvalStatus === 'approved' ? 'Đã duyệt' : r.approvalStatus === 'rejected' ? 'Từ chối' : 'Chờ duyệt' %>
+          </span>
+        </td>
+        <td class="px-4 py-3">
+          <span class="rounded-sm px-2 py-0.5 text-xs font-semibold <%= r.status === 'available' ? 'bg-[#DCFCE7] text-[#14532D]' : r.status === 'hidden' ? 'bg-gray-200 text-gray-700' : 'bg-[#FEF3C7] text-[#78350F]' %>">
+            <%= r.status === 'rented' ? 'Đang thuê' : r.status === 'hidden' ? 'Đang ẩn' : r.status === 'maintenance' ? 'Bảo trì' : 'Còn trống' %>
+          </span>
+        </td>
+        <td class="px-4 py-3 text-right">
+          <div class="inline-flex items-center gap-2 flex-wrap justify-end">
+            <a href="/rooms/<%= r._id %>" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Xem</a>
+            <a href="/landlord/rooms/<%= r._id %>/edit" class="text-xs font-semibold text-[#0B192C] hover:underline">Sửa</a>
+            <% if (r.status !== 'rented') { %>
+              <form action="/landlord/rooms/<%= r._id %>/toggle-status" method="POST" class="inline">
+                <button type="submit" class="text-xs font-semibold text-[#9A4D22] hover:underline"><%= r.status === 'hidden' ? 'Hiện' : 'Ẩn' %></button>
+              </form>
+            <% } %>
+            <form action="/landlord/rooms/<%= r._id %>/delete" method="POST" class="inline" data-confirm="Xóa phòng này?">
+              <button type="submit" class="text-xs font-semibold text-[#BA1A1A] hover:underline">Xóa</button>
+            </form>
+          </div>
+        </td>
       </tr>
     <% }) %>
   <% } %>

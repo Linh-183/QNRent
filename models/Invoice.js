@@ -17,7 +17,8 @@ const invoiceSchema = new mongoose.Schema({
   totalAmount: { type: Number, required: true },
   status: { type: String, enum: ['unpaid', 'paid'], default: 'unpaid' },
   receiptImage: { type: String, default: '' },
-  paidAt: { type: Date }
+  paidAt: { type: Date },
+  dueDate: { type: Date, default: () => new Date(Date.now() + 5 * 24 * 60 * 60 * 1000) }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Invoice', invoiceSchema);

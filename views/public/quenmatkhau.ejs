@@ -35,8 +35,19 @@
           <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Email *</label>
           <input type="email" name="email" required placeholder="email@qnrent.vn" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
         </div>
+        <div class="pt-2 border-t border-gray-100 space-y-3">
+          <p class="text-xs text-gray-500">Bước 2 (sau khi đã gửi email để nhận mã xác thực):</p>
+          <div>
+            <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Mã xác thực (Token)</label>
+            <input type="text" name="token" placeholder="Nhập mã xác thực nếu đã có" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Mật khẩu mới</label>
+            <input type="password" name="newPassword" minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
+          </div>
+        </div>
         <button type="submit" class="w-full min-h-[44px] rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#1D4ED8] active:scale-[0.98] transition-all">
-          Gửi yêu cầu
+          Gửi yêu cầu / Đặt lại mật khẩu
         </button>
       </form>
 

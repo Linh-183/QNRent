@@ -185,10 +185,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <%- include('../partials/dautrang') %>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full flex flex-col gap-gutter-lg">
+        <%- include('../partials/thongbaonhanh') %>
+        <%
+          const allContracts = contracts || [];
+          const activeContracts = allContracts.filter(c => c.status === 'active');
+          const nowMs = Date.now();
+          const in30DaysMs = nowMs + 30 * 24 * 60 * 60 * 1000;
+          const endingSoonCount = activeContracts.filter(c => {
+            const end = c.endDate ? new Date(c.endDate).getTime() : 0;
+            return end >= nowMs && end <= in30DaysMs;
+          }).length;
+        %>
+
+        <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg">
+          <h2 class="font-headline text-title-md text-light-on-surface mb-4">Tạo hợp đồng mới</h2>
+          <form action="/landlord/contracts" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Phòng trống *</span>
+              <select name="roomId" required class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
+                <option value="">Chọn phòng...</option>
+                <% (rooms || []).forEach(r => { %>
+                  <option value="<%= r._id %>" <%= (typeof prefillRoomId !== 'undefined' && String(r._id) === String(prefillRoomId)) ? 'selected' : '' %>><%= r.roomCode ? r.roomCode + ' — ' : '' %><%= r.title %></option>
+                <% }) %>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Khách thuê *</span>
+              <select name="tenantId" required class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
+                <option value="">Chọn sinh viên / người thuê...</option>
+                <% (tenants || []).forEach(t => { %>
+                  <option value="<%= t._id %>" <%= (typeof prefillTenantId !== 'undefined' && String(t._id) === String(prefillTenantId)) ? 'selected' : '' %>><%= t.fullName %> (<%= t.phone || t.email %>)</option>
+                <% }) %>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Ngày bắt đầu *</span>
+              <input type="date" name="startDate" required class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Ngày kết thúc *</span>
+              <input type="date" name="endDate" required class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Giá thuê / tháng (VNĐ)</span>
+              <input type="number" name="monthlyRent" min="0" placeholder="Theo giá phòng" class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 font-mono text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Tiền cọc (VNĐ)</span>
+              <input type="number" name="deposit" min="0" placeholder="Theo giá phòng" class="rounded-xl border border-light-outline-variant bg-light-background px-3 py-2 font-mono text-sm">
+            </label>
+            <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+              <button type="submit" class="min-h-[40px] rounded-xl bg-light-secondary text-light-on-secondary px-5 py-2 font-label text-label-md font-semibold hover:bg-light-primary transition-all">Tạo hợp đồng</button>
+            </div>
+          </form>
+        </section>
+
         <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant overflow-hidden">
           <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between">
-            <h2 class="font-headline text-title-md text-light-on-surface">Danh sách hợp đồng (21 đang hiệu lực · 2 sắp hết hạn)</h2>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Dữ liệu minh họa</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Danh sách hợp đồng (<%= activeContracts.length %> đang hiệu lực · <%= endingSoonCount %> sắp hết hạn)</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant"><%= allContracts.length %> hợp đồng</span>
           </div>
 
           <div class="overflow-x-auto">
@@ -204,24 +259,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody>
-  <% if (!contracts || contracts.length === 0) { %>
-    <tr><td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">Chưa có hợp đồng nào.</td></tr>
+  <% if (allContracts.length === 0) { %>
+    <tr><td colspan="6" class="px-4 py-8 text-center text-sm text-gray-500">Chưa có hợp đồng nào.</td></tr>
   <% } else { %>
-    <% contracts.forEach(c => { %>
+    <% allContracts.forEach(c => { %>
       <tr class="border-t border-light-outline-variant text-sm">
-        <td class="px-4 py-3 font-semibold text-[#0B192C]"><%= c.room ? (c.room.roomCode || c.room.title) : '—' %></td>
-        <td class="px-4 py-3 text-gray-600"><%= c.tenant ? c.tenant.fullName : '—' %></td>
-        <td class="px-4 py-3 font-mono text-[#1D4ED8]"><%= (c.monthlyRent || 0).toLocaleString('vi-VN') %>đ</td>
+        <td class="px-4 py-3 font-semibold text-[#0B192C]">
+          <%= c.room ? ((c.room.roomCode ? c.room.roomCode + ' — ' : '') + c.room.title) : '—' %>
+        </td>
+        <td class="px-4 py-3 text-gray-600">
+          <%= c.tenant ? c.tenant.fullName : '—' %>
+          <% if (c.tenant && c.tenant.phone) { %>
+            <div class="text-xs text-gray-400"><%= c.tenant.phone %></div>
+          <% } %>
+        </td>
+        <td class="px-4 py-3 text-gray-600 whitespace-nowrap">
+          <%= c.startDate ? new Date(c.startDate).toLocaleDateString('vi-VN') : '—' %> - <%= c.endDate ? new Date(c.endDate).toLocaleDateString('vi-VN') : '—' %>
+        </td>
+        <td class="px-4 py-3 font-mono text-[#1D4ED8]">
+          <%= (c.deposit || 0).toLocaleString('vi-VN') %>đ
+          <div class="text-xs text-gray-500">Thuê: <%= (c.monthlyRent || 0).toLocaleString('vi-VN') %>đ/tháng</div>
+        </td>
         <td class="px-4 py-3">
           <span class="rounded-sm px-2 py-0.5 text-xs font-semibold <%= c.status === 'active' ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-gray-100 text-gray-600' %>">
             <%= c.status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' %>
           </span>
         </td>
-        <td class="px-4 py-3">
+        <td class="px-4 py-3 text-right">
           <% if (c.status === 'active') { %>
             <form action="/landlord/contracts/<%= c._id %>/terminate" method="POST">
               <button type="submit" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold">Kết thúc</button>
             </form>
+          <% } else { %>
+            <span class="text-xs text-gray-400">—</span>
           <% } %>
         </td>
       </tr>

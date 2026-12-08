@@ -91,7 +91,7 @@
                   </label>
                   <% if (currentUser.role === 'chutro') { %>
                     <label class="cursor-pointer">
-                      <input type="radio" name="roomType" value="Cho thuê phòng trọ" checked class="peer sr-only">
+                      <input type="radio" name="roomType" value="Phòng trọ" checked class="peer sr-only">
                       <span class="block text-center rounded border border-light-outline-variant bg-light-background px-3 py-2 text-xs font-semibold text-light-on-surface peer-checked:border-light-primary peer-checked:bg-light-primary peer-checked:text-light-on-primary">
                         Cho thuê phòng trọ
                       </span>
@@ -167,8 +167,11 @@
               <label class="flex flex-col gap-1">
                 <span class="text-xs text-light-on-surface-variant">Khu vực Quy Nhơn</span>
                 <select id="feed-area-filter" class="rounded border border-light-outline-variant bg-light-background px-3 py-1.5 text-sm">
-                  <option value="all">Tất cả (Phường Quy Nhơn Nam)</option>
-                  <option value="Phường Quy Nhơn Nam">Phường Quy Nhơn Nam</option>
+                  <option value="all">Tất cả khu vực</option>
+                  <option value="Nguyễn Văn Cừ">Nguyễn Văn Cừ</option>
+                  <option value="Ngô Mây">Ngô Mây</option>
+                  <option value="Ghềnh Ráng">Ghềnh Ráng</option>
+                  <option value="Trung tâm Quy Nhơn">Trung tâm Quy Nhơn</option>
                 </select>
               </label>
               <label class="flex flex-col gap-1">
@@ -207,6 +210,7 @@
   <script src="/js/header.js"></script>
   <script>
     (function () {
+      const currentUserId = <%- JSON.stringify(currentUser ? String(currentUser._id) : '').replace(/</g, '\\u003c') %>;
       const posts = <%- JSON.stringify(posts.map(p => ({
         id: p._id,
         kind: p.roomType || 'Phòng trọ',
@@ -219,7 +223,16 @@
         budgetNum: p.budget || 0,
         phone: p.contactPhone,
         note: p.description
-      }))) %>;
+      }))).replace(/</g, '\\u003c') %>;
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       let activeTab = 'all';
       let activeArea = 'all';
@@ -252,32 +265,33 @@
           <article class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 text-xs font-semibold">${post.kind}</span>
-                <span class="font-mono text-xs text-light-on-surface-variant">${post.date}</span>
+                <span class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 text-xs font-semibold">${escapeHtml(post.kind)}</span>
+                <span class="font-mono text-xs text-light-on-surface-variant">${escapeHtml(post.date)}</span>
               </div>
-              <span class="text-xs font-semibold text-light-primary">${post.school}</span>
+              <span class="text-xs font-semibold text-light-primary">${escapeHtml(post.school)}</span>
             </div>
             <div>
-              <h3 class="font-headline text-lg font-semibold text-light-on-surface">${post.title}</h3>
-              <p class="text-xs font-semibold text-light-on-surface-variant mb-2">${post.author}</p>
-              <p class="text-sm text-light-on-surface">${post.note}</p>
+              <h3 class="font-headline text-lg font-semibold text-light-on-surface">${escapeHtml(post.title)}</h3>
+              <p class="text-xs font-semibold text-light-on-surface-variant mb-2">${escapeHtml(post.author)}</p>
+              <p class="text-sm text-light-on-surface">${escapeHtml(post.note)}</p>
             </div>
             <div class="grid grid-cols-3 gap-3 rounded bg-light-surface-container-low border border-light-outline-variant p-3 text-xs">
               <div>
                 <span class="text-light-on-surface-variant block">Ngân sách</span>
-                <span class="font-mono font-semibold text-light-primary">${Number(post.budgetNum).toLocaleString('vi-VN')} đ/tháng</span>
+                <span class="font-mono font-semibold text-light-primary">${String(Math.round(Number(post.budgetNum) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} VNĐ/tháng</span>
               </div>
               <div>
                 <span class="text-light-on-surface-variant block">Khu vực</span>
-                <span class="font-semibold text-light-on-surface">Phường ${post.area}</span>
+                <span class="font-semibold text-light-on-surface">Phường ${escapeHtml(post.area)}</span>
               </div>
               <div>
                 <span class="text-light-on-surface-variant block">Liên hệ</span>
-                <span class="font-mono font-semibold text-light-on-surface">${post.phone}</span>
+                <span class="font-mono font-semibold text-light-on-surface">${escapeHtml(post.phone)}</span>
               </div>
             </div>
-            <div class="flex justify-end">
-              ${post.authorId ? `<a href="/messages?to=${post.authorId}" class="rounded bg-light-primary text-light-on-primary px-4 py-2 text-xs font-semibold hover:bg-light-primary-container">Nhắn tin kết nối</a>` : ''}
+            <div class="flex justify-end gap-2">
+              ${currentUserId && post.authorId && String(post.authorId) === currentUserId ? `<form action="/student-posts/${encodeURIComponent(post.id)}/close" method="POST"><button type="submit" class="rounded border border-light-outline-variant bg-light-background px-4 py-2 text-xs font-semibold text-light-on-surface hover:border-light-primary">Đóng bài</button></form>` : ''}
+              ${post.authorId ? `<a href="/messages?to=${encodeURIComponent(post.authorId)}" class="rounded bg-light-primary text-light-on-primary px-4 py-2 text-xs font-semibold hover:bg-light-primary-container">Nhắn tin kết nối</a>` : ''}
             </div>
           </article>
         `).join('');

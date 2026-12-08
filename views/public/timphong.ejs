@@ -210,10 +210,18 @@
       <section class="md:col-span-8 xl:col-span-9 space-y-4">
         <!-- Results Header + Active Filter Chips -->
         <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-sm text-gray-600">
               Hiển thị <span id="result-count" class="font-bold text-[#0B192C]"><%= (rooms || []).length %></span> phòng trọ phù hợp
             </p>
+            <input
+              type="text"
+              id="quick-keyword"
+              name="q"
+              value="<%= query.q || '' %>"
+              placeholder="Tìm tên phòng, đường, phường..."
+              class="w-full sm:w-64 rounded-xl border border-gray-300 bg-[#FAF9F6] px-3 py-1.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white"
+            >
           </div>
           <div id="active-chips" class="flex flex-wrap items-center gap-2 mt-3 hidden"></div>
         </div>
@@ -348,7 +356,7 @@
       let maxDist = 99;
 
       function formatVnd(n) {
-        return Number(n).toLocaleString('vi-VN') + 'đ';
+        return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' VNĐ';
       }
 
       function applyFilters() {

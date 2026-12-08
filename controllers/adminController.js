@@ -77,7 +77,7 @@ exports.verifyLandlord = async (req, res) => {
 
 exports.toggleUserActive = async (req, res) => {
   const user = await User.findById(req.params.id);
-  if (user && user.role !== 'admin') {
+  if (user && user.role !== 'quantri') {
     user.isActive = !user.isActive;
     await user.save();
     req.session.flash = { type: 'success', message: `Đã ${user.isActive ? 'mở khóa' : 'khóa'} tài khoản.` };
@@ -136,7 +136,12 @@ exports.reports = async (req, res) => {
 };
 
 exports.updateReportStatus = async (req, res) => {
-  await Report.findByIdAndUpdate(req.params.id, { status: req.body.status });
+  const { status } = req.body;
+  if (!['open', 'resolved', 'dismissed'].includes(status)) {
+    req.session.flash = { type: 'error', message: 'Trạng thái báo cáo không hợp lệ.' };
+    return res.redirect('/admin/reports');
+  }
+  await Report.findByIdAndUpdate(req.params.id, { status });
   req.session.flash = { type: 'success', message: 'Đã xử lý báo cáo vi phạm.' };
   res.redirect('/admin/reports');
 };

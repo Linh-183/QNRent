@@ -7,7 +7,7 @@ const bookingSchema = new mongoose.Schema({
   landlord: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   visitDate: { type: Date },
   message: { type: String, default: '' },
-  status: { type: String, enum: ['pending', 'confirmed', 'rejected', 'completed'], default: 'pending' }
+  status: { type: String, enum: ['pending', 'confirmed', 'rejected', 'completed', 'cancelled'], default: 'pending' }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Booking', bookingSchema);

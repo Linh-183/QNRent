@@ -20,7 +20,7 @@
       </thead>
       <tbody>
         <% if (bookings.length === 0) { %>
-          <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Chưa có lịch hẹn nào.</td></tr>
+          <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có lịch hẹn nào.</td></tr>
         <% } %>
         <% bookings.forEach(b => { %>
           <tr>
@@ -29,8 +29,8 @@
             <td><%= b.visitDate ? new Date(b.visitDate).toLocaleString('vi-VN') : 'Linh hoạt' %></td>
             <td><%= b.landlord.fullName %> (<%= b.landlord.phone %>)</td>
             <td>
-              <span class="badge <%= b.status === 'confirmed' ? 'badge-ok' : b.status === 'rejected' ? 'badge-err' : 'badge-warn' %>">
-                <%= b.status === 'confirmed' ? 'Đã xác nhận' : b.status === 'rejected' ? 'Từ chối / Đã hủy' : 'Chờ duyệt' %>
+              <span class="badge <%= b.status === 'confirmed' ? 'badge-ok' : (b.status === 'rejected' || b.status === 'cancelled') ? 'badge-err' : b.status === 'completed' ? 'badge-neutral' : 'badge-warn' %>">
+                <%= b.status === 'confirmed' ? 'Đã xác nhận' : b.status === 'rejected' ? 'Từ chối' : b.status === 'cancelled' ? 'Đã hủy' : b.status === 'completed' ? 'Hoàn thành' : 'Chờ duyệt' %>
               </span>
             </td>
             <td>

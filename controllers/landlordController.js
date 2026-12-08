@@ -7,6 +7,7 @@ const Maintenance = require('../models/Maintenance');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 const TenantRecord = require('../models/TenantRecord');
+const Setting = require('../models/Setting');
 
 exports.dashboard = async (req, res) => {
   const landlordId = req.user._id;
@@ -104,42 +105,82 @@ exports.rooms = async (req, res) => {
 
 exports.createRoom = async (req, res) => {
   const { propertyId, title, roomCode, roomNumber, price, area, roomType, maxOccupants, amenities, imageUrl, description, ward, address, electricPrice, waterPrice, deposit, distanceToQNU } = req.body;
-  let prop = propertyId ? await Property.findOne({ _id: propertyId, landlord: req.user._id }) : null;
-  if (!prop) {
-    prop = await Property.findOne({ landlord: req.user._id });
-    if (!prop) {
-      prop = await Property.create({
-        landlord: req.user._id,
-        name: 'Nhà trọ ' + (req.user.fullName || 'Quy Nhơn Nam'),
-        ward: ward || 'Phường Quy Nhơn Nam',
-        address: address || 'Phường Quy Nhơn Nam, TP. Quy Nhơn',
-        electricPrice: Number(electricPrice) || 3500,
-        waterPrice: Number(waterPrice) || 15000
-      });
-    }
-  }
-  const uploadedImages = (req.files || []).map(f => '/uploads/' + f.filename);
-  const images = uploadedImages.length > 0
-    ? uploadedImages
-    : (imageUrl ? [imageUrl] : ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80']);
+  const cleanTitle = (title || '').trim();
+  const cleanRoomCode = (roomCode || roomNumber || '').trim();
+  const numPrice = Number(price);
+  const numArea = Number(area);
+  const allowedRoomTypes = ['Phòng trọ', 'Chung cư mini', 'Ký túc xá', 'Nhà nguyên căn', 'Ở ghép'];
+  const cleanRoomType = (roomType || '').trim() || 'Phòng trọ';
 
-  await Room.create({
-    property: prop._id,
-    landlord: req.user._id,
-    title,
-    roomCode: roomCode || roomNumber,
-    ward: ward || prop.ward,
-    address: address || prop.address,
-    price: Number(price),
-    area: Number(area),
-    roomType,
-    maxOccupants: Number(maxOccupants) || 2,
-    amenities: Array.isArray(amenities) ? amenities : (amenities ? amenities.split(',').map(s => s.trim()).filter(Boolean) : []),
-    images,
-    description,
-    approvalStatus: 'pending'
-  });
-  req.session.flash = { type: 'success', message: 'Đã tạo phòng mới và gửi chờ duyệt.' };
+  if (!cleanTitle || !cleanRoomCode || !Number.isFinite(numPrice) || numPrice <= 0 || !Number.isFinite(numArea) || numArea <= 0) {
+    req.session.flash = { type: 'error', message: 'Vui lòng nhập đầy đủ tiêu đề, mã phòng, giá thuê (> 0) và diện tích (> 0).' };
+    return res.redirect('/landlord/rooms');
+  }
+  if (!allowedRoomTypes.includes(cleanRoomType)) {
+    req.session.flash = { type: 'error', message: 'Loại phòng không hợp lệ.' };
+    return res.redirect('/landlord/rooms');
+  }
+
+  try {
+    let prop = propertyId ? await Property.findOne({ _id: propertyId, landlord: req.user._id }) : null;
+    if (!prop) {
+      prop = await Property.findOne({ landlord: req.user._id });
+      if (!prop) {
+        prop = await Property.create({
+          landlord: req.user._id,
+          name: 'Nhà trọ ' + (req.user.fullName || 'Quy Nhơn Nam'),
+          ward: (ward || '').trim() || 'Phường Quy Nhơn Nam',
+          address: (address || '').trim() || 'Phường Quy Nhơn Nam, TP. Quy Nhơn',
+          electricityPrice: Number(electricPrice) || 3500,
+          waterPrice: Number(waterPrice) || 15000
+        });
+      }
+    }
+    const uploadedImages = (req.files || []).map(f => '/uploads/' + f.filename);
+    const images = uploadedImages.length > 0
+      ? uploadedImages
+      : (imageUrl ? [imageUrl] : ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80']);
+
+    const setting = await Setting.findOne({ key: 'global' }).lean();
+    const requireManualApproval = setting ? setting.requireManualApproval !== false : true;
+    const approvalStatus = requireManualApproval ? 'pending' : 'approved';
+
+    const createdRoom = await Room.create({
+      property: prop._id,
+      landlord: req.user._id,
+      title: cleanTitle,
+      roomCode: cleanRoomCode,
+      ward: (ward || '').trim() || prop.ward,
+      address: (address || '').trim() || prop.address,
+      price: numPrice,
+      area: numArea,
+      roomType: cleanRoomType,
+      maxOccupants: Number(maxOccupants) || 2,
+      amenities: Array.isArray(amenities) ? amenities : (amenities ? amenities.split(',').map(s => s.trim()).filter(Boolean) : []),
+      images,
+      description: description || '',
+      approvalStatus
+    });
+    if (approvalStatus === 'pending') {
+      const admins = await User.find({ role: 'quantri', isActive: true }).select('_id').lean();
+      if (admins.length > 0) {
+        await Notification.insertMany(
+          admins.map(a => ({
+            user: a._id,
+            title: 'Tin đăng phòng mới chờ duyệt',
+            content: `${req.user.fullName || 'Chủ trọ'} vừa đăng phòng "${createdRoom.title}" (${createdRoom.roomCode}) chờ duyệt.`,
+            link: '/admin/rooms'
+          }))
+        );
+      }
+    }
+    req.session.flash = {
+      type: 'success',
+      message: requireManualApproval ? 'Đã tạo phòng mới và gửi chờ duyệt.' : 'Đã tạo phòng mới và tự động duyệt.'
+    };
+  } catch (err) {
+    req.session.flash = { type: 'error', message: err.message || 'Không thể tạo phòng. Vui lòng kiểm tra lại thông tin.' };
+  }
   res.redirect('/landlord/rooms');
 };
 
@@ -157,14 +198,17 @@ exports.bookings = async (req, res) => {
 
 exports.updateBookingStatus = async (req, res) => {
   const { status } = req.body;
+  if (!['confirmed', 'rejected', 'completed'].includes(status)) {
+    req.session.flash = { type: 'error', message: 'Trạng thái cập nhật không hợp lệ.' };
+    return res.redirect('/landlord/bookings');
+  }
   const booking = await Booking.findOneAndUpdate(
     { _id: req.params.id, landlord: req.user._id },
     { status },
     { new: true }
   );
   if (booking) {
-    if (status === 'approved' && booking.type === 'rental') {
-      await Room.findByIdAndUpdate(booking.room, { status: 'rented' });
+    if (status === 'confirmed' && booking.type === 'rental') {
       await Booking.updateMany(
         { room: booking.room, _id: { $ne: booking._id }, type: 'rental', status: 'pending' },
         { status: 'rejected' }
@@ -185,13 +229,15 @@ exports.contracts = async (req, res) => {
   const [contracts, rooms, tenants] = await Promise.all([
     Contract.find({ landlord: req.user._id }).populate('room tenant', 'title roomCode fullName phone').sort({ createdAt: -1 }).lean(),
     Room.find({ landlord: req.user._id, status: 'available' }).lean(),
-    User.find({ role: 'tenant' }).select('fullName email phone').lean()
+    User.find({ role: 'nguoithue', isActive: true }).select('fullName email phone').lean()
   ]);
   res.render('landlord/hopdong', {
     title: 'Hợp đồng & Người thuê — QNRent',
     contracts,
     rooms,
-    tenants
+    tenants,
+    prefillRoomId: req.query.roomId || '',
+    prefillTenantId: req.query.tenantId || ''
   });
 };
 
@@ -270,9 +316,22 @@ exports.createInvoice = async (req, res) => {
     req.session.flash = { type: 'error', message: 'Hợp đồng không hợp lệ.' };
     return res.redirect('/landlord/invoices');
   }
+  const oElec = Number(oldElec);
+  const nElec = Number(newElec);
+  const oWater = Number(oldWater);
+  const nWater = Number(newWater);
+  if (Number.isNaN(oElec) || Number.isNaN(nElec) || Number.isNaN(oWater) || Number.isNaN(nWater) || nElec < oElec || nWater < oWater) {
+    req.session.flash = { type: 'error', message: 'Chỉ số điện/nước mới phải lớn hơn hoặc bằng chỉ số cũ.' };
+    return res.redirect('/landlord/invoices');
+  }
+  const existingInvoice = await Invoice.exists({ contract: contract._id, month });
+  if (existingInvoice) {
+    req.session.flash = { type: 'error', message: `Hóa đơn kỳ ${month} cho hợp đồng này đã tồn tại.` };
+    return res.redirect('/landlord/invoices');
+  }
   const prop = contract.property;
-  const elecUsed = Math.max(0, Number(newElec) - Number(oldElec));
-  const waterUsed = Math.max(0, Number(newWater) - Number(oldWater));
+  const elecUsed = nElec - oElec;
+  const waterUsed = nWater - oWater;
   const elecCost = elecUsed * (prop.electricityPrice || 3500);
   const waterCost = waterUsed * (prop.waterPrice || 15000);
   const serviceCost = (prop.internetPrice || 0) + (prop.trashPrice || 0);
@@ -284,15 +343,16 @@ exports.createInvoice = async (req, res) => {
     tenant: contract.tenant,
     landlord: req.user._id,
     month,
-    oldElec: Number(oldElec),
-    newElec: Number(newElec),
+    oldElec: oElec,
+    newElec: nElec,
     elecCost,
-    oldWater: Number(oldWater),
-    newWater: Number(newWater),
+    oldWater: oWater,
+    newWater: nWater,
     waterCost,
     serviceCost,
     roomRent: contract.monthlyRent,
-    totalAmount
+    totalAmount,
+    dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000)
   });
   await Notification.create({
     user: contract.tenant,
@@ -346,6 +406,11 @@ exports.settings = (req, res) => {
 };
 
 exports.deleteRoom = async (req, res) => {
+  const activeContract = await Contract.exists({ room: req.params.id, landlord: req.user._id, status: 'active' });
+  if (activeContract) {
+    req.session.flash = { type: 'error', message: 'Không thể xóa phòng đang có hợp đồng hiệu lực.' };
+    return res.redirect('/landlord/rooms');
+  }
   await Room.findOneAndDelete({ _id: req.params.id, landlord: req.user._id });
   req.session.flash = { type: 'success', message: 'Đã xóa phòng khỏi danh sách.' };
   res.redirect('/landlord/rooms');
@@ -450,9 +515,19 @@ exports.exportInvoicesCSV = async (req, res) => {
     .sort({ createdAt: -1 })
     .lean();
 
+  const escapeCsvCell = (val) => {
+    let s = String(val ?? '');
+    if (/^[=+\-@]/.test(s)) {
+      s = "'" + s;
+    }
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+
   const header = 'Ky,Phong,NguoiThue,TienPhong,TienDien,TienNuoc,DichVu,TongCong,TrangThai\n';
   const rows = invoices.map(i =>
-    [i.month, i.room?.roomCode || '', i.tenant?.fullName || '', i.roomRent, i.elecCost, i.waterCost, i.serviceCost, i.totalAmount, i.status].join(',')
+    [i.month, i.room?.roomCode || '', i.tenant?.fullName || '', i.roomRent, i.elecCost, i.waterCost, i.serviceCost, i.totalAmount, i.status]
+      .map(escapeCsvCell)
+      .join(',')
   ).join('\n');
 
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -534,14 +609,24 @@ exports.profile = (req, res) => res.render('landlord/hoso', { title: 'Hồ sơ c
 
 exports.toggleRoomStatus = async (req, res) => {
   const room = await Room.findOne({ _id: req.params.id, landlord: req.user._id });
-  if (room) {
-    room.status = room.status === 'available' ? 'hidden' : 'available';
-    await room.save();
-    req.session.flash = {
-      type: 'success',
-      message: room.status === 'available' ? 'Đã mở lại phòng cho thuê.' : 'Đã đóng/ẩn phòng.'
-    };
+  if (!room) {
+    req.session.flash = { type: 'error', message: 'Không tìm thấy phòng.' };
+    return res.redirect('/landlord/rooms');
   }
+  if (room.status === 'rented') {
+    req.session.flash = { type: 'error', message: 'Phòng đang có người thuê, không thể ẩn/mở lại.' };
+    return res.redirect('/landlord/rooms');
+  }
+  if (!['available', 'hidden'].includes(room.status)) {
+    req.session.flash = { type: 'error', message: 'Chỉ có thể chuyển đổi trạng thái giữa còn trống và tạm ẩn.' };
+    return res.redirect('/landlord/rooms');
+  }
+  room.status = room.status === 'available' ? 'hidden' : 'available';
+  await room.save();
+  req.session.flash = {
+    type: 'success',
+    message: room.status === 'available' ? 'Đã mở lại phòng cho thuê.' : 'Đã đóng/ẩn phòng.'
+  };
   res.redirect('/landlord/rooms');
 };
 
