@@ -1,35 +1,17 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Không tìm thấy trang — QNRent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <style>
-    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background-color: #FAF9F6; color: #111827; }
-  </style>
-</head>
-<body class="bg-[#FAF9F6] text-[#111827] antialiased min-h-screen flex flex-col">
-  <%- include('../partials/dautrang') %>
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-  <main class="flex-1 flex items-center justify-center px-4 py-16">
-    <div class="max-w-lg w-full rounded-2xl bg-white border border-gray-200 p-8 sm:p-10 text-center shadow-sm">
-      <span class="inline-block font-mono text-xs uppercase tracking-widest text-[#9A4D22] bg-[#F5EAE2] px-3 py-1 rounded-full mb-4">Lỗi 404</span>
-      <h1 class="text-4xl font-extrabold text-[#0B192C] tracking-tight mb-2">Không tìm thấy trang</h1>
-      <p class="text-sm text-gray-500 mb-6">Đường dẫn bạn truy cập không tồn tại hoặc đã được chuyển sang địa chỉ mới.</p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="/" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#1D4ED8] transition-all">Về trang chủ</a>
-        <a href="/search" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl border border-gray-300 bg-[#FAF9F6] text-[#0B192C] text-sm font-semibold hover:border-[#0B192C] transition-all">Tìm phòng trọ</a>
-      </div>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E] flex items-center justify-center px-4 py-16">
+  <div class="max-w-lg w-full rounded-md bg-white border border-[#D5E0E8] p-8 sm:p-10 text-center shadow-sm">
+    <span class="inline-block font-mono text-xs uppercase tracking-widest text-[#E05A2B] bg-[#FFF1EB] px-3 py-1 rounded mb-4 font-semibold">Lỗi 404</span>
+    <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#0F232E] tracking-tight mb-2">Không tìm thấy trang</h1>
+    <p class="text-sm text-[#475D6B] mb-6">Đường dẫn bạn truy cập không tồn tại hoặc đã được chuyển sang địa chỉ mới.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="/" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition-all">Về trang chủ</a>
+      <a href="/search" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-md border border-[#D5E0E8] bg-[#F4F7F9] text-[#0E4D64] text-sm font-semibold hover:border-[#0284C7] transition-all">Tìm phòng trọ</a>
     </div>
-  </main>
+  </div>
+</main>
 
-  <script src="/js/header.js"></script>
-</body>
-</html>
+<%- include('../partials/chantrang') %>

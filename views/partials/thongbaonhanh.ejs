@@ -1,7 +1,7 @@
 <% if (flash) { %>
-  <div id="qn-flash-toast" style="position:fixed;top:76px;right:20px;z-index:9999;max-width:360px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(11,25,44,0.14);border:1px solid <%= flash.type === 'error' ? '#FECACA' : '#BBF7D0' %>;background:<%= flash.type === 'error' ? '#FEF2F2' : '#F0FDF4' %>;color:<%= flash.type === 'error' ? '#991B1B' : '#166534' %>;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+  <div id="qn-flash-toast" role="status" aria-live="polite" style="position:fixed;top:76px;right:20px;z-index:9999;max-width:380px;padding:12px 16px;border-radius:6px;font-size:14px;font-weight:600;box-shadow:0 12px 24px -8px rgba(15,35,46,0.18);border:1px solid <%= flash.type === 'error' ? '#FCA5A5' : '#86EFAC' %>;background:<%= flash.type === 'error' ? 'var(--status-err-bg, #FEE2E2)' : 'var(--status-ok-bg, #DCFCE7)' %>;color:<%= flash.type === 'error' ? 'var(--status-err, #DC2626)' : 'var(--status-ok, #15803D)' %>;display:flex;align-items:center;justify-content:space-between;gap:12px;">
     <span><%= flash.message %></span>
-    <button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;font-size:16px;line-height:1;color:inherit;opacity:0.7;">&times;</button>
+    <button type="button" aria-label="Đóng thông báo" onclick="this.parentElement.remove()" style="min-width:44px;min-height:44px;margin:-8px -8px -8px 0;background:none;border:none;cursor:pointer;font-size:18px;line-height:1;color:inherit;opacity:0.8;">&times;</button>
   </div>
   <script>setTimeout(() => { const el = document.getElementById('qn-flash-toast'); if (el) el.remove(); }, 3500);</script>
 <% } %>

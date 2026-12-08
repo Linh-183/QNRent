@@ -1,261 +1,348 @@
 <%- include('../partials/thehead') %>
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-<div class="container" style="padding:40px 24px;">
-  <div style="margin-bottom:20px;">
-    <a href="/search" style="font-size:13px; color:var(--accent-primary); font-weight:600;">Quay lại danh sách tìm kiếm</a>
-  </div>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E] py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <a href="/search" class="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-semibold text-[#0284C7] hover:underline">
+        ← Quay lại danh sách tìm kiếm
+      </a>
+      <span class="font-mono text-xs font-semibold text-[#475D6B] bg-white border border-[#D5E0E8] px-3 py-1 rounded">
+        Mã phòng: <%= room.roomCode %>
+      </span>
+    </div>
 
-  <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:32px; align-items:start;">
-    <div>
-      <div style="border-radius:var(--radius-md); overflow:hidden; margin-bottom:16px; height:400px;">
-        <img src="<%= room.images[0] %>" alt="<%= room.title %>" class="room-gallery-img" style="width:100%; height:100%; object-fit:cover;">
-      </div>
-      <% if (room.images.length > 1) { %>
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:28px;">
-          <% room.images.slice(1).forEach(img => { %>
-            <img src="<%= img %>" alt="<%= room.title %>" class="room-gallery-img" style="height:120px; width:100%; object-fit:cover; border-radius:var(--radius-sm);">
-          <% }) %>
-        </div>
-      <% } %>
-
-      <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="badge <%= room.status === 'available' ? 'badge-ok' : room.status === 'maintenance' ? 'badge-err' : 'badge-warn' %>">
-            <%= room.status === 'available' ? 'Còn trống' : room.status === 'maintenance' ? 'Đang bảo trì' : 'Đã thuê' %>
-          </span>
-          <span style="font-size:13px; color:var(--text-muted);">Mã phòng: <%= room.roomCode %></span>
-        </div>
-        <h1 class="font-display" style="font-size:30px; margin-bottom:8px;"><%= room.title %></h1>
-        <p style="color:var(--text-secondary); margin:0 0 20px;"><%= room.address %></p>
-
-        <h3 style="font-size:16px; margin-bottom:8px;">Mô tả chi tiết</h3>
-        <p style="color:var(--text-secondary); margin:0 0 24px;"><%= room.description %></p>
-
-        <h3 style="font-size:16px; margin-bottom:12px;">Tiện nghi có sẵn</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;">
-          <% room.amenities.forEach(a => { %>
-            <span class="badge badge-neutral"><%= a %></span>
-          <% }) %>
-        </div>
-
-        <% if (room.property) { %>
-          <h3 style="font-size:16px; margin-bottom:12px;">Chi phí điện, nước &amp; dịch vụ</h3>
-          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; font-size:14px;">
-            <div>Điện: <strong class="font-mono"><%= formatVND(room.property.electricityPrice) %>/kWh</strong></div>
-            <div>Nước: <strong class="font-mono"><%= formatVND(room.property.waterPrice) %>/m³</strong></div>
-            <div>Internet: <strong class="font-mono"><%= formatVND(room.property.internetPrice) %>/tháng</strong></div>
-            <div>Rác &amp; Vệ sinh: <strong class="font-mono"><%= formatVND(room.property.trashPrice) %>/tháng</strong></div>
+    <div class="room-detail-grid">
+      <!-- LEFT COLUMN -->
+      <div class="space-y-6">
+        <!-- Gallery -->
+        <div class="bg-white border border-[#D5E0E8] rounded-md p-3 shadow-sm">
+          <div class="rounded-md overflow-hidden bg-[#EAF0F4] h-[340px] sm:h-[420px]">
+            <img src="<%= room.images[0] %>" alt="<%= room.title %>" class="room-gallery-img w-full h-full object-cover">
           </div>
-        <% } %>
-      </div>
-
-      <div class="panel">
-        <h3 class="panel-title">Đánh giá từ sinh viên (<%= reviews.length %>)</h3>
-        <% reviews.forEach(rev => { %>
-          <div style="padding:12px 0; border-bottom:1px solid var(--border-hairline);">
-            <div style="display:flex; justify-content:space-between; font-size:13px;">
-              <strong><%= rev.tenant ? rev.tenant.fullName : 'Sinh viên' %></strong>
-              <span style="color:var(--accent-warm); font-weight:700;"><%= rev.rating %>/5 điểm</span>
+          <% if (room.images.length > 1) { %>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-3">
+              <% room.images.slice(1).forEach(img => { %>
+                <img src="<%= img %>" alt="<%= room.title %>" class="room-gallery-img h-24 sm:h-28 w-full object-cover rounded border border-[#D5E0E8]">
+              <% }) %>
             </div>
-            <p style="margin:6px 0 0; font-size:14px; color:var(--text-secondary);"><%= rev.comment %></p>
-          </div>
-        <% }) %>
+          <% } %>
+        </div>
 
-        <% if (currentUser && currentUser.role === 'nguoithue') { %>
-          <form action="/tenant/reviews/<%= room._id %>" method="POST" style="margin-top:20px;">
-            <div class="form-group">
-              <label class="form-label">Gửi đánh giá của bạn</label>
-              <select name="rating" class="form-control" style="margin-bottom:8px;">
+        <!-- Room Details -->
+        <section class="bg-white border border-[#D5E0E8] rounded-md p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center rounded px-3 py-1 text-xs font-bold <%= room.status === 'available' ? 'bg-[#DCFCE7] text-[#15803D]' : room.status === 'maintenance' ? 'bg-[#FFDAD6] text-[#BA1A1A]' : 'bg-[#FFF1EB] text-[#E05A2B]' %>">
+              <%= room.status === 'available' ? 'Còn trống' : room.status === 'maintenance' ? 'Đang bảo trì' : 'Đã thuê' %>
+            </span>
+            <% if (room.ward) { %>
+              <span class="text-xs font-semibold text-[#0E4D64] bg-[#E0F2FE] px-3 py-1 rounded">Phường <%= room.ward %></span>
+            <% } %>
+          </div>
+
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#0F232E] leading-tight"><%= room.title %></h1>
+            <p class="text-sm text-[#475D6B] mt-1.5"><%= room.address %></p>
+          </div>
+
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <h2 class="text-base font-bold text-[#0F232E] mb-2">Mô tả chi tiết</h2>
+            <p class="text-sm text-[#475D6B] leading-relaxed whitespace-pre-line"><%= room.description %></p>
+          </div>
+
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <h2 class="text-base font-bold text-[#0F232E] mb-3">Tiện nghi có sẵn</h2>
+            <div class="flex flex-wrap gap-2">
+              <% (room.amenities || []).forEach(a => { %>
+                <span class="px-3 py-1 rounded bg-[#F4F7F9] border border-[#D5E0E8] text-xs font-semibold text-[#0F232E]"><%= a %></span>
+              <% }) %>
+            </div>
+          </div>
+
+          <% if (room.property) { %>
+            <div class="pt-4 border-t border-[#D5E0E8]">
+              <h2 class="text-base font-bold text-[#0F232E] mb-3">Chi phí điện, nước &amp; dịch vụ</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3.5 flex items-center justify-between">
+                  <span class="text-[#475D6B]">Điện</span>
+                  <strong class="font-mono text-[#0F232E]"><%= formatVND(room.property.electricityPrice) %>/kWh</strong>
+                </div>
+                <div class="rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3.5 flex items-center justify-between">
+                  <span class="text-[#475D6B]">Nước</span>
+                  <strong class="font-mono text-[#0F232E]"><%= formatVND(room.property.waterPrice) %>/m³</strong>
+                </div>
+                <div class="rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3.5 flex items-center justify-between">
+                  <span class="text-[#475D6B]">Internet</span>
+                  <strong class="font-mono text-[#0F232E]"><%= formatVND(room.property.internetPrice) %>/tháng</strong>
+                </div>
+                <div class="rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3.5 flex items-center justify-between">
+                  <span class="text-[#475D6B]">Rác &amp; Vệ sinh</span>
+                  <strong class="font-mono text-[#0F232E]"><%= formatVND(room.property.trashPrice) %>/tháng</strong>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </section>
+
+        <!-- Reviews -->
+        <section class="bg-white border border-[#D5E0E8] rounded-md p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-[#0F232E]">Đánh giá từ sinh viên (<%= reviews.length %>)</h2>
+          <% if (reviews.length === 0) { %>
+            <p class="text-sm text-[#64748B]">Chưa có đánh giá nào cho phòng này.</p>
+          <% } else { %>
+            <div class="divide-y divide-[#D5E0E8]">
+              <% reviews.forEach(rev => { %>
+                <div class="py-3.5 first:pt-0 last:pb-0">
+                  <div class="flex items-center justify-between text-sm">
+                    <strong class="text-[#0F232E]"><%= rev.tenant ? rev.tenant.fullName : 'Sinh viên' %></strong>
+                    <span class="font-mono text-xs font-bold text-[#E05A2B] bg-[#FFF1EB] px-2.5 py-0.5 rounded"><%= rev.rating %>/5 ★</span>
+                  </div>
+                  <p class="mt-1.5 text-sm text-[#475D6B]"><%= rev.comment %></p>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+
+          <% if (currentUser && currentUser.role === 'nguoithue') { %>
+            <form action="/tenant/reviews/<%= room._id %>" method="POST" class="pt-4 border-t border-[#D5E0E8] space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#475D6B]">Gửi đánh giá của bạn</label>
+              <select name="rating" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
                 <option value="5">5 điểm — Rất hài lòng</option>
                 <option value="4">4 điểm — Tốt</option>
                 <option value="3">3 điểm — Bình thường</option>
               </select>
-              <textarea name="comment" class="form-control" rows="2" placeholder="Chia sẻ trải nghiệm thực tế..." required></textarea>
+              <textarea name="comment" class="w-full rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white" rows="2" placeholder="Chia sẻ trải nghiệm thực tế..." required></textarea>
+              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-md border border-[#D5E0E8] bg-white text-sm font-semibold text-[#0E4D64] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">
+                Gửi đánh giá
+              </button>
+            </form>
+          <% } %>
+        </section>
+
+        <!-- Public Q&A -->
+        <section class="bg-white border border-[#D5E0E8] rounded-md p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-[#0F232E]">Hỏi đáp công khai (<%= (room.questions && room.questions.length) || 0 %>)</h2>
+          <% if (room.questions && room.questions.length > 0) { %>
+            <div class="divide-y divide-[#D5E0E8]">
+              <% room.questions.forEach(q => { %>
+                <div class="py-3.5 first:pt-0 last:pb-0">
+                  <div class="flex items-center justify-between text-xs">
+                    <strong class="text-sm text-[#0F232E]"><%= q.authorName || 'Người dùng' %></strong>
+                    <span class="font-mono text-[#64748B]"><%= q.createdAt ? new Date(q.createdAt).toLocaleDateString('vi-VN') : '' %></span>
+                  </div>
+                  <p class="mt-1 text-sm text-[#475D6B]"><%= q.content %></p>
+                </div>
+              <% }) %>
             </div>
-            <button type="submit" class="btn btn-outline btn-sm">Gửi đánh giá</button>
-          </form>
-        <% } %>
+          <% } else { %>
+            <p class="text-sm text-[#64748B]">Chưa có câu hỏi nào. Hãy đặt câu hỏi cho chủ trọ!</p>
+          <% } %>
+
+          <% if (currentUser) { %>
+            <form action="/rooms/<%= room._id %>/qa" method="POST" class="pt-4 border-t border-[#D5E0E8] space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#475D6B]">Đặt câu hỏi công khai</label>
+              <textarea name="question" class="w-full rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white" rows="2" placeholder="Hỏi thêm về giờ giấc, tiền cọc, chỗ để xe..." required></textarea>
+              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-md border border-[#D5E0E8] bg-white text-sm font-semibold text-[#0E4D64] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">
+                Gửi câu hỏi
+              </button>
+            </form>
+          <% } %>
+        </section>
       </div>
 
-      <div class="panel">
-        <h3 class="panel-title">Hỏi đáp công khai (<%= (room.questions && room.questions.length) || 0 %>)</h3>
-        <% if (room.questions && room.questions.length > 0) { %>
-          <% room.questions.forEach(q => { %>
-            <div style="padding:12px 0; border-bottom:1px solid var(--border-hairline);">
-              <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <strong><%= q.authorName || 'Người dùng' %></strong>
-                <span style="color:var(--text-muted); font-size:12px;"><%= q.createdAt ? new Date(q.createdAt).toLocaleDateString('vi-VN') : '' %></span>
+      <!-- RIGHT STICKY SIDEBAR -->
+      <aside class="lg:sticky lg:top-20 space-y-5">
+        <div class="bg-white border border-[#D5E0E8] rounded-md p-6 shadow-sm space-y-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#475D6B]">Giá thuê hàng tháng</div>
+            <div class="font-mono text-3xl font-bold text-[#E05A2B] mt-1">
+              <%= formatVND(room.price) %>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2 rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3 text-xs">
+              <div>
+                <span class="block text-[#64748B]">Diện tích</span>
+                <strong class="font-mono text-[#0F232E]"><%= room.area %> m²</strong>
               </div>
-              <p style="margin:6px 0 0; font-size:14px; color:var(--text-secondary);"><%= q.content %></p>
+              <div>
+                <span class="block text-[#64748B]">Loại phòng</span>
+                <strong class="text-[#0F232E]"><%= room.roomType %></strong>
+              </div>
+              <div>
+                <span class="block text-[#64748B]">Tối đa</span>
+                <strong class="font-mono text-[#0F232E]"><%= room.maxOccupants %> người</strong>
+              </div>
             </div>
-          <% }) %>
-        <% } else { %>
-          <p style="font-size:13px; color:var(--text-muted); margin:0;">Chưa có câu hỏi nào. Hãy đặt câu hỏi cho chủ trọ!</p>
-        <% } %>
+          </div>
 
-        <% if (currentUser) { %>
-          <form action="/rooms/<%= room._id %>/qa" method="POST" style="margin-top:16px;">
-            <div class="form-group">
-              <label class="form-label">Đặt câu hỏi công khai</label>
-              <textarea name="question" class="form-control" rows="2" placeholder="Hỏi thêm về giờ giấc, tiền cọc, chỗ để xe..." required></textarea>
+          <!-- Landlord Card -->
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#475D6B]">Thông tin chủ trọ</div>
+            <div class="font-bold text-base text-[#0F232E] mt-1"><%= room.landlord ? room.landlord.fullName : 'Chủ trọ' %></div>
+            <div class="text-sm text-[#475D6B] mt-0.5">SĐT: <span class="font-mono font-semibold text-[#0F232E]"><%= (room.landlord && room.landlord.phone) ? room.landlord.phone : 'Đang cập nhật' %></span></div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded text-xs font-semibold <%= (room.landlord && room.landlord.isVerified) ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#EAF0F4] text-[#475D6B]' %>">
+                <%= (room.landlord && room.landlord.isVerified) ? 'Chủ trọ đã xác minh' : 'Chưa xác minh' %>
+              </span>
+              <% if (room.landlord && room.landlord.isVerified) { %>
+                <span class="px-2.5 py-1 rounded text-xs font-semibold bg-[#E0F2FE] text-[#0E4D64]">Phản hồi nhanh</span>
+              <% } %>
             </div>
-            <button type="submit" class="btn btn-outline btn-sm">Gửi câu hỏi</button>
-          </form>
-        <% } %>
-      </div>
+          </div>
+
+          <!-- Tenant Actions -->
+          <% if (currentUser && currentUser.role === 'nguoithue') { %>
+            <div class="space-y-2.5 pt-4 border-t border-[#D5E0E8]">
+              <% if (room.landlord) { %>
+                <a href="/messages?to=<%= room.landlord._id %>" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-md border border-[#D5E0E8] bg-white px-4 py-2 text-sm font-semibold text-[#0E4D64] hover:border-[#0284C7] hover:text-[#0284C7] transition">
+                  Nhắn tin cho chủ trọ
+                </a>
+              <% } %>
+              <div class="grid grid-cols-2 gap-2">
+                <form action="/tenant/favorites/<%= room._id %>" method="POST">
+                  <button type="submit" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">
+                    <%= isFavorite ? 'Bỏ lưu tin' : 'Lưu tin yêu thích' %>
+                  </button>
+                </form>
+                <button type="button" onclick="navigator.clipboard?.writeText(window.location.href); this.textContent='Đã sao chép!';" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">
+                  Sao chép link
+                </button>
+              </div>
+            </div>
+
+            <% if (room.status === 'available') { %>
+              <!-- Form 1: Đặt lịch xem phòng -->
+              <form action="/tenant/bookings/<%= room._id %>" method="POST" class="pt-4 border-t border-[#D5E0E8] space-y-3">
+                <input type="hidden" name="type" value="viewing">
+                <div class="text-sm font-bold text-[#0E4D64]">Đặt lịch xem phòng</div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#475D6B] mb-1">Thời gian muốn xem</label>
+                  <input type="datetime-local" name="visitDate" required class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+                </div>
+                <div>
+                  <input type="text" name="message" placeholder="Lời nhắn cho chủ trọ..." class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+                </div>
+                <button type="submit" class="w-full min-h-[44px] rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition cursor-pointer">
+                  Đặt lịch xem phòng
+                </button>
+              </form>
+
+              <!-- Form 2: Đăng ký thuê phòng này -->
+              <form action="/tenant/bookings/<%= room._id %>" method="POST" class="pt-4 border-t border-[#D5E0E8] space-y-3">
+                <input type="hidden" name="type" value="rental">
+                <div class="text-sm font-bold text-[#E05A2B]">Đăng ký thuê phòng này</div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#475D6B] mb-1">Ngày dự kiến dọn vào</label>
+                  <input type="date" name="visitDate" required class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#475D6B] mb-1">Thời gian thuê &amp; ghi chú</label>
+                  <input type="text" name="message" placeholder="VD: Thuê 6 tháng, 1 người ở..." required class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+                </div>
+                <button type="submit" class="w-full min-h-[44px] rounded-md bg-[#E05A2B] text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                  Gửi yêu cầu thuê trọ
+                </button>
+              </form>
+            <% } else { %>
+              <div class="p-3.5 rounded-md bg-[#FFF1EB] border border-[#F5CBB9] text-[#E05A2B] text-xs font-semibold">
+                <%= room.status === 'maintenance' ? 'Phòng đang bảo trì, tạm ngưng nhận đặt lịch.' : 'Phòng này đã được thuê, không thể gửi yêu cầu.' %>
+              </div>
+            <% } %>
+
+            <!-- 4-step guide -->
+            <div class="p-4 rounded-md bg-[#F4F7F9] border border-[#D5E0E8] text-xs text-[#475D6B] space-y-1">
+              <div class="font-bold text-[#0F232E] mb-1.5">Các bước thuê trọ trên QNRent</div>
+              <div>1. Gửi yêu cầu thuê hoặc đặt lịch xem</div>
+              <div>2. Chủ trọ xác nhận</div>
+              <div>3. Ký hợp đồng online tại Cổng Sinh viên</div>
+              <div>4. Nhận phòng &amp; thanh toán hóa đơn hàng tháng</div>
+            </div>
+
+            <!-- Report -->
+            <form action="/tenant/reports/<%= room._id %>" method="POST" class="pt-3 border-t border-[#D5E0E8] space-y-2">
+              <input type="text" name="reason" placeholder="Báo phòng đã thuê / sai giá..." class="w-full min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-xs text-[#0F232E]">
+              <button type="submit" class="w-full min-h-[38px] rounded-md border border-[#D5E0E8] bg-white text-xs font-semibold text-[#475D6B] hover:border-[#BA1A1A] hover:text-[#BA1A1A] transition cursor-pointer">
+                Báo cáo tin đăng
+              </button>
+            </form>
+          <% } else if (!currentUser) { %>
+            <div class="pt-4 border-t border-[#D5E0E8]">
+              <a href="/login" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition">
+                Đăng nhập để đặt lịch xem
+              </a>
+            </div>
+          <% } %>
+
+          <!-- Map -->
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#475D6B] mb-2">Vị trí trên bản đồ</div>
+            <iframe
+              title="Bản đồ vị trí phòng"
+              src="https://maps.google.com/maps?q=<%= encodeURIComponent((room.address || '') + ', ' + (room.ward || '') + ', Quy Nhơn, Bình Định') %>&output=embed"
+              class="w-full h-44 border border-[#D5E0E8] rounded-md"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <!-- Monthly Cost Calculator -->
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#475D6B] mb-2">Tính chi phí dự kiến / tháng</div>
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+              <div>
+                <label for="calc-elec" class="block text-[11px] font-semibold text-[#64748B] mb-1">Số điện (kWh)</label>
+                <input type="number" id="calc-elec" value="50" min="0" class="w-full min-h-[38px] rounded border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E]" placeholder="kWh">
+              </div>
+              <div>
+                <label for="calc-water" class="block text-[11px] font-semibold text-[#64748B] mb-1">Số nước (m³)</label>
+                <input type="number" id="calc-water" value="4" min="0" class="w-full min-h-[38px] rounded border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E]" placeholder="m³">
+              </div>
+            </div>
+            <div class="text-sm text-[#475D6B] flex items-center justify-between bg-[#FFF1EB] border border-[#F5CBB9] rounded-md px-3.5 py-2.5">
+              <span>Ước tính tổng:</span>
+              <strong id="calc-total" class="font-mono text-[#E05A2B]"></strong>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <aside>
-      <div class="panel">
-        <div style="font-size:12px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Giá thuê hàng tháng</div>
-        <div class="font-mono" style="font-size:28px; font-weight:700; color:var(--accent-warm); margin:6px 0 16px;">
-          <%= formatVND(room.price) %>
-        </div>
-        <div style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">
-          Diện tích: <strong><%= room.area %> m²</strong> | Loại: <strong><%= room.roomType %></strong> | Tối đa: <strong><%= room.maxOccupants %> người</strong>
-        </div>
-
-        <div style="padding-top:16px; border-top:1px solid var(--border-hairline); margin-bottom:20px;">
-          <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Thông tin chủ trọ</div>
-          <div style="font-weight:700; margin-top:4px;"><%= room.landlord ? room.landlord.fullName : 'Chủ trọ' %></div>
-          <div style="font-size:13px; color:var(--text-secondary);">SĐT: <%= (room.landlord && room.landlord.phone) ? room.landlord.phone : 'Đang cập nhật' %></div>
-          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
-            <span class="badge <%= (room.landlord && room.landlord.isVerified) ? 'badge-ok' : 'badge-neutral' %>">
-              <%= (room.landlord && room.landlord.isVerified) ? 'Chủ trọ đã xác minh' : 'Chưa xác minh' %>
-            </span>
-            <% if (room.landlord && room.landlord.isVerified) { %>
-              <span class="badge badge-ok">Phản hồi nhanh</span>
-            <% } %>
-          </div>
-        </div>
-
-        <% if (currentUser && currentUser.role === 'nguoithue') { %>
-          <% if (room.landlord) { %>
-            <a href="/messages?to=<%= room.landlord._id %>" class="btn btn-outline" style="width:100%; margin-bottom:10px;">
-              Nhắn tin cho chủ trọ
+    <!-- Similar Rooms -->
+    <% if (typeof similarRooms !== 'undefined' && similarRooms.length > 0) { %>
+      <section class="mt-12 pt-8 border-t border-[#D5E0E8]">
+        <h2 class="font-display text-2xl font-bold text-[#0F232E] mb-5">Phòng tương tự tại Phường <%= room.ward %></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <% similarRooms.forEach(sr => { %>
+            <a href="/rooms/<%= sr._id %>" class="bg-white border border-[#D5E0E8] rounded-md overflow-hidden shadow-sm hover:border-[#0284C7] transition-all flex flex-col">
+              <div class="aspect-[16/10] bg-[#EAF0F4] overflow-hidden">
+                <img src="<%= sr.images[0] %>" alt="<%= sr.title %>" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h4 class="text-base font-bold text-[#0F232E] mb-1 line-clamp-1"><%= sr.title %></h4>
+                <div class="font-mono text-sm font-bold text-[#E05A2B]"><%= formatVND(sr.price) %>/tháng</div>
+              </div>
             </a>
-          <% } %>
-          <button type="button" onclick="navigator.clipboard?.writeText(window.location.href); this.textContent='Đã sao chép link phòng!';" class="btn btn-outline" style="width:100%; margin-bottom:10px; font-size:12px;">
-            Sao chép link chia sẻ
-          </button>
-          <form action="/tenant/favorites/<%= room._id %>" method="POST" style="margin-bottom:12px;">
-            <button type="submit" class="btn btn-outline" style="width:100%;">
-              <%= isFavorite ? 'Bỏ lưu tin' : 'Lưu tin yêu thích' %>
-            </button>
-          </form>
-
-          <% if (room.status === 'available') { %>
-            <form action="/tenant/bookings/<%= room._id %>" method="POST" style="padding-top:16px; border-top:1px solid var(--border-hairline);">
-              <input type="hidden" name="type" value="viewing">
-              <div class="form-group">
-                <label class="form-label">Đặt lịch xem phòng</label>
-                <input type="datetime-local" name="visitDate" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <input type="text" name="message" class="form-control" placeholder="Lời nhắn cho chủ trọ...">
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Đặt lịch xem phòng</button>
-            </form>
-
-            <form action="/tenant/bookings/<%= room._id %>" method="POST" style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-hairline);">
-              <input type="hidden" name="type" value="rental">
-              <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Đăng ký thuê phòng này</div>
-              <div class="form-group">
-                <label class="form-label">Ngày dự kiến dọn vào</label>
-                <input type="date" name="visitDate" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Thời gian thuê &amp; ghi chú</label>
-                <input type="text" name="message" class="form-control" placeholder="VD: Thuê 6 tháng, 1 người ở..." required>
-              </div>
-              <button type="submit" class="btn btn-warm" style="width:100%;">Gửi yêu cầu thuê trọ</button>
-            </form>
-          <% } else { %>
-            <div style="padding:12px; border-radius:8px; background:#FEF3C7; color:#78350F; font-size:13px; font-weight:600; margin-top:12px;">
-              <%= room.status === 'maintenance' ? 'Phòng đang bảo trì, tạm ngưng nhận đặt lịch.' : 'Phòng này đã được thuê, không thể gửi yêu cầu.' %>
-            </div>
-          <% } %>
-
-          <div style="margin-top:14px; padding:12px; border-radius:8px; background:var(--bg-subtle, #F4F2ED); border:1px solid var(--border-hairline); font-size:12px; color:var(--text-secondary);">
-            <div style="font-weight:700; color:var(--text-primary); margin-bottom:6px;">Các bước thuê trọ trên QNRent</div>
-            <div>1. Gửi yêu cầu thuê hoặc đặt lịch xem</div>
-            <div>2. Chủ trọ xác nhận</div>
-            <div>3. Ký hợp đồng online tại Cổng Sinh viên</div>
-            <div>4. Nhận phòng &amp; thanh toán hóa đơn hàng tháng</div>
-          </div>
-
-          <form action="/tenant/reports/<%= room._id %>" method="POST" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-hairline);">
-            <input type="text" name="reason" class="form-control" style="margin-bottom:6px; font-size:12px;" placeholder="Báo phòng đã thuê / sai giá...">
-            <button type="submit" class="btn btn-outline btn-sm" style="width:100%;">Báo cáo tin đăng</button>
-          </form>
-        <% } else if (!currentUser) { %>
-          <a href="/login" class="btn btn-primary" style="width:100%;">Đăng nhập để đặt lịch xem</a>
-        <% } %>
-
-        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-hairline);">
-          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Vị trí trên bản đồ</div>
-          <iframe
-            title="Bản đồ vị trí phòng"
-            src="https://maps.google.com/maps?q=<%= encodeURIComponent((room.address || '') + ', ' + (room.ward || '') + ', Quy Nhơn, Bình Định') %>&output=embed"
-            style="width:100%; height:180px; border:1px solid #E5E7EB; border-radius:8px;"
-            loading="lazy">
-          </iframe>
+          <% }) %>
         </div>
+      </section>
+    <% } %>
 
-        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-hairline);">
-          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Tính chi phí dự kiến / tháng</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-            <div>
-              <label for="calc-elec" style="display:block; font-size:11px; color:var(--text-muted); margin-bottom:4px;">Số điện (kWh)</label>
-              <input type="number" id="calc-elec" value="50" min="0" class="form-control" style="min-height:36px; font-size:13px;" placeholder="kWh">
-            </div>
-            <div>
-              <label for="calc-water" style="display:block; font-size:11px; color:var(--text-muted); margin-bottom:4px;">Số nước (m³)</label>
-              <input type="number" id="calc-water" value="4" min="0" class="form-control" style="min-height:36px; font-size:13px;" placeholder="m³">
-            </div>
-          </div>
-          <div style="font-size:13px; color:var(--text-secondary);">
-            Ước tính tổng: <strong id="calc-total" class="font-mono" style="color:var(--accent-warm);"></strong>
-          </div>
+    <!-- Recent Rooms -->
+    <% if (typeof recentRooms !== 'undefined' && recentRooms.length > 0) { %>
+      <section class="mt-8 pt-6 border-t border-[#D5E0E8]">
+        <h2 class="font-display text-lg font-bold text-[#0F232E] mb-4">Phòng bạn vừa xem</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <% recentRooms.forEach(rr => { %>
+            <a href="/rooms/<%= rr._id %>" class="bg-white border border-[#D5E0E8] rounded-md p-4 hover:border-[#0284C7] transition-colors block">
+              <div class="font-bold text-sm text-[#0F232E] mb-1 line-clamp-1"><%= rr.title %></div>
+              <div class="font-mono text-xs font-bold text-[#E05A2B]"><%= formatVND(rr.price) %>/tháng</div>
+            </a>
+          <% }) %>
         </div>
-      </div>
-    </aside>
+      </section>
+    <% } %>
   </div>
-
-  <% if (typeof similarRooms !== 'undefined' && similarRooms.length > 0) { %>
-    <section style="margin-top:48px; padding-top:32px; border-top:1px solid var(--border-hairline);">
-      <h2 class="font-display" style="font-size:24px; margin-bottom:20px;">Phòng tương tự tại Phường <%= room.ward %></h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
-        <% similarRooms.forEach(sr => { %>
-          <a href="/rooms/<%= sr._id %>" class="room-card" style="display:block;">
-            <div class="room-card-img" style="height:180px;">
-              <img src="<%= sr.images[0] %>" alt="<%= sr.title %>">
-            </div>
-            <div class="room-card-body">
-              <h4 style="font-size:16px; margin-bottom:6px;"><%= sr.title %></h4>
-              <div class="font-mono" style="color:var(--accent-warm); font-weight:700;"><%= formatVND(sr.price) %>/tháng</div>
-            </div>
-          </a>
-        <% }) %>
-      </div>
-    </section>
-  <% } %>
-  <% if (typeof recentRooms !== 'undefined' && recentRooms.length > 0) { %>
-    <section style="margin-top:32px; padding-top:24px; border-top:1px solid var(--border-hairline);">
-      <h2 class="font-display" style="font-size:20px; margin-bottom:16px;">Phòng bạn vừa xem</h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
-        <% recentRooms.forEach(rr => { %>
-          <a href="/rooms/<%= rr._id %>" class="panel" style="margin:0; display:block; padding:14px;">
-            <div style="font-weight:700; font-size:14px; margin-bottom:4px;"><%= rr.title %></div>
-            <div class="font-mono" style="font-size:13px; color:var(--accent-warm);"><%= formatVND(rr.price) %>/tháng</div>
-          </a>
-        <% }) %>
-      </div>
-    </section>
-  <% } %>
-</div>
+</main>
 
 <script>
   (function () {
@@ -279,10 +366,10 @@
   })();
 </script>
 
-<div id="qn-lightbox" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.88); align-items:center; justify-content:center; padding:20px;">
+<div id="qn-lightbox" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,35,46,0.92); align-items:center; justify-content:center; padding:20px;">
   <button type="button" id="qn-lb-close" aria-label="Đóng" style="position:absolute; top:16px; right:20px; background:rgba(255,255,255,0.15); color:#fff; border:none; border-radius:50%; width:40px; height:40px; font-size:22px; cursor:pointer;">&times;</button>
   <button type="button" id="qn-lb-prev" aria-label="Ảnh trước" style="position:absolute; left:16px; background:rgba(255,255,255,0.15); color:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer;">&#8249;</button>
-  <img id="qn-lb-img" src="" alt="Ảnh phòng" style="max-width:90vw; max-height:85vh; object-fit:contain; border-radius:8px;">
+  <img id="qn-lb-img" src="" alt="Ảnh phòng" style="max-width:90vw; max-height:85vh; object-fit:contain; border-radius:6px;">
   <button type="button" id="qn-lb-next" aria-label="Ảnh tiếp" style="position:absolute; right:16px; background:rgba(255,255,255,0.15); color:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer;">&#8250;</button>
 </div>
 <script>

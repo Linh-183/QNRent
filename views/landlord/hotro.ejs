@@ -1,237 +1,52 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QNRent Chủ trọ — 07. Yêu cầu hỗ trợ</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-navy': '#0B192C',
-        'electric-blue': '#1D4ED8',
-        'warm-accent': '#9A4D22',
-        'warm-accent-container': '#F5EAE2',
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#0B192C',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#162A45',
-        'light-on-primary-container': '#D6E3F3',
-        'light-secondary': '#1D4ED8',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#DBEAFE',
-        'light-on-secondary-container': '#1E3A8A',
-        'light-tertiary': '#9A4D22',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#F5EAE2',
-        'light-on-tertiary-container': '#5C2B0E',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF9F6',
-        'light-on-background': '#1A1D23',
-        'light-surface': '#FAF9F6',
-        'light-surface-dim': '#E7E5E0',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F2ED',
-        'light-surface-container': '#ECEAE4',
-        'light-surface-container-high': '#E4E1DA',
-        'light-surface-container-highest': '#DAD6CE',
-        'light-on-surface': '#1A1D23',
-        'light-surface-variant': '#E7E5E0',
-        'light-on-surface-variant': '#4B5058',
-        'light-outline': '#6E737D',
-        'light-outline-variant': '#D5D2CA',
-        'light-inverse-surface': '#1A1D23',
-        'light-inverse-on-surface': '#FAF9F6',
-        'light-inverse-primary': '#93C5FD',
-        'dark-primary': '#93C5FD',
-        'dark-on-primary': '#0B192C',
-        'dark-primary-container': '#162A45',
-        'dark-on-primary-container': '#DBEAFE',
-        'dark-secondary': '#60A5FA',
-        'dark-on-secondary': '#0B192C',
-        'dark-secondary-container': '#1E3A8A',
-        'dark-on-secondary-container': '#DBEAFE',
-        'dark-tertiary': '#E5A982',
-        'dark-on-tertiary': '#431D06',
-        'dark-tertiary-container': '#5C2B0E',
-        'dark-on-tertiary-container': '#F5EAE2',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#0B131E',
-        'dark-on-background': '#F4F2ED',
-        'dark-surface': '#0B131E',
-        'dark-surface-dim': '#0B131E',
-        'dark-surface-bright': '#212B38',
-        'dark-surface-container-lowest': '#070D16',
-        'dark-surface-container-low': '#111A27',
-        'dark-surface-container': '#172231',
-        'dark-surface-container-high': '#1F2C3D',
-        'dark-surface-container-highest': '#28374B',
-        'dark-on-surface': '#F4F2ED',
-        'dark-surface-variant': '#343B46',
-        'dark-on-surface-variant': '#C5C8CE',
-        'dark-outline': '#8C919B',
-        'dark-outline-variant': '#343B46',
-        'dark-inverse-surface': '#FAF9F6',
-        'dark-inverse-on-surface': '#1A1D23',
-        'dark-inverse-primary': '#1D4ED8',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '48px',
-        'section-lg': '80px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
-        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.9px', fontWeight: '600' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
-        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
 
-    <!-- LANDLORD SIDEBAR -->
-    <aside class="w-full lg:w-64 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant shrink-0 flex flex-col">
-      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
-        <span class='font-headline text-sm font-bold uppercase tracking-wider text-light-primary'>Bảng điều khiển</span>
-        <span class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-label text-label-sm">Chủ trọ</span>
-      </div>
+<div class="landlord-layout">
+  <%- include('../partials/menu-chutro') %>
+  <main class="landlord-main">
+    <%- include('../partials/thongbaonhanh') %>
+    <h1 class="font-display" style="font-size:28px; color:var(--text-primary); margin-bottom:24px;">Yêu cầu Hỗ trợ &amp; Bảo trì</h1>
 
-      <nav aria-label="Điều hướng Chủ trọ" class="p-gutter-md flex flex-row lg:flex-col gap-1 overflow-x-auto">
-        <a href="/landlord" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Tổng quan</a>
-        <a href="/landlord/rooms" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Quản lý phòng trọ</a>
-        <a href="/landlord/posts" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Quản lý tin đăng</a>
-        <a href="/landlord/tenants" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Quản lý khách thuê</a>
-        <a href="/landlord/contracts" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Quản lý hợp đồng</a>
-        <a href="/landlord/invoices" class="rounded px-3 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">Quản lý thanh toán</a>
-        <a href="/landlord/maintenance" class="rounded px-3 py-2 font-label text-label-lg bg-light-primary text-light-on-primary shrink-0">Yêu cầu hỗ trợ</a>
-      </nav>
+    <div class="grid-2">
+      <section class="panel" style="margin-bottom:0;">
+        <h2 class="panel-title">Yêu cầu xem phòng &amp; Liên hệ</h2>
+        <% if (bookings && bookings.length > 0) { %>
+          <div style="display:flex; flex-direction:column;">
+            <% bookings.forEach(b => { %>
+              <div style="padding:12px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div>
+                  <div style="font-weight:700; font-size:14px; color:var(--text-primary);"><%= b.room?.title || b.room?.roomCode || 'Phòng trọ' %></div>
+                  <div style="font-size:13px; color:var(--text-secondary);">Khách: <%= b.tenant?.fullName || 'Ẩn danh' %> · <%= b.tenant?.phone || '' %></div>
+                </div>
+                <span class="badge <%= b.status === 'confirmed' ? 'badge-ok' : b.status === 'rejected' ? 'badge-err' : 'badge-warn' %>"><%= b.status %></span>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p style="font-size:14px; color:var(--text-muted); margin:0;">Chưa có yêu cầu xem phòng hoặc liên hệ nào.</p>
+        <% } %>
+      </section>
 
-      <div class="hidden lg:block mt-auto p-gutter-lg border-t border-light-outline-variant">
-        <span class="block font-label text-label-md text-light-on-surface"><%= currentUser ? currentUser.fullName : "Chủ trọ" %></span>
-        <span class="block font-body text-body-md text-light-on-surface-variant"><%= currentUser ? currentUser.email : "" %></span>
-        <a href="/" class="block mt-2 font-label text-label-sm text-light-secondary hover:underline">Về trang chủ QNRent</a>
-      </div>
-    </aside>
-
-    <div class="flex-1 flex flex-col min-w-0">
-      <%- include('../partials/dautrang') %>
-
-      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full flex flex-col gap-gutter-lg">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-
-          <!-- Lịch xem phòng & Liên hệ khách hàng -->
-          <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-headline text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">Yêu cầu xem phòng &amp; Liên hệ</h2>
-            <div class="flex flex-col gap-gutter-md divide-y divide-light-outline-variant">
-              <% if (bookings && bookings.length > 0) { %>
-                <% bookings.forEach(b => { %>
-                  <div class="pt-2 flex justify-between items-start gap-2">
-                    <div>
-                      <p class="font-label text-label-md text-light-on-surface"><%= b.room?.title || b.room?.roomCode || 'Phòng trọ' %></p>
-                      <p class="font-body text-body-md text-light-on-surface-variant">Khách: <%= b.tenant?.fullName || 'Ẩn danh' %> · <%= b.tenant?.phone || '' %></p>
-                    </div>
-                    <span class="rounded-sm bg-light-surface-container-low px-2 py-0.5 font-label text-label-sm shrink-0"><%= b.status %></span>
-                  </div>
-                <% }) %>
-              <% } else { %>
-                <p class="font-body text-body-md text-light-on-surface-variant">Chưa có yêu cầu xem phòng hoặc liên hệ nào.</p>
-              <% } %>
-            </div>
-          </section>
-
-          <!-- Yêu cầu sửa chữa -->
-          <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-headline text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">Yêu cầu sửa chữa từ khách thuê</h2>
-            <div class="flex flex-col gap-gutter-md divide-y divide-light-outline-variant">
-              <% if (maintenances && maintenances.length > 0) { %>
-                <% maintenances.forEach(m => { %>
-                  <div class="pt-2 flex justify-between items-start gap-2">
-                    <div>
-                      <p class="font-label text-label-md text-light-on-surface"><%= m.title || 'Yêu cầu sửa chữa' %> — Phòng <%= m.room?.roomCode || '' %></p>
-                      <p class="font-body text-body-md text-light-on-surface-variant"><%= m.description || '' %> (Khách: <%= m.tenant?.fullName || 'Ẩn danh' %>)</p>
-                    </div>
-                    <span class="rounded-sm bg-light-surface-container-low px-2 py-0.5 font-label text-label-sm shrink-0"><%= m.status %></span>
-                  </div>
-                <% }) %>
-              <% } else { %>
-                <p class="font-body text-body-md text-light-on-surface-variant">Chưa có yêu cầu sửa chữa nào.</p>
-              <% } %>
-            </div>
-          </section>
-
-        </div>
-      </main>
+      <section class="panel" style="margin-bottom:0;">
+        <h2 class="panel-title">Yêu cầu sửa chữa từ khách thuê</h2>
+        <% if (maintenances && maintenances.length > 0) { %>
+          <div style="display:flex; flex-direction:column;">
+            <% maintenances.forEach(m => { %>
+              <div style="padding:12px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div>
+                  <div style="font-weight:700; font-size:14px; color:var(--text-primary);"><%= m.title || 'Yêu cầu sửa chữa' %> — Phòng <%= m.room?.roomCode || '' %></div>
+                  <div style="font-size:13px; color:var(--text-secondary);"><%= m.description || '' %> (Khách: <%= m.tenant?.fullName || 'Ẩn danh' %>)</div>
+                </div>
+                <span class="badge <%= m.status === 'approved' ? 'badge-ok' : m.status === 'rejected' ? 'badge-err' : 'badge-warn' %>"><%= m.status %></span>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p style="font-size:14px; color:var(--text-muted); margin:0;">Chưa có yêu cầu sửa chữa nào.</p>
+        <% } %>
+      </section>
     </div>
-  </div>
+  </main>
+</div>
 
-
-  <script src="/js/header.js"></script>
-</body></html>
+<%- include('../partials/chantrang') %>

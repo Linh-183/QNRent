@@ -1,269 +1,276 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'light-primary': '#0B192C',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#162A45',
-            'light-on-primary-container': '#D6E3F3',
-            'light-secondary': '#1D4ED8',
-            'light-on-secondary': '#FFFFFF',
-            'light-tertiary': '#9A4D22',
-            'light-tertiary-container': '#F5EAE2',
-            'light-on-tertiary-container': '#5C2B0E',
-            'light-background': '#FAF9F6',
-            'light-on-background': '#1A1D23',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F4F2ED',
-            'light-surface-container': '#ECEAE4',
-            'light-on-surface': '#1A1D23',
-            'light-on-surface-variant': '#4B5058',
-            'light-outline-variant': '#D5D2CA',
-            'light-inverse-on-surface': '#FAF9F6',
-            'light-inverse-primary': '#93C5FD',
-            'success-container': '#DCFCE7',
-            'on-success-container': '#14532D'
-          },
-          fontFamily: {
-            'display': ['"Be Vietnam Pro"', 'sans-serif'],
-            'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-            'body': ['"Be Vietnam Pro"', 'sans-serif'],
-            'label': ['"Be Vietnam Pro"', 'sans-serif'],
-            'mono': ['"Spline Sans Mono"', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-screen flex flex-col">
-    <%- include('../partials/dautrang') %>
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-    <main class="flex-1">
-      <!-- SWISS EDITORIAL HERO -->
-      <section class="pt-8 pb-12 lg:pt-12 lg:pb-20 border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div class="lg:col-span-9">
-              <span class="inline-block rounded bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 text-xs font-semibold mb-4">
-                Student Housing &amp; Rental Management · TP. Quy Nhơn
-              </span>
-              <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight text-light-on-surface leading-tight">
-                Tìm không gian sống phù hợp, bắt đầu hành trình sinh viên tại Quy Nhơn.
-              </h1>
-            </div>
-            <div class="lg:col-span-3 lg:pb-1">
-              <p class="text-sm text-light-on-surface-variant">
-                Tìm đúng nơi ở, an tâm cuộc sống sinh viên với thông tin phòng, giá thuê và hợp đồng minh bạch.
-              </p>
-            </div>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E]">
+  <!-- COASTAL HERO -->
+  <section class="bg-gradient-to-b from-[#E6F2F6] via-[#F4F7F9] to-[#F4F7F9] border-b border-[#D5E0E8] pt-10 pb-14 lg:pt-14 lg:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <span class="inline-flex items-center gap-2 self-start rounded bg-[#FFF1EB] border border-[#F5CBB9] text-[#E05A2B] px-3.5 py-1 text-xs font-semibold">
+            <span class="w-2 h-2 rounded bg-[#E05A2B]"></span>
+            Nền tảng nhà trọ sinh viên · TP. Quy Nhơn
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F232E] leading-[1.15]">
+            Tìm phòng trọ minh bạch,<br class="hidden sm:inline"> an tâm sống tại <span class="text-[#0E4D64]">Quy Nhơn</span>.
+          </h1>
+          <p class="text-base text-[#475D6B] max-w-2xl leading-relaxed">
+            Công khai giá thuê, đơn giá điện nước, khoảng cách tới Đại học Quy Nhơn và đặt lịch xem phòng trực tiếp với chủ trọ đã xác minh.
+          </p>
+
+          <!-- PROMINENT QUICK-SEARCH BAR -->
+          <form action="/search" method="GET" class="mt-2 bg-white border border-[#D5E0E8] rounded-md p-2.5 shadow-sm flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              name="q"
+              placeholder="Tìm đường, tên trọ, khu vực..."
+              class="flex-1 min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-sm text-[#0F232E] placeholder-[#64748B] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]"
+            >
+            <select
+              name="ward"
+              aria-label="Chọn khu vực"
+              class="sm:w-44 min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]"
+            >
+              <option value="">Tất cả phường</option>
+              <option value="Nguyễn Văn Cừ">Nguyễn Văn Cừ</option>
+              <option value="Ngô Mây">Ngô Mây</option>
+              <option value="Ghềnh Ráng">Ghềnh Ráng</option>
+              <option value="Quang Trung">Quang Trung</option>
+              <option value="Lê Hồng Phong">Lê Hồng Phong</option>
+            </select>
+            <select
+              name="maxPrice"
+              aria-label="Chọn mức giá"
+              class="sm:w-40 min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]"
+            >
+              <option value="">Mọi mức giá</option>
+              <option value="1800000">Dưới 1.8 triệu</option>
+              <option value="2500000">Dưới 2.5 triệu</option>
+              <option value="3500000">Dưới 3.5 triệu</option>
+            </select>
+            <button
+              type="submit"
+              class="min-h-[44px] rounded-md bg-[#0E4D64] text-white px-6 py-2.5 text-sm font-semibold hover:bg-[#093849] transition-colors shrink-0 cursor-pointer"
+            >
+              Tìm phòng ngay
+            </button>
+          </form>
+
+          <!-- 4 QUICK FILTER CHIPS -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-semibold text-[#475D6B] mr-1">Gợi ý nhanh:</span>
+            <a href="/search?roomType=Ph%C3%B2ng+tr%E1%BB%8D" class="inline-flex items-center min-h-[36px] px-3.5 py-1.5 rounded bg-white border border-[#D5E0E8] text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+              Phòng trọ sinh viên
+            </a>
+            <a href="/search?roomType=Chung+c%C6%B0+mini" class="inline-flex items-center min-h-[36px] px-3.5 py-1.5 rounded bg-white border border-[#D5E0E8] text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+              Căn hộ mini
+            </a>
+            <a href="/search?maxPrice=2000000" class="inline-flex items-center min-h-[36px] px-3.5 py-1.5 rounded bg-white border border-[#D5E0E8] text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+              Giá dưới 2 triệu
+            </a>
+            <a href="/student-posts" class="inline-flex items-center min-h-[36px] px-3.5 py-1.5 rounded bg-[#E0F2FE] border border-[#BAE6FD] text-xs font-semibold text-[#0E4D64] hover:bg-[#BAE6FD] transition-colors">
+              Tìm bạn ở ghép
+            </a>
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-8 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container">
-              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Không gian phòng trọ sinh viên tại Quy Nhơn" class="w-full aspect-[16/9] object-cover">
-            </div>
-
-            <div class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col justify-between gap-6">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-light-tertiary">Tổng quan hệ thống</span>
-                <p class="text-base text-light-on-surface mt-3">
-                  Khám phá phòng trọ, căn hộ mini và ký túc xá phù hợp với ngân sách và vị trí của bạn.
-                </p>
+        <!-- HERO VISUAL & LIVE STATS -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="rounded-md overflow-hidden border border-[#D5E0E8] bg-white shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
+              alt="Không gian phòng trọ sinh viên tại Quy Nhơn"
+              class="w-full aspect-[16/10] object-cover"
+            >
+            <div class="p-5 grid grid-cols-2 divide-x divide-[#D5E0E8] bg-white">
+              <div class="pr-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#475D6B]">Phòng đã duyệt</div>
+                <div class="font-mono text-2xl font-bold text-[#0E4D64] mt-1 tabular-nums"><%= totalRooms %></div>
               </div>
-              <div class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
-                <div class="py-3 flex items-baseline justify-between">
-                  <span class="text-sm text-light-on-surface-variant">Phòng đã duyệt</span>
-                  <span class="font-headline text-xl font-semibold text-light-primary tabular-nums"><%= totalRooms %></span>
-                </div>
-                <div class="py-3 flex items-baseline justify-between">
-                  <span class="text-sm text-light-on-surface-variant">Phường đang mở</span>
-                  <span class="font-headline text-xl font-semibold text-light-primary tabular-nums"><%= wardStats.length %></span>
-                </div>
+              <div class="pl-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#475D6B]">Phường đang mở</div>
+                <div class="font-mono text-2xl font-bold text-[#0284C7] mt-1 tabular-nums"><%= wardStats.length %></div>
               </div>
-              <a href="/search" class="w-full inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary py-2.5 text-sm font-semibold hover:bg-light-primary-container">Tìm phòng ngay</a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- FEATURED ROOMS FROM DB -->
-      <section class="py-12 lg:py-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-light-tertiary block mb-1">Bất động sản nổi bật</span>
-              <h2 class="font-display text-3xl font-semibold text-light-on-surface">Không gian sống tuyển chọn tại Quy Nhơn</h2>
-            </div>
-            <a href="/search" class="rounded border border-light-outline-variant px-5 py-2.5 text-sm font-semibold text-light-on-surface hover:border-light-primary">Xem toàn bộ danh sách</a>
-          </div>
-
-          <% if (featuredRooms.length === 0) { %>
-            <div class="rounded-lg border border-light-outline-variant p-12 text-center text-sm text-light-on-surface-variant">
-              Chưa có phòng trọ nào được đăng. Chủ trọ có thể đăng phòng mới để hiển thị tại đây.
-            </div>
-          <% } else { %>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <% featuredRooms.forEach(room => { %>
-                <article class="flex flex-col rounded-lg border border-light-outline-variant bg-light-background overflow-hidden hover:border-light-primary transition-colors">
-                  <div class="relative aspect-[16/10] overflow-hidden bg-light-surface-container">
-                    <img src="<%= room.images[0] %>" alt="<%= room.title %>" class="w-full h-full object-cover">
-                    <span class="absolute top-3 left-3 rounded px-2.5 py-1 text-xs font-semibold bg-success-container text-on-success-container">
-                      <%= room.status === 'available' ? 'Còn trống' : 'Đã thuê' %>
-                    </span>
-                  </div>
-                  <div class="p-5 flex flex-col gap-2 flex-1">
-                    <div class="flex items-baseline justify-between gap-2">
-                      <span class="font-headline text-lg font-semibold text-light-primary tabular-nums"><%= formatVND(room.price) %>/tháng</span>
-                      <span class="font-mono text-xs text-light-on-surface-variant"><%= room.area %> m²</span>
-                    </div>
-                    <h3 class="font-headline text-base font-semibold text-light-on-surface"><%= room.title %></h3>
-                    <p class="text-sm text-light-on-surface-variant"><%= room.address %></p>
-                    <div class="pt-3 border-t border-light-outline-variant mt-auto flex items-center justify-between">
-                      <span class="font-mono text-xs text-light-on-surface-variant"><%= room.roomCode %></span>
-                      <a href="/rooms/<%= room._id %>" class="text-sm font-semibold text-light-secondary hover:underline">Xem chi tiết</a>
-                    </div>
-                  </div>
-                </article>
-              <% }) %>
-            </div>
-          <% } %>
-        </div>
-      </section>
-
-      <!-- BENTO KHU VỰC & PHÂN LOẠI -->
-      <section class="py-12 lg:py-20 bg-light-background border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-          <div class="max-w-2xl">
-            <span class="text-xs font-semibold uppercase tracking-wider text-light-tertiary block mb-1">Khu vực &amp; Phân loại</span>
-            <h2 class="font-display text-3xl font-semibold text-light-on-surface">Khám phá theo địa bàn và nhu cầu ở</h2>
-          </div>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-            <a href="/search?roomType=Ph%C3%B2ng+tr%E1%BB%8D" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Phòng trọ sinh viên</span>
-            </a>
-            <a href="/search?roomType=Chung+c%C6%B0+mini" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Căn hộ mini</span>
-            </a>
-            <a href="/search?roomType=K%C3%BD+t%C3%BAc+x%C3%A1" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Ký túc xá</span>
-            </a>
-            <a href="/student-posts" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Phòng ở ghép</span>
-            </a>
-            <a href="/search?amenity=%C4%90i%E1%BB%81u+h%C3%B2a" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Đầy đủ nội thất</span>
-            </a>
-            <a href="/search?maxPrice=2000000" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary">
-              <span class="font-headline text-sm font-semibold text-light-on-surface block">Phòng giá rẻ</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- WHY QNRENT -->
-      <section id="gia-tri" class="py-12 lg:py-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-5 flex flex-col gap-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-light-tertiary">Chuẩn mực nền tảng</span>
-            <h2 class="font-display text-3xl font-semibold text-light-on-surface">Tại sao chọn QNRent?</h2>
-            <p class="text-sm text-light-on-surface-variant">
-              Mọi thông tin phòng, hợp đồng và hóa đơn đều được chuẩn hóa để sinh viên và phụ huynh an tâm từ ngày đầu nhập học.
-            </p>
-          </div>
-          <div class="lg:col-span-7 divide-y divide-light-outline-variant border-y border-light-outline-variant">
-            <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-              <span class="sm:col-span-5 font-headline text-sm font-semibold text-light-primary">Thông tin phòng minh bạch</span>
-              <p class="sm:col-span-7 text-sm text-light-on-surface-variant">Công khai tiền phòng, tiền cọc, đơn giá điện nước và chi phí dịch vụ.</p>
-            </div>
-            <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-              <span class="sm:col-span-5 font-headline text-sm font-semibold text-light-primary">Tìm kiếm theo ngân sách</span>
-              <p class="sm:col-span-7 text-sm text-light-on-surface-variant">Bộ lọc theo khoảng giá, diện tích và khoảng cách đến trường đại học.</p>
-            </div>
-            <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-              <span class="sm:col-span-5 font-headline text-sm font-semibold text-light-primary">Hỗ trợ đặt lịch xem phòng</span>
-              <p class="sm:col-span-7 text-sm text-light-on-surface-variant">Chọn khung giờ hẹn trực tiếp trên nền tảng và nhận xác nhận từ chủ trọ.</p>
-            </div>
-            <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-              <span class="sm:col-span-5 font-headline text-sm font-semibold text-light-primary">Chủ trọ được xác minh</span>
-              <p class="sm:col-span-7 text-sm text-light-on-surface-variant">Hồ sơ chủ nhà trọ và tin đăng đều được đội ngũ quản trị kiểm duyệt.</p>
-            </div>
-            <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-              <span class="sm:col-span-5 font-headline text-sm font-semibold text-light-primary">Quản lý thuê phòng thuận tiện</span>
-              <p class="sm:col-span-7 text-sm text-light-on-surface-variant">Theo dõi hợp đồng, hóa đơn hàng tháng và yêu cầu sửa chữa tập trung.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- LANDLORD CTA -->
-      <section class="py-12 lg:py-20 bg-light-primary text-light-on-primary">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="max-w-xl">
-            <span class="text-xs font-semibold uppercase tracking-wider text-light-inverse-primary">Dành cho chủ nhà trọ</span>
-            <h2 class="font-display text-3xl font-semibold text-light-on-primary mt-2 mb-3">Quản lý nhà trọ dễ dàng hơn cùng QNRent.</h2>
-            <p class="text-sm text-light-inverse-on-surface">Đăng tin cho thuê, quản lý danh sách phòng, hợp đồng và tự động tính hóa đơn điện nước.</p>
-          </div>
-          <a href="/register" class="rounded bg-light-surface-container-lowest text-light-primary px-6 py-3 text-sm font-semibold hover:bg-light-surface-container-low">
-            Trở thành đối tác QNRent
-          </a>
-        </div>
-      </section>
-      <!-- TESTIMONIALS FROM DB -->
-      <% if (recentReviews && recentReviews.length > 0) { %>
-        <section class="py-12 lg:py-20 bg-light-background">
-          <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="mb-8">
-              <span class="text-xs font-semibold uppercase tracking-wider text-light-tertiary">Cộng đồng QNRent</span>
-              <h2 class="font-display text-3xl font-semibold text-light-on-surface mt-1">Đánh giá từ sinh viên và chủ trọ</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <% recentReviews.forEach(rev => { %>
-                <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
-                  <p class="text-sm text-light-on-surface">“<%= rev.comment %>”</p>
-                  <div class="pt-3 border-t border-light-outline-variant flex items-baseline justify-between">
-                    <div>
-                      <p class="font-headline text-sm font-semibold text-light-on-surface"><%= rev.tenant ? rev.tenant.fullName : 'Sinh viên' %></p>
-                      <p class="text-xs text-light-on-surface-variant"><%= rev.tenant && rev.tenant.university ? rev.tenant.university : 'Quy Nhơn' %></p>
-                    </div>
-                    <span class="font-mono text-xs text-light-secondary tabular-nums"><%= rev.rating %> / 5</span>
-                  </div>
-                </article>
-              <% }) %>
-            </div>
-          </div>
-        </section>
-      <% } %>
-    </main>
-
-    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-light-on-surface-variant">
-        <div>
-          <span class="font-headline text-base font-semibold text-light-primary">QNRent</span>
-          <p class="mt-1">TP. Quy Nhơn, Tỉnh Bình Định, Việt Nam</p>
-        </div>
-        <div class="flex flex-wrap gap-6">
-          <a href="/search" class="hover:text-light-primary">Tìm phòng</a>
-          <a href="/student-posts" class="hover:text-light-primary">Sinh viên tìm trọ</a>
-          <a href="/huongdanthue" class="hover:text-light-primary">Hướng dẫn thuê</a>
         </div>
       </div>
-    </footer>
-  </div>
-  <script src="/js/header.js"></script>
-</body>
-</html>
+    </div>
+  </section>
+
+  <!-- FEATURED ROOMS GRID -->
+  <section class="py-12 lg:py-16 bg-white border-b border-[#D5E0E8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7] block mb-1">Phòng trọ nổi bật</span>
+          <h2 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E]">Không gian sống tuyển chọn tại Quy Nhơn</h2>
+        </div>
+        <a href="/search" class="inline-flex items-center justify-center min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-5 py-2.5 text-sm font-semibold text-[#0E4D64] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+          Xem toàn bộ danh sách →
+        </a>
+      </div>
+
+      <% if (featuredRooms.length === 0) { %>
+        <div class="rounded-md border border-[#D5E0E8] bg-[#F4F7F9] p-12 text-center text-sm text-[#475D6B]">
+          Chưa có phòng trọ nào được đăng. Chủ trọ có thể đăng phòng mới để hiển thị tại đây.
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% featuredRooms.forEach(room => { %>
+            <article class="flex flex-col rounded-md border border-[#D5E0E8] bg-white overflow-hidden shadow-sm hover:shadow-md hover:border-[#0284C7] transition-all">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#EAF0F4]">
+                <img src="<%= room.images[0] %>" alt="<%= room.title %>" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 rounded px-3 py-1 text-xs font-semibold <%= room.status === 'available' ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFF1EB] text-[#E05A2B]' %>">
+                  <%= room.status === 'available' ? 'Còn trống' : 'Đã thuê' %>
+                </span>
+                <% if (room.ward) { %>
+                  <span class="absolute top-3 right-3 rounded px-2.5 py-1 text-xs font-semibold bg-[#0E4D64]/90 text-white backdrop-blur-sm">
+                    <%= room.ward %>
+                  </span>
+                <% } %>
+              </div>
+              <div class="p-5 flex flex-col gap-2.5 flex-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-mono text-lg font-bold text-[#E05A2B] tabular-nums"><%= formatVND(room.price) %>/tháng</span>
+                  <span class="font-mono text-xs font-semibold text-[#475D6B] bg-[#F4F7F9] px-2 py-0.5 rounded"><%= room.area %> m²</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-[#0F232E] leading-snug">
+                  <a href="/rooms/<%= room._id %>" class="hover:text-[#0284C7] transition-colors"><%= room.title %></a>
+                </h3>
+                <p class="text-sm text-[#475D6B] line-clamp-1"><%= room.address %></p>
+                <div class="pt-3 border-t border-[#D5E0E8] mt-auto flex items-center justify-between">
+                  <span class="font-mono text-xs text-[#64748B]"><%= room.roomCode %></span>
+                  <a href="/rooms/<%= room._id %>" class="inline-flex items-center min-h-[36px] text-sm font-semibold text-[#0284C7] hover:underline">Xem chi tiết →</a>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- WARD CARDS & CATEGORIES -->
+  <section class="py-12 lg:py-16 bg-[#F4F7F9] border-b border-[#D5E0E8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7] block mb-1">Khu vực Quy Nhơn</span>
+          <h2 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E]">Khám phá theo phường &amp; nhu cầu ở</h2>
+        </div>
+      </div>
+
+      <% if (wardStats && wardStats.length > 0) { %>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <% wardStats.forEach(ws => { %>
+            <a href="/search?ward=<%= encodeURIComponent(ws._id) %>" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0284C7] hover:shadow-sm transition-all flex flex-col justify-between gap-2">
+              <span class="font-display text-sm font-bold text-[#0F232E]">Phường <%= ws._id %></span>
+              <span class="font-mono text-xs font-semibold text-[#0284C7]"><%= ws.count %> phòng đang mở</span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="/search?roomType=Ph%C3%B2ng+tr%E1%BB%8D" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Phòng trọ sinh viên</span>
+        </a>
+        <a href="/search?roomType=Chung+c%C6%B0+mini" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Căn hộ mini</span>
+        </a>
+        <a href="/search?roomType=K%C3%BD+t%C3%BAc+x%C3%A1" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Ký túc xá</span>
+        </a>
+        <a href="/student-posts" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Phòng ở ghép</span>
+        </a>
+        <a href="/search?amenity=%C4%90i%E1%BB%81u+h%C3%B2a" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Đầy đủ nội thất</span>
+        </a>
+        <a href="/search?maxPrice=2000000" class="rounded-md bg-white border border-[#D5E0E8] p-4 hover:border-[#0E4D64] transition-colors">
+          <span class="text-sm font-semibold text-[#0F232E] block">Phòng giá rẻ</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY QNRENT -->
+  <section id="gia-tri" class="py-12 lg:py-16 bg-white border-b border-[#D5E0E8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Chuẩn mực nền tảng</span>
+        <h2 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E]">Tại sao chọn QNRent?</h2>
+        <p class="text-sm text-[#475D6B] leading-relaxed">
+          Mọi thông tin phòng, hợp đồng và hóa đơn đều được chuẩn hóa để sinh viên và phụ huynh an tâm từ ngày đầu nhập học.
+        </p>
+      </div>
+      <div class="lg:col-span-7 divide-y divide-[#D5E0E8] border-y border-[#D5E0E8]">
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+          <span class="sm:col-span-5 text-sm font-bold text-[#0E4D64]">Thông tin phòng minh bạch</span>
+          <p class="sm:col-span-7 text-sm text-[#475D6B]">Công khai tiền phòng, tiền cọc, đơn giá điện nước và chi phí dịch vụ.</p>
+        </div>
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+          <span class="sm:col-span-5 text-sm font-bold text-[#0E4D64]">Tìm kiếm theo ngân sách</span>
+          <p class="sm:col-span-7 text-sm text-[#475D6B]">Bộ lọc theo khoảng giá, diện tích và khoảng cách đến trường đại học.</p>
+        </div>
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+          <span class="sm:col-span-5 text-sm font-bold text-[#0E4D64]">Hỗ trợ đặt lịch xem phòng</span>
+          <p class="sm:col-span-7 text-sm text-[#475D6B]">Chọn khung giờ hẹn trực tiếp trên nền tảng và nhận xác nhận từ chủ trọ.</p>
+        </div>
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+          <span class="sm:col-span-5 text-sm font-bold text-[#0E4D64]">Chủ trọ được xác minh</span>
+          <p class="sm:col-span-7 text-sm text-[#475D6B]">Hồ sơ chủ nhà trọ và tin đăng đều được đội ngũ quản trị kiểm duyệt.</p>
+        </div>
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+          <span class="sm:col-span-5 text-sm font-bold text-[#0E4D64]">Quản lý thuê phòng thuận tiện</span>
+          <p class="sm:col-span-7 text-sm text-[#475D6B]">Theo dõi hợp đồng, hóa đơn hàng tháng và yêu cầu sửa chữa tập trung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANDLORD CTA -->
+  <section id="chu-tro" class="py-12 lg:py-16 bg-[#0E4D64] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BAE6FD]">Dành cho chủ nhà trọ</span>
+        <h2 class="font-display text-2xl lg:text-3xl font-bold text-white mt-2 mb-3">Quản lý nhà trọ dễ dàng hơn cùng QNRent.</h2>
+        <p class="text-sm text-[#E0F2FE]">Đăng tin cho thuê, quản lý danh sách phòng, hợp đồng và tự động tính hóa đơn điện nước.</p>
+      </div>
+      <a href="/register" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-white text-[#0E4D64] px-6 py-3 text-sm font-bold hover:bg-[#E0F2FE] transition-colors shrink-0">
+        Trở thành đối tác QNRent
+      </a>
+    </div>
+  </section>
+
+  <!-- REVIEWS FROM DB -->
+  <% if (recentReviews && recentReviews.length > 0) { %>
+    <section class="py-12 lg:py-16 bg-[#F4F7F9]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Cộng đồng QNRent</span>
+          <h2 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E] mt-1">Đánh giá từ sinh viên và chủ trọ</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <% recentReviews.forEach(rev => { %>
+            <article class="rounded-md bg-white border border-[#D5E0E8] p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <p class="text-sm text-[#0F232E] leading-relaxed">“<%= rev.comment %>”</p>
+              <div class="pt-3 border-t border-[#D5E0E8] flex items-baseline justify-between">
+                <div>
+                  <p class="text-sm font-bold text-[#0F232E]"><%= rev.tenant ? rev.tenant.fullName : 'Sinh viên' %></p>
+                  <p class="text-xs text-[#475D6B]"><%= rev.tenant && rev.tenant.university ? rev.tenant.university : 'Quy Nhơn' %></p>
+                </div>
+                <span class="font-mono text-xs font-bold text-[#E05A2B] bg-[#FFF1EB] px-2.5 py-1 rounded tabular-nums"><%= rev.rating %> / 5 ★</span>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<%- include('../partials/chantrang') %>

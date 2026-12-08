@@ -2,30 +2,114 @@
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
 
-<div class="container tenant-shell">
+<style>
+  .tenant-profile {
+    --tpr-surface: var(--color-surface, #FFFFFF);
+    --tpr-canvas: var(--color-canvas, #F4F7F9);
+    --tpr-primary: var(--color-primary, #0E4D64);
+    --tpr-action: var(--color-secondary, #0284C7);
+    --tpr-ink: var(--color-text, #0F232E);
+    --tpr-secondary: var(--color-text-secondary, #475D6B);
+    --tpr-border: var(--color-border, #D5E0E8);
+    color: var(--tpr-ink);
+  }
+  .tenant-profile .tpr-card {
+    max-width: 600px;
+    background: var(--tpr-surface);
+    border: 1px solid var(--tpr-border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 35, 46, 0.05);
+  }
+  .tenant-profile .tpr-card-head {
+    background: linear-gradient(135deg, #0E4D64 0%, #0A3A4D 100%);
+    color: #FFFFFF;
+    padding: 22px 24px;
+  }
+  .tenant-profile .tpr-title {
+    font-size: clamp(22px, 3.5vw, 26px);
+    color: #FFFFFF;
+    margin: 0;
+  }
+  .tenant-profile .tpr-subtitle {
+    font-size: 13px;
+    color: #E0F2FE;
+    margin: 4px 0 0;
+  }
+  .tenant-profile .tpr-body {
+    padding: 24px;
+  }
+  .tenant-profile .form-label {
+    color: var(--tpr-secondary);
+    font-weight: 600;
+  }
+  .tenant-profile .form-control {
+    min-height: 44px;
+    border: 1px solid var(--tpr-border);
+    border-radius: 6px;
+    color: var(--tpr-ink);
+    background: var(--tpr-surface);
+  }
+  .tenant-profile .form-control:disabled {
+    background: var(--tpr-canvas);
+    color: var(--tpr-secondary);
+  }
+  .tenant-profile .form-control:focus {
+    border-color: var(--tpr-action);
+    outline: none;
+  }
+  .tenant-profile .tpr-submit {
+    min-height: 44px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tpr-action);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tenant-profile .tpr-submit:hover { background: #0369A1; }
+  @media (max-width: 480px) {
+    .tenant-profile .tpr-card-head { padding: 18px; }
+    .tenant-profile .tpr-body { padding: 18px; }
+    .tenant-profile .tpr-submit { width: 100%; }
+  }
+</style>
+
+<div class="container tenant-shell tenant-profile">
   <%- include('../partials/menu-nguoithue') %>
-  <div class="panel" style="max-width:560px;">
-    <h1 class="font-display" style="font-size:26px; margin-bottom:20px;">Hồ sơ cá nhân</h1>
-    <form action="/tenant/profile" method="POST">
-      <div class="form-group">
-        <label class="form-label">Họ và tên</label>
-        <input type="text" name="fullName" value="<%= currentUser.fullName %>" class="form-control" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input type="email" value="<%= currentUser.email %>" class="form-control" disabled>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Số điện thoại</label>
-        <input type="text" name="phone" value="<%= currentUser.phone %>" class="form-control">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Trường đại học</label>
-        <input type="text" name="university" value="<%= currentUser.university %>" class="form-control">
-      </div>
-      <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
-    </form>
-  </div>
+
+  <section class="tpr-card">
+    <div class="tpr-card-head">
+      <h1 class="font-display tpr-title">Hồ sơ cá nhân</h1>
+      <p class="tpr-subtitle">Cập nhật thông tin liên hệ và trường đại học của bạn.</p>
+    </div>
+    <div class="tpr-body">
+      <form action="/tenant/profile" method="POST">
+        <div class="form-group">
+          <label class="form-label" for="profile-fullname">Họ và tên</label>
+          <input id="profile-fullname" type="text" name="fullName" value="<%= currentUser.fullName %>" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profile-email">Email</label>
+          <input id="profile-email" type="email" value="<%= currentUser.email %>" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profile-phone">Số điện thoại</label>
+          <input id="profile-phone" type="text" name="phone" value="<%= currentUser.phone %>" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profile-uni">Trường đại học</label>
+          <input id="profile-uni" type="text" name="university" value="<%= currentUser.university %>" class="form-control">
+        </div>
+        <button type="submit" class="tpr-submit">Lưu thay đổi</button>
+      </form>
+    </div>
+  </section>
 </div>
 
 <%- include('../partials/chantrang') %>

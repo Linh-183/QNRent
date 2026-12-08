@@ -6,7 +6,7 @@
   <main class="landlord-main">
     <%- include('../partials/thongbaonhanh') %>
     <div style="margin-bottom:20px;">
-      <a href="/landlord/rooms" style="font-size:13px; color:#1D4ED8; font-weight:600;">Quay lại danh sách phòng</a>
+      <a href="/landlord/rooms" style="font-size:13px; color:var(--color-secondary); font-weight:600;">← Quay lại danh sách phòng</a>
     </div>
     <div class="panel" style="max-width:720px;">
       <h1 class="font-display" style="font-size:26px; margin-bottom:20px;">Chỉnh sửa phòng <%= room.roomCode %></h1>
@@ -61,11 +61,11 @@
           <label class="form-label">Mô tả chi tiết</label>
           <textarea name="description" class="form-control" rows="3"><%= room.description %></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="background:#0B192C;">Lưu thay đổi</button>
         <div class="form-group">
           <label class="form-label">Lý do thay đổi giá (nếu có đổi giá)</label>
           <input type="text" name="priceChangeReason" class="form-control" placeholder="VD: Cập nhật nội thất, điều chỉnh theo thị trường...">
         </div>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
       </form>
 
       <div style="margin-top:24px; padding-top:16px; border-top:1px solid #E5E7EB;">

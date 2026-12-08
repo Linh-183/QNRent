@@ -43,7 +43,7 @@ test.describe('Phase 2: Landlord Full CRUD & Portal', () => {
     await expect(page.locator('body')).toContainText('QA-101');
 
     // 4. Edit Room
-    await page.getByRole('link', { name: 'Sửa' }).first().click();
+    await page.getByRole('link', { name: 'Sửa', exact: true }).first().click();
     await page.waitForURL(/\/landlord\/rooms\/.*\/edit/);
     await page.locator('input[name="price"]').fill('2450000');
     await page.getByRole('button', { name: /Lưu|Cập nhật/i }).click();

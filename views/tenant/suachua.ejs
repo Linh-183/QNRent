@@ -2,64 +2,168 @@
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
 
-<div class="container tenant-shell">
-  <%- include('../partials/menu-nguoithue') %>
-  <h1 class="font-display" style="font-size:28px; margin-bottom:24px;">Yêu cầu sửa chữa &amp; Hỗ trợ</h1>
+<style>
+  .tenant-maint {
+    --tm-surface: var(--color-surface, #FFFFFF);
+    --tm-canvas: var(--color-canvas, #F4F7F9);
+    --tm-primary: var(--color-primary, #0E4D64);
+    --tm-action: var(--color-secondary, #0284C7);
+    --tm-ink: var(--color-text, #0F232E);
+    --tm-secondary: var(--color-text-secondary, #475D6B);
+    --tm-border: var(--color-border, #D5E0E8);
+    color: var(--tm-ink);
+  }
+  .tenant-maint .tm-title {
+    font-size: clamp(22px, 3.5vw, 28px);
+    color: var(--tm-ink);
+    margin: 0 0 24px;
+  }
+  .tenant-maint .tm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .tenant-maint .tm-panel {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 6px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(15, 35, 46, 0.04);
+  }
+  .tenant-maint .tm-panel-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--tm-ink);
+    padding-bottom: 12px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--tm-border);
+  }
+  .tenant-maint .form-label {
+    color: var(--tm-secondary);
+    font-weight: 600;
+  }
+  .tenant-maint .form-control {
+    min-height: 44px;
+    border: 1px solid var(--tm-border);
+    border-radius: 6px;
+    color: var(--tm-ink);
+    background: var(--tm-surface);
+  }
+  .tenant-maint .form-control:focus {
+    border-color: var(--tm-action);
+    outline: none;
+  }
+  .tenant-maint .tm-submit {
+    min-height: 44px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tm-action);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tenant-maint .tm-submit:hover { background: #0369A1; }
+  .tenant-maint .tm-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--tm-border);
+  }
+  .tenant-maint .tm-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .tenant-maint .tm-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tenant-maint .tm-item-desc {
+    font-size: 13px;
+    color: var(--tm-secondary);
+    margin: 6px 0 0;
+    line-height: 1.5;
+  }
+  .tenant-maint .tm-empty {
+    padding: 16px;
+    background: var(--tm-canvas);
+    border: 1px dashed var(--tm-border);
+    border-radius: 6px;
+    color: var(--tm-secondary);
+    font-size: 14px;
+  }
+  @media (max-width: 960px) {
+    .tenant-maint .tm-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .tenant-maint .tm-panel { padding: 16px; }
+    .tenant-maint .tm-submit { width: 100%; }
+  }
+</style>
 
-  <div class="grid-2">
-    <div class="panel">
-      <h3 class="panel-title">Gửi yêu cầu mới</h3>
+<div class="container tenant-shell tenant-maint">
+  <%- include('../partials/menu-nguoithue') %>
+
+  <h1 class="font-display tm-title">Yêu cầu sửa chữa &amp; Hỗ trợ</h1>
+
+  <div class="tm-grid">
+    <section class="tm-panel">
+      <h2 class="tm-panel-title">Gửi yêu cầu mới</h2>
       <% if (contracts.length === 0) { %>
-        <p style="color:var(--text-muted);">Bạn cần có hợp đồng thuê phòng đang hiệu lực để gửi yêu cầu sửa chữa.</p>
+        <div class="tm-empty">
+          Bạn cần có hợp đồng thuê phòng đang hiệu lực để gửi yêu cầu sửa chữa.
+        </div>
       <% } else { %>
         <form action="/tenant/maintenance" method="POST">
           <div class="form-group">
-            <label class="form-label">Phòng đang thuê</label>
-            <select name="roomId" class="form-control" required>
+            <label class="form-label" for="maint-room">Phòng đang thuê</label>
+            <select id="maint-room" name="roomId" class="form-control" required>
               <% contracts.forEach(c => { %>
                 <option value="<%= c.room._id %>"><%= c.room.roomCode %> — <%= c.room.title %></option>
               <% }) %>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Tiêu đề sự cố</label>
-            <input type="text" name="title" class="form-control" required placeholder="Ví dụ: Hỏng bóng đèn phòng tắm">
+            <label class="form-label" for="maint-title">Tiêu đề sự cố</label>
+            <input id="maint-title" type="text" name="title" class="form-control" required placeholder="Ví dụ: Hỏng bóng đèn phòng tắm">
           </div>
           <div class="form-group">
-            <label class="form-label">Mức độ ưu tiên</label>
-            <select name="priority" class="form-control">
+            <label class="form-label" for="maint-priority">Mức độ ưu tiên</label>
+            <select id="maint-priority" name="priority" class="form-control">
               <option value="low">Thấp</option>
               <option value="medium" selected>Trung bình</option>
               <option value="high">Khẩn cấp</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Mô tả chi tiết</label>
-            <textarea name="description" class="form-control" rows="3" required></textarea>
+            <label class="form-label" for="maint-desc">Mô tả chi tiết</label>
+            <textarea id="maint-desc" name="description" class="form-control" rows="3" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Gửi yêu cầu</button>
+          <button type="submit" class="tm-submit">Gửi yêu cầu</button>
         </form>
       <% } %>
-    </div>
+    </section>
 
-    <div class="panel">
-      <h3 class="panel-title">Lịch sử yêu cầu</h3>
+    <section class="tm-panel">
+      <h2 class="tm-panel-title">Lịch sử yêu cầu</h2>
       <% if (maintenances.length === 0) { %>
-        <p style="color:var(--text-muted);">Chưa có yêu cầu sửa chữa nào.</p>
+        <div class="tm-empty">Chưa có yêu cầu sửa chữa nào.</div>
       <% } else { %>
         <% maintenances.forEach(m => { %>
-          <div style="padding:12px 0; border-bottom:1px solid var(--border-hairline);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="tm-item">
+            <div class="tm-item-head">
               <strong><%= m.title %></strong>
               <span class="badge <%= m.status === 'resolved' ? 'badge-ok' : m.status === 'in_progress' ? 'badge-warn' : 'badge-neutral' %>">
                 <%= m.status === 'resolved' ? 'Đã xử lý' : m.status === 'in_progress' ? 'Đang xử lý' : 'Mới gửi' %>
               </span>
             </div>
-            <p style="font-size:13px; color:var(--text-secondary); margin:6px 0 0;"><%= m.description %></p>
+            <p class="tm-item-desc"><%= m.description %></p>
           </div>
         <% }) %>
       <% } %>
-    </div>
+    </section>
   </div>
 </div>
 

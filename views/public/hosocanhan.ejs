@@ -1,254 +1,184 @@
-﻿<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title || 'Hồ sơ cá nhân — QNRent' %></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'brand-navy': '#0B192C',
-            'electric-blue': '#1D4ED8',
-            'warm-accent': '#9A4D22',
-            'light-primary': '#0B192C',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#162A45',
-            'light-secondary': '#1D4ED8',
-            'light-secondary-container': '#DBEAFE',
-            'light-on-secondary-container': '#1E3A8A',
-            'light-tertiary': '#9A4D22',
-            'light-tertiary-container': '#F5EAE2',
-            'light-on-tertiary-container': '#5C2B0E',
-            'light-background': '#FAF9F6',
-            'light-on-background': '#1A1D23',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F4F2ED',
-            'light-surface-container': '#ECEAE4',
-            'light-on-surface': '#1A1D23',
-            'light-on-surface-variant': '#4B5058',
-            'light-outline-variant': '#D5D2CA',
-          },
-          fontFamily: {
-            'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-            'body': ['"Be Vietnam Pro"', 'sans-serif'],
-            'label': ['"Be Vietnam Pro"', 'sans-serif'],
-            'mono': ['"Spline Sans Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
-  <div class="min-h-screen flex flex-col">
+﻿<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-    <%- include('../partials/dautrang') %>
+<%
+  const user = currentUser || {};
+  const isLandlord = user.role === 'chutro';
+  const roleLabel = isLandlord ? 'Chủ trọ' : 'Người thuê / Sinh viên';
+  const dobValue = user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '';
+%>
 
-    <%
-      const user = currentUser || {};
-      const isLandlord = user.role === 'chutro';
-      const roleLabel = isLandlord ? 'Chủ trọ' : 'Người thuê / Sinh viên';
-      const dobValue = user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '';
-    %>
-
-    <!-- PAGE INTRO -->
-    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <span class="font-label text-xs font-semibold uppercase tracking-wider text-light-tertiary">
-            Hồ sơ tài khoản · <%= roleLabel %>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E]">
+  <!-- PAGE INTRO -->
+  <section class="bg-white border-b border-[#D5E0E8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+          Hồ sơ tài khoản · <%= roleLabel %>
+        </span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E]">
+            <%= user.fullName || 'Thông tin cá nhân' %>
+          </h1>
+          <span class="rounded bg-[#E0F2FE] text-[#0E4D64] px-3 py-0.5 text-xs font-semibold">
+            <%= roleLabel %>
           </span>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="font-headline text-2xl lg:text-3xl font-semibold text-light-on-surface">
-              <%= user.fullName || 'Thông tin cá nhân' %>
-            </h1>
-            <span class="rounded bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-xs font-semibold">
-              <%= roleLabel %>
+          <% if (user.isVerified) { %>
+            <span class="rounded bg-[#DCFCE7] text-[#15803D] px-3 py-0.5 text-xs font-semibold">
+              Đã xác minh
             </span>
-            <% if (user.isVerified) { %>
-              <span class="rounded bg-[#DCFCE7] text-[#14532D] px-2.5 py-0.5 font-label text-xs font-semibold">
-                Đã xác minh
-              </span>
-            <% } %>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <% if (isLandlord) { %>
-            <a href="/landlord" class="rounded border border-light-outline-variant bg-light-background px-4 py-2 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-              Bảng điều khiển chủ trọ
-            </a>
-            <a href="/landlord/rooms" class="rounded bg-light-primary text-light-on-primary px-4 py-2 font-label text-xs font-semibold hover:bg-light-primary-container transition-colors">
-              + Đăng phòng mới
-            </a>
-          <% } else { %>
-            <a href="/search" class="rounded border border-light-outline-variant bg-light-background px-4 py-2 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-              Tìm phòng trọ
-            </a>
-            <a href="/student-posts" class="rounded bg-light-primary text-light-on-primary px-4 py-2 font-label text-xs font-semibold hover:bg-light-primary-container transition-colors">
-              Đăng bài tìm trọ / ở ghép
-            </a>
           <% } %>
         </div>
       </div>
-    </section>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <% if (isLandlord) { %>
+          <a href="/landlord" class="min-h-[40px] inline-flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] transition-colors">
+            Bảng điều khiển chủ trọ
+          </a>
+          <a href="/landlord/rooms" class="min-h-[40px] inline-flex items-center rounded-md bg-[#0E4D64] text-white px-4 py-2 text-xs font-semibold hover:bg-[#093849] transition-colors">
+            + Đăng phòng mới
+          </a>
+        <% } else { %>
+          <a href="/search" class="min-h-[40px] inline-flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] transition-colors">
+            Tìm phòng trọ
+          </a>
+          <a href="/student-posts" class="min-h-[40px] inline-flex items-center rounded-md bg-[#0E4D64] text-white px-4 py-2 text-xs font-semibold hover:bg-[#093849] transition-colors">
+            Đăng bài tìm trọ / ở ghép
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </section>
 
-        <!-- LEFT: PROFILE FORM (8 cols) -->
-        <section class="lg:col-span-8 rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-6">
-          <div class="pb-4 border-b border-light-outline-variant mb-6">
-            <h2 class="font-headline text-lg font-semibold text-light-on-surface">
-              <%= isLandlord ? 'Thông tin chủ trọ & Liên hệ' : 'Thông tin sinh viên / Người thuê' %>
-            </h2>
-            <p class="text-sm text-light-on-surface-variant">
-              <%= isLandlord
-                ? 'Cập nhật họ tên, số điện thoại và địa chỉ để người thuê dễ dàng liên hệ đặt lịch xem phòng.'
-                : 'Cập nhật thông tin cá nhân và trường học để tăng độ tin cậy khi đặt lịch xem phòng hoặc tìm bạn ở ghép.' %>
-            </p>
+  <!-- MAIN CONTENT -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT: PROFILE FORM (8 cols) -->
+      <section class="lg:col-span-8 rounded-md bg-white shadow-sm border border-[#D5E0E8] p-6">
+        <div class="pb-4 border-b border-[#D5E0E8] mb-6">
+          <h2 class="font-display text-lg font-bold text-[#0F232E]">
+            <%= isLandlord ? 'Thông tin chủ trọ & Liên hệ' : 'Thông tin sinh viên / Người thuê' %>
+          </h2>
+          <p class="text-sm text-[#475D6B] mt-1">
+            <%= isLandlord
+              ? 'Cập nhật họ tên, số điện thoại và địa chỉ để người thuê dễ dàng liên hệ đặt lịch xem phòng.'
+              : 'Cập nhật thông tin cá nhân và trường học để tăng độ tin cậy khi đặt lịch xem phòng hoặc tìm bạn ở ghép.' %>
+          </p>
+        </div>
+
+        <form action="/profile" method="POST" enctype="multipart/form-data" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Họ và tên *</label>
+              <input type="text" name="fullName" required value="<%= user.fullName || '' %>" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Tên đăng nhập</label>
+              <input type="text" name="username" value="<%= user.username || '' %>" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+            </div>
           </div>
 
-          <form action="/profile" method="POST" enctype="multipart/form-data" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Họ và tên *</label>
-                <input type="text" name="fullName" required value="<%= user.fullName || '' %>" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Tên đăng nhập</label>
-                <input type="text" name="username" value="<%= user.username || '' %>" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Email</label>
-                <input type="email" value="<%= user.email || '' %>" disabled class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm text-light-on-surface-variant cursor-not-allowed">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Số điện thoại</label>
-                <input type="text" name="phone" value="<%= user.phone || '' %>" placeholder="09xx xxx xxx" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Ngày sinh</label>
-                <input type="date" name="dateOfBirth" value="<%= dobValue %>" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Giới tính</label>
-                <select name="gender" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-                  <option value="">Chọn giới tính</option>
-                  <option value="Nam" <%= user.gender === 'Nam' ? 'selected' : '' %>>Nam</option>
-                  <option value="Nữ" <%= user.gender === 'Nữ' ? 'selected' : '' %>>Nữ</option>
-                  <option value="Khác" <%= user.gender === 'Khác' ? 'selected' : '' %>>Khác</option>
-                </select>
-              </div>
-            </div>
-
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-light-on-surface mb-1">
-                <%= isLandlord ? 'Địa chỉ liên hệ / Khu trọ chính' : 'Địa chỉ hiện tại / Quê quán' %>
-              </label>
-              <input type="text" name="address" value="<%= user.address || '' %>" placeholder="TP. Quy Nhơn, Bình Định" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Email</label>
+              <input type="email" value="<%= user.email || '' %>" disabled class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#EAF0F4] px-3.5 py-2 text-sm text-[#475D6B] cursor-not-allowed">
             </div>
-
-            <% if (!isLandlord) { %>
-              <div>
-                <label class="block text-xs font-semibold text-light-on-surface mb-1">Trường học / Nơi làm việc</label>
-                <input type="text" name="university" value="<%= user.university || '' %>" placeholder="VD: Đại học Quy Nhơn" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-              </div>
-            <% } %>
-
-            <div class="pt-4 border-t border-light-outline-variant">
-              <label class="block text-xs font-semibold text-light-on-surface mb-1">Đổi mật khẩu mới (để trống nếu không đổi)</label>
-              <input type="password" name="newPassword" placeholder="Tối thiểu 6 ký tự" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Số điện thoại</label>
+              <input type="text" name="phone" value="<%= user.phone || '' %>" placeholder="09xx xxx xxx" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
             </div>
+          </div>
 
-            <div class="flex items-center justify-end gap-3 pt-2">
-              <button type="submit" class="rounded bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-sm font-semibold hover:bg-light-primary-container transition-colors">
-                Lưu thay đổi
-              </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Ngày sinh</label>
+              <input type="date" name="dateOfBirth" value="<%= dobValue %>" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
             </div>
-          </form>
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Giới tính</label>
+              <select name="gender" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+                <option value="">Chọn giới tính</option>
+                <option value="Nam" <%= user.gender === 'Nam' ? 'selected' : '' %>>Nam</option>
+                <option value="Nữ" <%= user.gender === 'Nữ' ? 'selected' : '' %>>Nữ</option>
+                <option value="Khác" <%= user.gender === 'Khác' ? 'selected' : '' %>>Khác</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">
+              <%= isLandlord ? 'Địa chỉ liên hệ / Khu trọ chính' : 'Địa chỉ hiện tại / Quê quán' %>
+            </label>
+            <input type="text" name="address" value="<%= user.address || '' %>" placeholder="TP. Quy Nhơn, Bình Định" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+          </div>
+
+          <% if (!isLandlord) { %>
+            <div>
+              <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Trường học / Nơi làm việc</label>
+              <input type="text" name="university" value="<%= user.university || '' %>" placeholder="VD: Đại học Quy Nhơn" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+            </div>
+          <% } %>
+
+          <div class="pt-4 border-t border-[#D5E0E8]">
+            <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Đổi mật khẩu mới (để trống nếu không đổi)</label>
+            <input type="password" name="newPassword" placeholder="Tối thiểu 6 ký tự" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="submit" class="min-h-[44px] rounded-md bg-[#0E4D64] text-white px-6 py-2.5 text-sm font-semibold hover:bg-[#093849] transition-colors cursor-pointer">
+              Lưu thay đổi
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: ROLE-SPECIFIC WORKSPACE LINKS (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <section class="rounded-md bg-white border border-[#D5E0E8] p-6 flex flex-col gap-4 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+            <%= isLandlord ? 'Không gian Chủ trọ' : 'Không gian Người thuê' %>
+          </span>
+
+          <% if (isLandlord) { %>
+            <div class="flex flex-col gap-2">
+              <a href="/landlord" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Tổng quan khu trọ
+              </a>
+              <a href="/landlord/rooms" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Quản lý phòng &amp; tin đăng
+              </a>
+              <a href="/landlord/bookings" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Lịch hẹn xem phòng
+              </a>
+              <a href="/landlord/invoices" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Hóa đơn điện nước hàng tháng
+              </a>
+            </div>
+          <% } else { %>
+            <div class="flex flex-col gap-2">
+              <a href="/tenant/favorites" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Phòng trọ đã lưu
+              </a>
+              <a href="/tenant/bookings" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Lịch hẹn xem phòng của tôi
+              </a>
+              <a href="/student-posts" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Bài đăng tìm trọ &amp; ở ghép
+              </a>
+              <a href="/notifications" class="min-h-[44px] flex items-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2.5 text-xs font-semibold text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors">
+                Trung tâm thông báo
+              </a>
+            </div>
+          <% } %>
         </section>
+      </aside>
 
-        <!-- RIGHT: ROLE-SPECIFIC WORKSPACE LINKS (4 cols) -->
-        <aside class="lg:col-span-4 flex flex-col gap-6">
-          <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-4">
-            <span class="font-label text-xs font-semibold uppercase tracking-wider text-light-tertiary">
-              <%= isLandlord ? 'Không gian Chủ trọ' : 'Không gian Người thuê' %>
-            </span>
-
-            <% if (isLandlord) { %>
-              <div class="flex flex-col gap-2">
-                <a href="/landlord" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Tổng quan khu trọ
-                </a>
-                <a href="/landlord/rooms" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Quản lý phòng &amp; tin đăng
-                </a>
-                <a href="/landlord/bookings" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Lịch hẹn xem phòng
-                </a>
-                <a href="/landlord/invoices" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Hóa đơn điện nước hàng tháng
-                </a>
-              </div>
-            <% } else { %>
-              <div class="flex flex-col gap-2">
-                <a href="/tenant/favorites" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Phòng trọ đã lưu
-                </a>
-                <a href="/tenant/bookings" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Lịch hẹn xem phòng của tôi
-                </a>
-                <a href="/student-posts" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Bài đăng tìm trọ &amp; ở ghép
-                </a>
-                <a href="/notifications" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-xs font-semibold text-light-on-surface hover:border-light-primary transition-colors">
-                  Trung tâm thông báo
-                </a>
-              </div>
-            <% } %>
-          </section>
-        </aside>
-
-      </div>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-auto">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-headline text-sm font-semibold text-light-primary">QNRent · Quy Nhơn 2026</span>
-          <span class="text-xs text-light-on-surface-variant">Tìm đúng nơi ở, an tâm cuộc sống sinh viên.</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="/" class="font-label text-xs font-semibold text-light-on-surface-variant hover:text-light-primary">Trang chủ</a>
-          <a href="/search" class="font-label text-xs font-semibold text-light-on-surface-variant hover:text-light-primary">Tìm phòng</a>
-          <a href="/student-posts" class="font-label text-xs font-semibold text-light-on-surface-variant hover:text-light-primary">Sinh viên tìm trọ</a>
-          <a href="/notifications" class="font-label text-xs font-semibold text-light-on-surface-variant hover:text-light-primary">Thông báo</a>
-        </div>
-      </div>
-    </footer>
-
+    </div>
   </div>
+</main>
 
-  <script src="/js/header.js"></script>
-</body>
-</html>
+<%- include('../partials/chantrang') %>

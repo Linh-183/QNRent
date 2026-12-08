@@ -1,96 +1,30 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title || 'Tìm kiếm phòng trọ tại Quy Nhơn — QNRent' %></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'brand-navy': '#0B192C',
-            'electric-blue': '#1D4ED8',
-            'warm-accent': '#9A4D22',
-            'warm-accent-container': '#F5EAE2',
-            'success': '#15803D',
-            'on-success': '#FFFFFF',
-            'success-container': '#DCFCE7',
-            'on-success-container': '#14532D',
-            'warning': '#B45309',
-            'on-warning': '#FFFFFF',
-            'warning-container': '#FEF3C7',
-            'on-warning-container': '#78350F',
-            'light-primary': '#0B192C',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#162A45',
-            'light-on-primary-container': '#D6E3F3',
-            'light-secondary': '#1D4ED8',
-            'light-on-secondary': '#FFFFFF',
-            'light-secondary-container': '#DBEAFE',
-            'light-on-secondary-container': '#1E3A8A',
-            'light-tertiary': '#9A4D22',
-            'light-on-tertiary': '#FFFFFF',
-            'light-tertiary-container': '#F5EAE2',
-            'light-on-tertiary-container': '#4A2009',
-            'light-background': '#FAF9F6',
-            'light-on-background': '#111827',
-            'light-surface': '#FFFFFF',
-            'light-on-surface': '#111827',
-            'light-surface-variant': '#F3F2EE',
-            'light-on-surface-variant': '#4B5563',
-            'light-surface-container-low': '#F5F4F0',
-            'light-surface-container': '#ECEAE4',
-            'light-surface-container-high': '#E4E2DA',
-            'light-surface-container-highest': '#DCD9CF',
-            'light-outline': '#D1D5DB',
-            'light-outline-variant': '#E5E7EB'
-          },
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-            display: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-            mono: ['"Spline Sans Mono"', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background-color: #FAF9F6; color: #111827; }
-    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
-    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 9999px; background: #E5E7EB; }
-    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px; background: #1D4ED8; border: 2px solid #FFFFFF; box-shadow: 0 1px 4px rgba(11,25,44,0.28); margin-top: -6px; }
-  </style>
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#DBEAFE] selection:text-[#0B192C]">
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<style>
+  input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius:6px; background: #D5E0E8; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius:6px; background: #0284C7; border: 2px solid #FFFFFF; box-shadow: 0 1px 4px rgba(14,77,100,0.3); margin-top: -6px; }
+</style>
 
-  <%- include('../partials/dautrang') %>
-
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       <!-- LEFT FILTER SIDEBAR -->
-      <aside class="md:col-span-4 xl:col-span-3 bg-white border border-gray-200 rounded-2xl p-5 shadow-sm md:sticky md:top-20 space-y-6">
-        <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+      <aside class="md:col-span-4 xl:col-span-3 bg-white border border-[#D5E0E8] rounded-md p-5 shadow-sm md:sticky md:top-20 space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-[#D5E0E8]">
           <div>
-            <h2 class="text-base font-bold text-[#0B192C]">Bộ lọc tìm kiếm</h2>
-            <p class="text-xs text-gray-500">Cập nhật kết quả tức thì</p>
+            <h2 class="text-base font-bold text-[#0F232E]">Bộ lọc tìm kiếm</h2>
+            <p class="text-xs text-[#475D6B]">Cập nhật kết quả tức thì</p>
           </div>
-          <button id="reset-all-btn" type="button" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Đặt lại</button>
+          <button id="reset-all-btn" type="button" class="min-h-[36px] px-2 text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer">Đặt lại</button>
         </div>
 
         <!-- 1. Khu vực Quy Nhơn -->
         <div>
-          <label for="filter-area" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Khu vực Quy Nhơn</label>
-          <select id="filter-area" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3 py-2 text-sm text-[#111827] focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8]">
+          <label for="filter-area" class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Khu vực Quy Nhơn</label>
+          <select id="filter-area" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]">
             <option value="">Tất cả khu vực</option>
             <% (wards || []).forEach(w => { %>
               <option value="<%= w %>" <%= query.ward === w ? 'selected' : '' %>><%= w %></option>
@@ -100,8 +34,8 @@
 
         <!-- 2. Loại hình phòng -->
         <div>
-          <label for="filter-type" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Loại hình phòng</label>
-          <select id="filter-type" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3 py-2 text-sm text-[#111827] focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8]">
+          <label for="filter-type" class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Loại hình phòng</label>
+          <select id="filter-type" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]">
             <option value="">Tất cả loại phòng</option>
             <option value="Phòng trọ" <%= query.roomType === 'Phòng trọ' ? 'selected' : '' %>>Phòng trọ sinh viên</option>
             <option value="Chung cư mini" <%= query.roomType === 'Chung cư mini' ? 'selected' : '' %>>Căn hộ mini / Studio</option>
@@ -113,94 +47,94 @@
         <!-- 3. Giá thuê tối đa + 4 Presets -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Giá thuê tối đa</span>
-            <span id="price-display" class="font-mono text-xs font-semibold text-[#1D4ED8]">≤ 6.000.000đ</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#475D6B]">Giá thuê tối đa</span>
+            <span id="price-display" class="font-mono text-xs font-semibold text-[#0284C7]">≤ 6.000.000đ</span>
           </div>
-          <input id="price-range" type="range" min="1000000" max="6000000" step="100000" value="6000000" class="w-full">
+          <input id="price-range" type="range" min="1000000" max="6000000" step="100000" value="<%= query.maxPrice || 6000000 %>" class="w-full">
           <div class="grid grid-cols-2 gap-1.5 mt-3">
-            <button type="button" data-price="1800000" class="price-preset px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition">Dưới 1.8tr</button>
-            <button type="button" data-price="2500000" class="price-preset px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition">Dưới 2.5tr</button>
-            <button type="button" data-price="3500000" class="price-preset px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition">Dưới 3.5tr</button>
-            <button type="button" data-price="6000000" class="price-preset px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition">Tất cả giá</button>
+            <button type="button" data-price="1800000" class="price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">Dưới 1.8tr</button>
+            <button type="button" data-price="2500000" class="price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">Dưới 2.5tr</button>
+            <button type="button" data-price="3500000" class="price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer">Dưới 3.5tr</button>
+            <button type="button" data-price="6000000" class="price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#0284C7] bg-[#E0F2FE] text-xs font-semibold text-[#0E4D64] transition cursor-pointer">Tất cả giá</button>
           </div>
         </div>
 
         <!-- 4. Giá điện (theo kWh) -->
         <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Giá điện (theo kWh)</span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Giá điện (theo kWh)</span>
           <div class="space-y-1.5 text-sm">
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="electric-tier" value="all" checked class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Tất cả mức giá</span>
+              <input type="radio" name="electric-tier" value="all" checked class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Tất cả mức giá</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="electric-tier" value="3500" class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">≤ 3.500đ/kWh (giá tốt)</span>
+              <input type="radio" name="electric-tier" value="3500" class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">≤ 3.500đ/kWh (giá tốt)</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="electric-tier" value="4000" class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">≤ 4.000đ/kWh</span>
+              <input type="radio" name="electric-tier" value="4000" class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">≤ 4.000đ/kWh</span>
             </label>
           </div>
         </div>
 
         <!-- 5. Giá nước sinh hoạt -->
         <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Giá nước sinh hoạt</span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Giá nước sinh hoạt</span>
           <div class="space-y-1.5 text-sm">
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="water-tier" value="all" checked class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Tất cả mức giá</span>
+              <input type="radio" name="water-tier" value="all" checked class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Tất cả mức giá</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="water-tier" value="15000" class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">≤ 15.000đ/m³ hoặc ≤ 80k/người</span>
+              <input type="radio" name="water-tier" value="15000" class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">≤ 15.000đ/m³ hoặc ≤ 80k/người</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="water-tier" value="20000" class="text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">≤ 20.000đ/m³</span>
+              <input type="radio" name="water-tier" value="20000" class="text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">≤ 20.000đ/m³</span>
             </label>
           </div>
         </div>
 
         <!-- 6. Khoảng cách tối đa -->
         <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Khoảng cách tối đa</span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Khoảng cách tối đa</span>
           <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-dist="1" class="dist-btn px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] transition">≤ 1 km</button>
-            <button type="button" data-dist="2" class="dist-btn px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] transition">≤ 2 km</button>
-            <button type="button" data-dist="4" class="dist-btn px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] transition">≤ 4 km</button>
-            <button type="button" data-dist="99" class="dist-btn px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition">Mọi khoảng cách</button>
+            <button type="button" data-dist="1" class="dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] transition cursor-pointer">≤ 1 km</button>
+            <button type="button" data-dist="2" class="dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] transition cursor-pointer">≤ 2 km</button>
+            <button type="button" data-dist="4" class="dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] transition cursor-pointer">≤ 4 km</button>
+            <button type="button" data-dist="99" class="dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#0284C7] bg-[#E0F2FE] text-xs font-semibold text-[#0E4D64] transition cursor-pointer">Mọi khoảng cách</button>
           </div>
         </div>
 
         <!-- 7. Nhu cầu ở & Tiện ích -->
         <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Nhu cầu ở &amp; Tiện ích</span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#475D6B] mb-2">Nhu cầu ở &amp; Tiện ích</span>
           <div class="space-y-2 text-sm">
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="Điều hòa" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Có điều hòa</span>
+              <input type="checkbox" value="Điều hòa" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Có điều hòa</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="Máy giặt" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Máy giặt</span>
+              <input type="checkbox" value="Máy giặt" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Máy giặt</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="Gác lửng" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Có gác lửng</span>
+              <input type="checkbox" value="Gác lửng" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Có gác lửng</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="Giờ giấc tự do" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Giờ giấc tự do</span>
+              <input type="checkbox" value="Giờ giấc tự do" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Giờ giấc tự do</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="Không chung chủ" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Không chung chủ</span>
+              <input type="checkbox" value="Không chung chủ" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Không chung chủ</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="verified" class="need-checkbox rounded text-[#1D4ED8] focus:ring-[#1D4ED8]">
-              <span class="text-gray-700">Chủ trọ đã xác minh</span>
+              <input type="checkbox" value="verified" class="need-checkbox rounded text-[#0284C7] focus:ring-[#0284C7]">
+              <span class="text-[#0F232E]">Chủ trọ đã xác minh</span>
             </label>
           </div>
         </div>
@@ -209,19 +143,28 @@
       <!-- RIGHT RESULTS COLUMN -->
       <section class="md:col-span-8 xl:col-span-9 space-y-4">
         <!-- Results Header + Active Filter Chips -->
-        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
+        <div class="bg-white border border-[#D5E0E8] rounded-md p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm text-gray-600">
-              Hiển thị <span id="result-count" class="font-bold text-[#0B192C]"><%= (rooms || []).length %></span> phòng trọ phù hợp
+            <p class="text-sm text-[#475D6B]">
+              Hiển thị <span id="result-count" class="font-bold text-[#0E4D64]"><%= (rooms || []).length %></span> phòng trọ phù hợp
             </p>
-            <input
-              type="text"
-              id="quick-keyword"
-              name="q"
-              value="<%= query.q || '' %>"
-              placeholder="Tìm tên phòng, đường, phường..."
-              class="w-full sm:w-64 rounded-xl border border-gray-300 bg-[#FAF9F6] px-3 py-1.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white"
-            >
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <input
+                type="text"
+                id="quick-keyword"
+                name="q"
+                value="<%= query.q || '' %>"
+                placeholder="Tìm tên phòng, đường, phường..."
+                class="w-full sm:w-64 min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white"
+              >
+              <select id="filter-sort" aria-label="Sắp xếp" class="min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+                <option value="recommended">Đề xuất</option>
+                <option value="price-asc">Giá thấp đến cao</option>
+                <option value="price-desc">Giá cao đến thấp</option>
+                <option value="dist-asc">Gần ĐHQN nhất</option>
+                <option value="area-desc">Diện tích lớn nhất</option>
+              </select>
+            </div>
           </div>
           <div id="active-chips" class="flex flex-wrap items-center gap-2 mt-3 hidden"></div>
         </div>
@@ -240,7 +183,8 @@
             const amenitiesStr = (room.amenities || []).join(',');
           %>
             <article
-              class="room-card bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col"
+              class="room-card bg-white border border-[#D5E0E8] rounded-md overflow-hidden shadow-sm hover:shadow-md hover:border-[#0284C7] transition-all duration-200 flex flex-col"
+              data-id="<%= room._id %>"
               data-title="<%= (room.title || '').toLowerCase() %>"
               data-address="<%= (room.address || '').toLowerCase() %>"
               data-ward="<%= ward %>"
@@ -253,64 +197,67 @@
               data-amenities="<%= amenitiesStr %>"
               data-verified="<%= isVerified ? 'true' : 'false' %>"
             >
-              <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+              <div class="relative aspect-[16/10] bg-[#EAF0F4] overflow-hidden">
                 <img src="<%= img %>" alt="<%= room.title %>" class="w-full h-full object-cover">
                 <div class="absolute top-3 left-3 right-24 flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-full bg-[#0B192C]/85 text-white text-[11px] font-semibold backdrop-blur-sm"><%= ward %></span>
+                  <span class="px-2.5 py-1 rounded bg-[#0E4D64]/90 text-white text-[11px] font-semibold backdrop-blur-sm"><%= ward %></span>
                   <% if (isVerified) { %>
-                    <span class="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#14532D] text-[11px] font-semibold">Đã xác minh</span>
+                    <span class="px-2.5 py-1 rounded bg-[#DCFCE7] text-[#15803D] text-[11px] font-semibold">Đã xác minh</span>
                   <% } %>
                   <% if (room.isGoodPrice) { %>
-                    <span class="px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-[11px] font-semibold">Giá tốt</span>
+                    <span class="px-2.5 py-1 rounded bg-[#FFF1EB] text-[#E05A2B] text-[11px] font-semibold">Giá tốt</span>
                   <% } %>
                   <% if (room.isNewListing) { %>
-                    <span class="px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#1E40AF] text-[11px] font-semibold">Mới đăng</span>
+                    <span class="px-2.5 py-1 rounded bg-[#E0F2FE] text-[#0E4D64] text-[11px] font-semibold">Mới đăng</span>
                   <% } %>
                 </div>
-                <button type="button" class="save-room-btn absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-[#0B192C] text-[11px] font-semibold border border-gray-200 hover:bg-[#DBEAFE] hover:text-[#1D4ED8] transition" data-id="<%= room._id %>">
+                <button type="button" class="save-room-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-white/95 text-[#0F232E] text-[11px] font-semibold border border-[#D5E0E8] hover:bg-[#E0F2FE] hover:text-[#0284C7] transition cursor-pointer" data-id="<%= room._id %>">
                   Lưu phòng
                 </button>
               </div>
 
               <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                <div class="flex items-start justify-between gap-2 mb-2">
-                  <h3 class="text-base font-bold text-[#0B192C] leading-snug line-clamp-2">
-                    <a href="/rooms/<%= room._id %>" class="hover:text-[#1D4ED8] transition"><%= room.title %></a>
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="text-base font-bold text-[#0F232E] leading-snug line-clamp-2">
+                    <a href="/rooms/<%= room._id %>" class="hover:text-[#0284C7] transition"><%= room.title %></a>
                   </h3>
                 </div>
-                <p class="text-xs text-gray-500 mb-3 line-clamp-1"><%= room.address || (ward + ', TP. Quy Nhơn') %></p>
+                <p class="text-xs text-[#475D6B] mb-3 line-clamp-1"><%= room.address || (ward + ', TP. Quy Nhơn') %></p>
 
                 <!-- 6-cell Transparent Cost & Distance Spec Grid -->
-                <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-[#FAF9F6] border border-gray-200/80 text-xs mb-4">
+                <div class="grid grid-cols-3 gap-2 p-3 rounded-md bg-[#F4F7F9] border border-[#D5E0E8] text-xs mb-4">
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Giá thuê</span>
-                    <span class="font-mono font-bold text-[#1D4ED8]"><%= (typeof formatVND === 'function') ? formatVND(room.price) : (room.price || 0).toLocaleString('vi-VN') + 'đ' %></span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Giá thuê</span>
+                    <span class="font-mono font-bold text-[#E05A2B]"><%= (typeof formatVND === 'function') ? formatVND(room.price) : (room.price || 0).toLocaleString('vi-VN') + 'đ' %></span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Diện tích</span>
-                    <span class="font-mono font-semibold text-[#0B192C]"><%= area %> m²</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Diện tích</span>
+                    <span class="font-mono font-semibold text-[#0F232E]"><%= area %> m²</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Tiền cọc</span>
-                    <span class="font-mono font-semibold text-[#0B192C]"><%= (deposit / 1000000).toFixed(1).replace('.0','') %>tr</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Tiền cọc</span>
+                    <span class="font-mono font-semibold text-[#0F232E]"><%= (deposit / 1000000).toFixed(1).replace('.0','') %>tr</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Giá điện</span>
-                    <span class="font-mono font-semibold text-[#0B192C]"><%= electricPrice.toLocaleString('vi-VN') %>đ</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Giá điện</span>
+                    <span class="font-mono font-semibold text-[#0F232E]"><%= electricPrice.toLocaleString('vi-VN') %>đ</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Giá nước</span>
-                    <span class="font-mono font-semibold text-[#0B192C]"><%= waterPrice.toLocaleString('vi-VN') %>đ</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Giá nước</span>
+                    <span class="font-mono font-semibold text-[#0F232E]"><%= waterPrice.toLocaleString('vi-VN') %>đ</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-gray-400">Cách ĐHQN</span>
-                    <span class="font-mono font-semibold text-[#9A4D22]"><%= dist %> km</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-[#64748B]">Cách ĐHQN</span>
+                    <span class="font-mono font-semibold text-[#0E4D64]"><%= dist %> km</span>
                   </div>
                 </div>
 
-                <div class="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
-                  <span class="text-xs text-gray-500"><%= room.roomType || 'Phòng trọ' %></span>
-                  <a href="/rooms/<%= room._id %>" class="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:underline">
+                <div class="mt-auto flex items-center justify-between pt-3 border-t border-[#D5E0E8] gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#475D6B] cursor-pointer">
+                    <input type="checkbox" class="compare-checkbox rounded border-[#D5E0E8] text-[#0284C7] focus:ring-[#0284C7]" value="<%= room._id %>" data-title="<%= room.title %>">
+                    <span>So sánh</span>
+                  </label>
+                  <a href="/rooms/<%= room._id %>" class="inline-flex items-center gap-1 min-h-[36px] text-xs font-semibold text-[#0284C7] hover:underline">
                     Xem chi tiết →
                   </a>
                 </div>
@@ -320,201 +267,227 @@
         </div>
 
         <!-- Empty State -->
-        <div id="empty-state" class="<%= (rooms && rooms.length > 0) ? 'hidden' : '' %> bg-white border border-gray-200 rounded-2xl p-12 text-center shadow-sm">
-          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#F5F4F0] flex items-center justify-center text-[#0B192C]">
+        <div id="empty-state" class="<%= (rooms && rooms.length > 0) ? 'hidden' : '' %> bg-white border border-[#D5E0E8] rounded-md p-12 text-center shadow-sm">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-md bg-[#EAF0F4] flex items-center justify-center text-[#0E4D64]">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
           </div>
-          <p class="text-base font-bold text-[#0B192C] mb-1">Chưa tìm thấy phòng trọ phù hợp</p>
-          <p class="text-sm text-gray-500 mb-5">Thử nới rộng khoảng giá, khoảng cách hoặc đặt lại bộ lọc để xem thêm lựa chọn.</p>
-          <button id="empty-reset-btn" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#1D4ED8] active:scale-[0.98] transition-all">Đặt lại tất cả bộ lọc</button>
+          <p class="text-base font-bold text-[#0F232E] mb-1">Chưa tìm thấy phòng trọ phù hợp</p>
+          <p class="text-sm text-[#475D6B] mb-5">Thử nới rộng khoảng giá, khoảng cách hoặc đặt lại bộ lọc để xem thêm lựa chọn.</p>
+          <button id="empty-reset-btn" type="button" class="min-h-[44px] px-5 py-2.5 rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition-all cursor-pointer">Đặt lại tất cả bộ lọc</button>
         </div>
       </section>
     </div>
-  </main>
+  </div>
 
-  <script src="/js/header.js"></script>
-  <script>
-    (function () {
-      const quickKeyword = document.getElementById('quick-keyword');
-      const filterSort = document.getElementById('filter-sort');
-      const filterArea = document.getElementById('filter-area');
-      const filterType = document.getElementById('filter-type');
-      const priceRange = document.getElementById('price-range');
-      const priceDisplay = document.getElementById('price-display');
-      const pricePresets = document.querySelectorAll('.price-preset');
-      const electricRadios = document.querySelectorAll('input[name="electric-tier"]');
-      const waterRadios = document.querySelectorAll('input[name="water-tier"]');
-      const distBtns = document.querySelectorAll('.dist-btn');
-      const needCheckboxes = document.querySelectorAll('.need-checkbox');
-      const resetAllBtn = document.getElementById('reset-all-btn');
-      const emptyResetBtn = document.getElementById('empty-reset-btn');
-      const activeChips = document.getElementById('active-chips');
-      const roomsGrid = document.getElementById('rooms-grid');
-      const emptyState = document.getElementById('empty-state');
-      const resultCount = document.getElementById('result-count');
+  <!-- FLOATING COMPARE BAR -->
+  <div id="compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl bg-[#0E4D64] text-white rounded-md px-5 py-3 shadow-xl flex flex-wrap items-center justify-between gap-3">
+    <div class="text-sm font-semibold">
+      Đã chọn <span id="compare-count" class="font-mono text-[#BAE6FD]">0</span>/3 phòng để so sánh
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="compare-clear-btn" type="button" class="min-h-[36px] px-3 py-1.5 rounded border border-white/25 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer">Bỏ chọn</button>
+      <a id="compare-go-btn" href="/compare" class="min-h-[36px] inline-flex items-center px-4 py-1.5 rounded bg-[#0284C7] text-white text-xs font-bold hover:bg-[#0369A1]">So sánh ngay →</a>
+    </div>
+  </div>
+</main>
 
-      let maxDist = 99;
+<script>
+  (function () {
+    const quickKeyword = document.getElementById('quick-keyword');
+    const filterSort = document.getElementById('filter-sort');
+    const filterArea = document.getElementById('filter-area');
+    const filterType = document.getElementById('filter-type');
+    const priceRange = document.getElementById('price-range');
+    const priceDisplay = document.getElementById('price-display');
+    const pricePresets = document.querySelectorAll('.price-preset');
+    const electricRadios = document.querySelectorAll('input[name="electric-tier"]');
+    const waterRadios = document.querySelectorAll('input[name="water-tier"]');
+    const distBtns = document.querySelectorAll('.dist-btn');
+    const needCheckboxes = document.querySelectorAll('.need-checkbox');
+    const resetAllBtn = document.getElementById('reset-all-btn');
+    const emptyResetBtn = document.getElementById('empty-reset-btn');
+    const activeChips = document.getElementById('active-chips');
+    const roomsGrid = document.getElementById('rooms-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultCount = document.getElementById('result-count');
 
-      function formatVnd(n) {
-        return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' VNĐ';
-      }
+    let maxDist = 99;
 
-      function applyFilters() {
-        const kw = (quickKeyword && quickKeyword.value ? quickKeyword.value : '').trim().toLowerCase();
-        const area = filterArea.value;
-        const type = filterType.value;
-        const maxPrice = Number(priceRange.value);
-        const elecMax = document.querySelector('input[name="electric-tier"]:checked').value;
-        const waterMax = document.querySelector('input[name="water-tier"]:checked').value;
-        const selectedNeeds = Array.from(needCheckboxes).filter(c => c.checked).map(c => c.value);
+    function formatVnd(n) {
+      return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' VNĐ';
+    }
 
-        priceDisplay.textContent = maxPrice >= 6000000 ? 'Mọi mức giá' : '≤ ' + formatVnd(maxPrice);
+    function applyFilters() {
+      const kw = (quickKeyword && quickKeyword.value ? quickKeyword.value : '').trim().toLowerCase();
+      const area = filterArea.value;
+      const type = filterType.value;
+      const maxPrice = Number(priceRange.value);
+      const elecMax = document.querySelector('input[name="electric-tier"]:checked').value;
+      const waterMax = document.querySelector('input[name="water-tier"]:checked').value;
+      const selectedNeeds = Array.from(needCheckboxes).filter(c => c.checked).map(c => c.value);
 
-        const cards = Array.from(roomsGrid.querySelectorAll('.room-card'));
-        const visible = [];
+      priceDisplay.textContent = maxPrice >= 6000000 ? 'Mọi mức giá' : '≤ ' + formatVnd(maxPrice);
 
-        cards.forEach(card => {
-          const title = card.dataset.title || '';
-          const address = card.dataset.address || '';
-          const ward = card.dataset.ward || '';
-          const rType = card.dataset.type || '';
-          const price = Number(card.dataset.price || 0);
-          const elec = Number(card.dataset.electric || 0);
-          const water = Number(card.dataset.water || 0);
-          const dist = Number(card.dataset.dist || 0);
-          const amenities = (card.dataset.amenities || '').toLowerCase();
-          const verified = card.dataset.verified === 'true';
+      const cards = Array.from(roomsGrid.querySelectorAll('.room-card'));
+      const visible = [];
 
-          let ok = true;
-          if (kw && !title.includes(kw) && !address.includes(kw) && !ward.toLowerCase().includes(kw)) ok = false;
-          if (area && ward !== area) ok = false;
-          if (type && rType !== type) ok = false;
-          if (maxPrice < 6000000 && price > maxPrice) ok = false;
-          if (elecMax !== 'all' && elec > Number(elecMax)) ok = false;
-          if (waterMax !== 'all' && water > Number(waterMax)) ok = false;
-          if (maxDist < 99 && dist > maxDist) ok = false;
+      cards.forEach(card => {
+        const title = card.dataset.title || '';
+        const address = card.dataset.address || '';
+        const ward = card.dataset.ward || '';
+        const rType = card.dataset.type || '';
+        const price = Number(card.dataset.price || 0);
+        const elec = Number(card.dataset.electric || 0);
+        const water = Number(card.dataset.water || 0);
+        const dist = Number(card.dataset.dist || 0);
+        const amenities = (card.dataset.amenities || '').toLowerCase();
+        const verified = card.dataset.verified === 'true';
 
-          selectedNeeds.forEach(need => {
-            if (need === 'verified') {
-              if (!verified) ok = false;
-            } else if (!amenities.includes(need.toLowerCase())) {
-              ok = false;
-            }
-          });
+        let ok = true;
+        if (kw && !title.includes(kw) && !address.includes(kw) && !ward.toLowerCase().includes(kw)) ok = false;
+        if (area && ward !== area) ok = false;
+        if (type && rType !== type) ok = false;
+        if (maxPrice < 6000000 && price > maxPrice) ok = false;
+        if (elecMax !== 'all' && elec > Number(elecMax)) ok = false;
+        if (waterMax !== 'all' && water > Number(waterMax)) ok = false;
+        if (maxDist < 99 && dist > maxDist) ok = false;
 
-          card.classList.toggle('hidden', !ok);
-          if (ok) visible.push(card);
+        selectedNeeds.forEach(need => {
+          if (need === 'verified') {
+            if (!verified) ok = false;
+          } else if (!amenities.includes(need.toLowerCase())) {
+            ok = false;
+          }
         });
 
-        // Sort visible cards
-        const sortVal = filterSort ? filterSort.value : 'recommended';
-        visible.sort((a, b) => {
-          if (sortVal === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
-          if (sortVal === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
-          if (sortVal === 'dist-asc') return Number(a.dataset.dist) - Number(b.dataset.dist);
-          if (sortVal === 'area-desc') return Number(b.dataset.area) - Number(a.dataset.area);
-          return 0;
-        });
-        visible.forEach(card => roomsGrid.appendChild(card));
+        card.classList.toggle('hidden', !ok);
+        if (ok) visible.push(card);
+      });
 
-        resultCount.textContent = visible.length;
-        emptyState.classList.toggle('hidden', visible.length > 0);
-        renderChips(kw, area, type, maxPrice, elecMax, waterMax, selectedNeeds);
+      const sortVal = filterSort ? filterSort.value : 'recommended';
+      visible.sort((a, b) => {
+        if (sortVal === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sortVal === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+        if (sortVal === 'dist-asc') return Number(a.dataset.dist) - Number(b.dataset.dist);
+        if (sortVal === 'area-desc') return Number(b.dataset.area) - Number(a.dataset.area);
+        return 0;
+      });
+      visible.forEach(card => roomsGrid.appendChild(card));
+
+      resultCount.textContent = visible.length;
+      emptyState.classList.toggle('hidden', visible.length > 0);
+      renderChips(kw, area, type, maxPrice, elecMax, waterMax, selectedNeeds);
+    }
+
+    function renderChips(kw, area, type, maxPrice, elecMax, waterMax, selectedNeeds) {
+      const chips = [];
+      if (kw) chips.push(`Từ khóa: "${kw}"`);
+      if (area) chips.push(`Khu vực: ${area}`);
+      if (type) chips.push(`Loại: ${type}`);
+      if (maxPrice < 6000000) chips.push(`Giá ≤ ${formatVnd(maxPrice)}`);
+      if (elecMax !== 'all') chips.push(`Điện ≤ ${formatVnd(elecMax)}/kWh`);
+      if (waterMax !== 'all') chips.push(`Nước ≤ ${formatVnd(waterMax)}`);
+      if (maxDist < 99) chips.push(`Khoảng cách ≤ ${maxDist} km`);
+      selectedNeeds.forEach(n => chips.push(n === 'verified' ? 'Đã xác minh' : n));
+
+      if (!chips.length) {
+        activeChips.classList.add('hidden');
+        activeChips.innerHTML = '';
+        return;
       }
+      activeChips.classList.remove('hidden');
+      activeChips.innerHTML = chips.map(c => `<span class="px-2.5 py-1 rounded bg-[#E0F2FE] text-[#0E4D64] text-xs font-medium">${c}</span>`).join('');
+    }
 
-      function renderChips(kw, area, type, maxPrice, elecMax, waterMax, selectedNeeds) {
-        const chips = [];
-        if (kw) chips.push(`Từ khóa: "${kw}"`);
-        if (area) chips.push(`Khu vực: ${area}`);
-        if (type) chips.push(`Loại: ${type}`);
-        if (maxPrice < 6000000) chips.push(`Giá ≤ ${formatVnd(maxPrice)}`);
-        if (elecMax !== 'all') chips.push(`Điện ≤ ${formatVnd(elecMax)}/kWh`);
-        if (waterMax !== 'all') chips.push(`Nước ≤ ${formatVnd(waterMax)}`);
-        if (maxDist < 99) chips.push(`Khoảng cách ≤ ${maxDist} km`);
-        selectedNeeds.forEach(n => chips.push(n === 'verified' ? 'Đã xác minh' : n));
+    const activePresetClass = 'price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#0284C7] bg-[#E0F2FE] text-xs font-semibold text-[#0E4D64] transition cursor-pointer';
+    const inactivePresetClass = 'price-preset min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer';
+    const activeDistClass = 'dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#0284C7] bg-[#E0F2FE] text-xs font-semibold text-[#0E4D64] transition cursor-pointer';
+    const inactiveDistClass = 'dist-btn min-h-[36px] px-2.5 py-1.5 rounded border border-[#D5E0E8] bg-[#F4F7F9] text-xs font-medium text-[#0F232E] hover:border-[#0284C7] transition cursor-pointer';
 
-        if (!chips.length) {
-          activeChips.classList.add('hidden');
-          activeChips.innerHTML = '';
+    function resetAll() {
+      if (quickKeyword) quickKeyword.value = '';
+      if (filterSort) filterSort.value = 'recommended';
+      filterArea.value = '';
+      filterType.value = '';
+      priceRange.value = 6000000;
+      document.querySelector('input[name="electric-tier"][value="all"]').checked = true;
+      document.querySelector('input[name="water-tier"][value="all"]').checked = true;
+      maxDist = 99;
+      distBtns.forEach(b => { b.className = Number(b.dataset.dist) === 99 ? activeDistClass : inactiveDistClass; });
+      pricePresets.forEach(b => { b.className = Number(b.dataset.price) === 6000000 ? activePresetClass : inactivePresetClass; });
+      needCheckboxes.forEach(c => { c.checked = false; });
+      applyFilters();
+    }
+
+    if (quickKeyword) quickKeyword.addEventListener('input', applyFilters);
+    if (filterSort) filterSort.addEventListener('change', applyFilters);
+    filterArea.addEventListener('change', applyFilters);
+    filterType.addEventListener('change', applyFilters);
+    priceRange.addEventListener('input', applyFilters);
+    electricRadios.forEach(r => r.addEventListener('change', applyFilters));
+    waterRadios.forEach(r => r.addEventListener('change', applyFilters));
+    needCheckboxes.forEach(c => c.addEventListener('change', applyFilters));
+    resetAllBtn.addEventListener('click', resetAll);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+    pricePresets.forEach(btn => {
+      btn.addEventListener('click', () => {
+        priceRange.value = btn.dataset.price;
+        pricePresets.forEach(b => { b.className = b === btn ? activePresetClass : inactivePresetClass; });
+        applyFilters();
+      });
+    });
+
+    distBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        maxDist = Number(btn.dataset.dist);
+        distBtns.forEach(b => { b.className = b === btn ? activeDistClass : inactiveDistClass; });
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.save-room-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const saved = btn.classList.toggle('bg-[#E0F2FE]');
+        btn.classList.toggle('text-[#0284C7]', saved);
+        btn.textContent = saved ? 'Đã lưu' : 'Lưu phòng';
+      });
+    });
+
+    // Compare bar logic
+    const compareBar = document.getElementById('compare-bar');
+    const compareCount = document.getElementById('compare-count');
+    const compareGoBtn = document.getElementById('compare-go-btn');
+    const compareClearBtn = document.getElementById('compare-clear-btn');
+    const compareCheckboxes = document.querySelectorAll('.compare-checkbox');
+
+    function updateCompareBar() {
+      const selected = Array.from(compareCheckboxes).filter(c => c.checked).map(c => c.value);
+      compareCount.textContent = selected.length;
+      compareBar.classList.toggle('hidden', selected.length === 0);
+      compareGoBtn.href = '/compare?ids=' + encodeURIComponent(selected.join(','));
+    }
+
+    compareCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = Array.from(compareCheckboxes).filter(c => c.checked);
+        if (checked.length > 3) {
+          cb.checked = false;
           return;
         }
-        activeChips.classList.remove('hidden');
-        activeChips.innerHTML = chips.map(c => `<span class="px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#1E3A8A] text-xs font-medium">${c}</span>`).join('');
-      }
-
-      function resetAll() {
-        if (quickKeyword) quickKeyword.value = '';
-        if (filterSort) filterSort.value = 'recommended';
-        filterArea.value = '';
-        filterType.value = '';
-        priceRange.value = 6000000;
-        document.querySelector('input[name="electric-tier"][value="all"]').checked = true;
-        document.querySelector('input[name="water-tier"][value="all"]').checked = true;
-        maxDist = 99;
-        distBtns.forEach(b => {
-          const active = Number(b.dataset.dist) === 99;
-          b.className = active
-            ? 'dist-btn px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition'
-            : 'dist-btn px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] transition';
-        });
-        pricePresets.forEach(b => {
-          const active = Number(b.dataset.price) === 6000000;
-          b.className = active
-            ? 'price-preset px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition'
-            : 'price-preset px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition';
-        });
-        needCheckboxes.forEach(c => { c.checked = false; });
-        applyFilters();
-      }
-
-      if (quickKeyword) quickKeyword.addEventListener('input', applyFilters);
-      if (filterSort) filterSort.addEventListener('change', applyFilters);
-      filterArea.addEventListener('change', applyFilters);
-      filterType.addEventListener('change', applyFilters);
-      priceRange.addEventListener('input', applyFilters);
-      electricRadios.forEach(r => r.addEventListener('change', applyFilters));
-      waterRadios.forEach(r => r.addEventListener('change', applyFilters));
-      needCheckboxes.forEach(c => c.addEventListener('change', applyFilters));
-      resetAllBtn.addEventListener('click', resetAll);
-      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
-
-      pricePresets.forEach(btn => {
-        btn.addEventListener('click', () => {
-          priceRange.value = btn.dataset.price;
-          pricePresets.forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? 'price-preset px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition'
-              : 'price-preset px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition';
-          });
-          applyFilters();
-        });
+        updateCompareBar();
       });
+    });
 
-      distBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          maxDist = Number(btn.dataset.dist);
-          distBtns.forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? 'dist-btn px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] transition'
-              : 'dist-btn px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF9F6] text-xs font-medium text-gray-700 hover:border-[#1D4ED8] transition';
-          });
-          applyFilters();
-        });
+    if (compareClearBtn) {
+      compareClearBtn.addEventListener('click', () => {
+        compareCheckboxes.forEach(c => { c.checked = false; });
+        updateCompareBar();
       });
+    }
 
-      // Save room toggle
-      document.querySelectorAll('.save-room-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const saved = btn.classList.toggle('bg-[#DBEAFE]');
-          btn.classList.toggle('text-[#1D4ED8]', saved);
-          btn.textContent = saved ? 'Đã lưu' : 'Lưu phòng';
-        });
-      });
+    applyFilters();
+  })();
+</script>
 
-      applyFilters();
-    })();
-  </script>
-</body>
-</html>
+<%- include('../partials/chantrang') %>

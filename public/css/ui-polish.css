@@ -1,14 +1,14 @@
-/* UI/UX Pro Max + Design Taste Global System for QNRent (v2) */
+/* Coastal Quy Nhon UI Polish & Accessibility Rules */
 :root {
-  --qn-bg: #FAF9F6;
-  --qn-surface: #FFFFFF;
-  --qn-ink: #0B192C;
-  --qn-accent: #1D4ED8;
-  --qn-warm: #9A4D22;
-  --qn-border: #E5E7EB;
+  --qn-bg: var(--bg-app, #F4F7F9);
+  --qn-surface: var(--bg-surface, #FFFFFF);
+  --qn-ink: var(--ink-primary, #0F232E);
+  --qn-accent: var(--brand-action, #0284C7);
+  --qn-warm: var(--brand-warm, #E05A2B);
+  --qn-border: var(--border-subtle, #D5E0E8);
 }
 
-/* 1. Touch targets (>= 44x44px) & 5-state interaction */
+/* 1. Touch targets (>= 44x44px) & crisp transitions (no transition: all) */
 button,
 a.qn-btn,
 input[type="submit"],
@@ -19,11 +19,13 @@ input[type="email"],
 input[type="password"],
 input[type="tel"],
 input[type="number"],
-input[type="date"] {
+input[type="date"],
+input[type="search"] {
   min-height: 44px;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
               background-color 150ms ease-out,
               border-color 150ms ease-out,
+              color 150ms ease-out,
               box-shadow 150ms ease-out;
 }
 
@@ -44,28 +46,61 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--qn-accent);
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand-action, #0284C7);
   outline-offset: 2px;
 }
 
-/* 3. Modern Minimalist + Bento Grid card elevation */
-.rounded-md.border,
-.rounded-lg.border,
-.rounded-xl.border,
-.rounded-2xl.border {
-  border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(11, 25, 44, 0.04), 0 1px 2px rgba(11, 25, 44, 0.02);
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a.qn-btn,
+  input,
+  select,
+  article.rounded.border,
+  article.rounded-md.border,
+  a.rounded.border,
+  a.rounded-md.border {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
 }
 
+/* 3. Clean Card Elevation */
+.rounded.border,
+.rounded-md.border {
+  border-color: var(--border-subtle, #D5E0E8);
+  box-shadow: 0 1px 3px rgba(15, 35, 46, 0.04), 0 1px 2px rgba(15, 35, 46, 0.02);
+}
+
+article.rounded.border:hover,
 article.rounded-md.border:hover,
-article.rounded-2xl.border:hover,
-a.rounded-2xl.border:hover {
+a.rounded.border:hover,
+a.rounded-md.border:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(11, 25, 44, 0.12);
+  box-shadow: 0 12px 24px -8px rgba(15, 35, 46, 0.12);
 }
 
 /* 4. Numeric alignment */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* 5. Global overflow & room detail responsive grid */
+html, body {
+  overflow-x: clip;
+}
+
+.room-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .room-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }

@@ -1,296 +1,112 @@
-﻿<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QNRent Admin — 01. Tổng quan hệ thống</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-navy': '#0B192C',
-        'electric-blue': '#1D4ED8',
-        'warm-accent': '#9A4D22',
-        'warm-accent-container': '#F5EAE2',
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#0B192C',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#162A45',
-        'light-on-primary-container': '#D6E3F3',
-        'light-secondary': '#1D4ED8',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#DBEAFE',
-        'light-on-secondary-container': '#1E3A8A',
-        'light-tertiary': '#9A4D22',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#F5EAE2',
-        'light-on-tertiary-container': '#5C2B0E',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF9F6',
-        'light-on-background': '#1A1D23',
-        'light-surface': '#FAF9F6',
-        'light-surface-dim': '#E7E5E0',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F2ED',
-        'light-surface-container': '#ECEAE4',
-        'light-surface-container-high': '#E4E1DA',
-        'light-surface-container-highest': '#DAD6CE',
-        'light-on-surface': '#1A1D23',
-        'light-surface-variant': '#E7E5E0',
-        'light-on-surface-variant': '#4B5058',
-        'light-outline': '#6E737D',
-        'light-outline-variant': '#D5D2CA',
-        'light-inverse-surface': '#1A1D23',
-        'light-inverse-on-surface': '#FAF9F6',
-        'light-inverse-primary': '#93C5FD',
-        'dark-primary': '#93C5FD',
-        'dark-on-primary': '#0B192C',
-        'dark-primary-container': '#162A45',
-        'dark-on-primary-container': '#DBEAFE',
-        'dark-secondary': '#60A5FA',
-        'dark-on-secondary': '#0B192C',
-        'dark-secondary-container': '#1E3A8A',
-        'dark-on-secondary-container': '#DBEAFE',
-        'dark-tertiary': '#E5A982',
-        'dark-on-tertiary': '#431D06',
-        'dark-tertiary-container': '#5C2B0E',
-        'dark-on-tertiary-container': '#F5EAE2',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#0B131E',
-        'dark-on-background': '#F4F2ED',
-        'dark-surface': '#0B131E',
-        'dark-surface-dim': '#0B131E',
-        'dark-surface-bright': '#212B38',
-        'dark-surface-container-lowest': '#070D16',
-        'dark-surface-container-low': '#111A27',
-        'dark-surface-container': '#172231',
-        'dark-surface-container-high': '#1F2C3D',
-        'dark-surface-container-highest': '#28374B',
-        'dark-on-surface': '#F4F2ED',
-        'dark-surface-variant': '#343B46',
-        'dark-on-surface-variant': '#C5C8CE',
-        'dark-outline': '#8C919B',
-        'dark-outline-variant': '#343B46',
-        'dark-inverse-surface': '#FAF9F6',
-        'dark-inverse-on-surface': '#1A1D23',
-        'dark-inverse-primary': '#1D4ED8',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '48px',
-        'section-lg': '80px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
-        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.9px', fontWeight: '600' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
-        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+﻿<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/menu-quantri') %>
 
-    <!-- ADMIN DEEP NAVY SIDEBAR -->
-    <aside class="w-full lg:w-64 bg-light-primary text-light-on-primary shrink-0 flex flex-col">
-      <div class="px-gutter-lg py-gutter-md border-b border-light-primary-container flex items-center justify-between">
-        <span class='font-headline text-sm font-bold uppercase tracking-wider text-light-primary'>Bảng điều khiển</span>
-        <span class="rounded-sm bg-light-secondary text-light-on-secondary px-2 py-0.5 font-label text-label-sm">Admin</span>
-      </div>
+<main class="container admin-main">
+  <%- include('../partials/thongbaonhanh') %>
 
-      <nav aria-label="Điều hướng Quản trị viên" class="p-gutter-md flex flex-row lg:flex-col gap-1 overflow-x-auto">
-        <a href="/admin/analytics" class="rounded px-3 py-2 font-label text-label-lg bg-light-secondary text-light-on-secondary shrink-0">Tổng quan</a>
-        <a href="/admin/users" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý người dùng</a>
-        <a href="/admin/landlords" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý chủ trọ</a>
-        <a href="/admin/rooms" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Kiểm duyệt tin đăng</a>
-        <a href="/admin/reports" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Báo cáo vi phạm</a>
-        <a href="/admin/categories" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý danh mục</a>
-        <a href="/admin/content" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý nội dung</a>
-        <a href="/admin/analytics" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Thống kê &amp; Báo cáo</a>
-        <a href="/admin/settings" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Cài đặt hệ thống</a>
-      </nav>
-
-      <div class="hidden lg:block mt-auto p-gutter-lg border-t border-light-primary-container">
-        <span class="block font-label text-label-md text-light-on-primary">Quản trị viên cấp cao</span>
-        <span class="block font-mono text-mono-md text-light-on-primary-container">admin@qnrent.vn</span>
-        <a href="/" class="block mt-2 font-label text-label-sm text-light-on-primary-container hover:underline">Về trang chủ QNRent</a>
-      </div>
-    </aside>
-
-    <div class="flex-1 flex flex-col min-w-0">
-      <%- include('../partials/dautrang') %>
-
-      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full flex flex-col gap-gutter-xl">
-
-        <!-- 6 SYSTEM KPI CARDS -->
-        <section class="grid grid-cols-2 lg:grid-cols-6 gap-gutter-md">
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tổng người dùng</span>
-            <p class="font-headline text-headline-md text-light-primary tabular-nums mt-1"><%= stats.totalUsers || 0 %></p>
-          </div>
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tổng chủ trọ</span>
-            <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1"><%= stats.landlords || 0 %></p>
-          </div>
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tổng tin đăng</span>
-            <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1"><%= stats.totalRooms || 0 %></p>
-          </div>
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Hợp đồng hiệu lực</span>
-            <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1"><%= stats.activeContracts || 0 %></p>
-          </div>
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tin chờ duyệt</span>
-            <p class="font-headline text-headline-md text-light-secondary tabular-nums mt-1"><%= stats.pendingRooms || 0 %></p>
-          </div>
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-md">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Báo cáo vi phạm</span>
-            <p class="font-headline text-headline-md text-light-error tabular-nums mt-1"><%= stats.openReports || 0 %></p>
-          </div>
-        </section>
-
-        <!-- SYSTEM GROWTH CHART -->
-        <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant">
-            <div>
-              <h2 class="font-headline text-title-lg text-light-on-surface">Biểu đồ tăng trưởng người dùng &amp; tin đăng 6 tháng</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant">Số lượng tài khoản sinh viên mới và tin đăng xác thực theo tháng</p>
-            </div>
-            <span class="font-mono text-mono-md text-light-secondary">0% so với tháng trước</span>
-          </div>
-
-          <div class="grid grid-cols-6 gap-gutter-md items-end h-52 pt-gutter-md">
-            <%
-              const growth = monthlyGrowth || [];
-              const maxGrowth = Math.max(1, ...growth.map(g => g.count));
-            %>
-            <% growth.forEach((g, idx) => { %>
-              <% const pct = Math.max(8, Math.round((g.count / maxGrowth) * 100)); %>
-              <div class="flex flex-col items-center gap-2 h-full justify-end">
-                <span class="font-mono text-mono-md tabular-nums <%= idx === growth.length - 1 ? 'text-light-primary' : '' %>"><%= g.count %></span>
-                <div class="w-full rounded-t <%= idx === growth.length - 1 ? 'bg-light-primary' : 'bg-light-secondary-container' %>" style="height:<%= pct %>%"></div>
-                <span class="font-label text-label-sm <%= idx === growth.length - 1 ? 'text-light-primary' : 'text-light-on-surface-variant' %>"><%= g.label %></span>
-              </div>
-            <% }) %>
-          </div>
-        </section>
-
-        <!-- ACTION QUEUE -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex justify-between items-center pb-gutter-sm border-b border-light-outline-variant">
-              <h2 class="font-headline text-title-md text-light-on-surface">Tin đăng mới chờ duyệt</h2>
-              <a href="/admin/rooms" class="font-label text-label-sm text-light-secondary hover:underline">Xem tất cả (<%= stats.pendingRooms || 0 %>)</a>
-            </div>
-            <div class="divide-y divide-light-outline-variant font-body text-body-md">
-              <% if (recentPendingRooms && recentPendingRooms.length > 0) { %>
-                <% recentPendingRooms.forEach(room => { %>
-                  <div class="py-2 flex justify-between items-center gap-2">
-                    <span class="truncate"><%= room.title %></span>
-                    <span class="font-mono text-mono-md text-light-on-surface-variant shrink-0"><%= room.ward || 'Quy Nhơn' %></span>
-                  </div>
-                <% }) %>
-              <% } else { %>
-                <div class="py-2 flex justify-between items-center">
-                  <span class="text-light-on-surface-variant">Chưa có tin chờ duyệt</span>
-                </div>
-              <% } %>
-            </div>
-          </section>
-
-          <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex justify-between items-center pb-gutter-sm border-b border-light-outline-variant">
-              <h2 class="font-headline text-title-md text-light-on-surface">Báo cáo vi phạm khẩn cấp</h2>
-              <a href="/admin/reports" class="font-label text-label-sm text-light-error hover:underline">Xử lý ngay (<%= stats.openReports || 0 %>)</a>
-            </div>
-            <div class="divide-y divide-light-outline-variant font-body text-body-md">
-              <% if (recentOpenReports && recentOpenReports.length > 0) { %>
-                <% recentOpenReports.forEach(rep => { %>
-                  <div class="py-2 flex justify-between items-center gap-2">
-                    <span class="truncate"><%= rep.reason || rep.description || 'Báo cáo vi phạm' %></span>
-                    <span class="rounded-sm bg-light-error-container text-light-on-error-container px-2 py-0.5 font-label text-label-sm shrink-0">Đang mở</span>
-                  </div>
-                <% }) %>
-              <% } else { %>
-                <div class="py-2 flex justify-between items-center">
-                  <span class="text-light-on-surface-variant">Chưa có báo cáo vi phạm</span>
-                </div>
-              <% } %>
-            </div>
-          </section>
-        </div>
-
-      </main>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+    <div>
+      <h1 class="font-display" style="font-size:28px; color:var(--text-primary);">Tổng quan Hệ thống QNRent</h1>
+      <p style="font-size:14px; color:var(--text-secondary); margin:4px 0 0;">Giám sát người dùng, kiểm duyệt tin đăng và xử lý báo cáo vi phạm.</p>
     </div>
+    <a href="/admin/rooms" class="btn btn-primary btn-sm">Kiểm duyệt tin (<%= stats.pendingRooms || 0 %>)</a>
   </div>
 
+  <!-- 6 SYSTEM KPI CARDS -->
+  <section class="kpi-grid" style="grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));">
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng người dùng</div>
+      <div class="kpi-value" style="color:var(--accent-primary);"><%= stats.totalUsers || 0 %></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng chủ trọ</div>
+      <div class="kpi-value"><%= stats.landlords || 0 %></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng tin đăng</div>
+      <div class="kpi-value"><%= stats.totalRooms || 0 %></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Hợp đồng hiệu lực</div>
+      <div class="kpi-value"><%= stats.activeContracts || 0 %></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tin chờ duyệt</div>
+      <div class="kpi-value" style="color:var(--color-secondary);"><%= stats.pendingRooms || 0 %></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Báo cáo vi phạm</div>
+      <div class="kpi-value" style="color:var(--status-err);"><%= stats.openReports || 0 %></div>
+    </div>
+  </section>
 
-  <script src="/js/header.js"></script>
-</body></html>
+  <!-- SYSTEM GROWTH CHART -->
+  <section class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid var(--border-hairline);">
+      <div>
+        <h2 style="font-size:17px; color:var(--text-primary);">Biểu đồ tăng trưởng người dùng &amp; tin đăng 6 tháng</h2>
+        <p style="font-size:13px; color:var(--text-secondary); margin:2px 0 0;">Số lượng tài khoản sinh viên mới và tin đăng xác thực theo tháng</p>
+      </div>
+      <span class="font-mono" style="font-size:13px; color:var(--color-secondary); font-weight:600;">Theo dõi định kỳ</span>
+    </div>
+
+    <%
+      const growth = monthlyGrowth || [];
+      const maxGrowth = Math.max(1, ...growth.map(g => g.count));
+    %>
+    <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; align-items:end; height:180px; padding-top:12px;">
+      <% growth.forEach((g, idx) => { %>
+        <% const pct = Math.max(8, Math.round((g.count / maxGrowth) * 100)); %>
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:8px; height:100%;">
+          <span class="font-mono" style="font-size:12px; color:<%= idx === growth.length - 1 ? 'var(--accent-primary)' : 'var(--text-secondary)' %>;"><%= g.count %></span>
+          <div style="width:100%; height:<%= pct %>%; border-radius:4px 4px 0 0; background:<%= idx === growth.length - 1 ? 'var(--accent-primary)' : 'var(--accent-soft)' %>;"></div>
+          <span style="font-size:12px; font-weight:600; color:<%= idx === growth.length - 1 ? 'var(--accent-primary)' : 'var(--text-muted)' %>;"><%= g.label %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- ACTION QUEUE -->
+  <div class="grid-2">
+    <section class="panel" style="margin-bottom:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--border-hairline);">
+        <h2 style="font-size:17px; color:var(--text-primary);">Tin đăng mới chờ duyệt</h2>
+        <a href="/admin/rooms" style="font-size:13px; font-weight:600; color:var(--color-secondary);">Xem tất cả (<%= stats.pendingRooms || 0 %>)</a>
+      </div>
+      <% if (recentPendingRooms && recentPendingRooms.length > 0) { %>
+        <div style="display:flex; flex-direction:column;">
+          <% recentPendingRooms.forEach(room => { %>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span style="font-size:14px; color:var(--text-primary);"><%= room.title %></span>
+              <span class="font-mono" style="font-size:12px; color:var(--text-muted); white-space:nowrap;"><%= room.ward || 'Quy Nhơn' %></span>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p style="font-size:14px; color:var(--text-muted); margin:0;">Chưa có tin chờ duyệt</p>
+      <% } %>
+    </section>
+
+    <section class="panel" style="margin-bottom:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--border-hairline);">
+        <h2 style="font-size:17px; color:var(--text-primary);">Báo cáo vi phạm khẩn cấp</h2>
+        <a href="/admin/reports" style="font-size:13px; font-weight:600; color:var(--status-err);">Xử lý ngay (<%= stats.openReports || 0 %>)</a>
+      </div>
+      <% if (recentOpenReports && recentOpenReports.length > 0) { %>
+        <div style="display:flex; flex-direction:column;">
+          <% recentOpenReports.forEach(rep => { %>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span style="font-size:14px; color:var(--text-primary);"><%= rep.reason || rep.description || 'Báo cáo vi phạm' %></span>
+              <span class="badge badge-err">Đang mở</span>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p style="font-size:14px; color:var(--text-muted); margin:0;">Chưa có báo cáo vi phạm</p>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/chantrang') %>

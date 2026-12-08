@@ -1,62 +1,45 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quên mật khẩu — QNRent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <style>
-    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background-color: #FAF9F6; color: #111827; }
-  </style>
-</head>
-<body class="bg-[#FAF9F6] text-[#111827] antialiased min-h-screen flex flex-col">
-  <%- include('../partials/dautrang') %>
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-  <main class="flex-1 flex items-center justify-center px-4 py-12">
-    <div class="max-w-md w-full rounded-2xl bg-white border border-gray-200 p-8 shadow-sm">
-      <span class="inline-block font-mono text-xs uppercase tracking-wider text-[#1D4ED8] mb-2">Khôi phục tài khoản</span>
-      <h1 class="text-2xl font-bold text-[#0B192C] mb-1">Đặt lại mật khẩu</h1>
-      <p class="text-sm text-gray-500 mb-6">Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu.</p>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E] flex items-center justify-center px-4 py-12">
+  <div class="max-w-md w-full rounded-md bg-white border border-[#D5E0E8] p-8 shadow-sm">
+    <span class="inline-block font-mono text-xs uppercase tracking-wider text-[#0284C7] mb-2">Khôi phục tài khoản</span>
+    <h1 class="font-display text-2xl font-bold text-[#0F232E] mb-1">Đặt lại mật khẩu</h1>
+    <p class="text-sm text-[#475D6B] mb-6">Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu.</p>
 
-      <% if (typeof flash !== 'undefined' && flash) { %>
-        <div class="mb-4 rounded-xl px-4 py-3 text-sm font-medium <%= flash.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-700 border border-green-200' %>">
-          <%= flash.message %>
-        </div>
-      <% } %>
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="mb-4 rounded-md px-4 py-3 text-sm font-medium <%= flash.type === 'error' ? 'bg-[#FFDAD6] text-[#BA1A1A] border border-[#F5B7B1]' : 'bg-[#DCFCE7] text-[#15803D] border border-[#BBF7D0]' %>">
+        <%= flash.message %>
+      </div>
+    <% } %>
 
-      <form action="/forgot-password" method="POST" class="space-y-4">
+    <form action="/forgot-password" method="POST" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Email *</label>
+        <input type="email" name="email" required placeholder="email@qnrent.vn" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
+      </div>
+      <div class="pt-3 border-t border-[#D5E0E8] space-y-3">
+        <p class="text-xs text-[#475D6B]">Bước 2 (sau khi đã gửi email để nhận mã xác thực):</p>
         <div>
-          <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Email *</label>
-          <input type="email" name="email" required placeholder="email@qnrent.vn" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
+          <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Mã xác thực (Token)</label>
+          <input type="text" name="token" placeholder="Nhập mã xác thực nếu đã có" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
         </div>
-        <div class="pt-2 border-t border-gray-100 space-y-3">
-          <p class="text-xs text-gray-500">Bước 2 (sau khi đã gửi email để nhận mã xác thực):</p>
-          <div>
-            <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Mã xác thực (Token)</label>
-            <input type="text" name="token" placeholder="Nhập mã xác thực nếu đã có" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#0B192C] mb-1.5">Mật khẩu mới</label>
-            <input type="password" name="newPassword" minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full rounded-xl border border-gray-300 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] focus:bg-white">
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#0F232E] mb-1.5">Mật khẩu mới</label>
+          <input type="password" name="newPassword" minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] focus:bg-white">
         </div>
-        <button type="submit" class="w-full min-h-[44px] rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#1D4ED8] active:scale-[0.98] transition-all">
-          Gửi yêu cầu / Đặt lại mật khẩu
-        </button>
-      </form>
+      </div>
+      <button type="submit" class="w-full min-h-[44px] rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition-all cursor-pointer">
+        Gửi yêu cầu / Đặt lại mật khẩu
+      </button>
+    </form>
 
-      <p class="mt-6 text-center text-sm text-gray-500">
-        Nhớ mật khẩu rồi? <a href="/login" class="font-semibold text-[#1D4ED8] hover:underline">Quay lại đăng nhập</a>
-      </p>
-    </div>
-  </main>
+    <p class="mt-6 text-center text-sm text-[#475D6B]">
+      Nhớ mật khẩu rồi? <a href="/login" class="font-semibold text-[#0284C7] hover:underline">Quay lại đăng nhập</a>
+    </p>
+  </div>
+</main>
 
-  <script src="/js/header.js"></script>
-</body>
-</html>
+<%- include('../partials/chantrang') %>

@@ -1,85 +1,90 @@
 <%- include('../partials/thehead') %>
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-<main class="container" style="padding:24px 16px; max-width:1100px;">
-  <div style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-    <div>
-      <div class="section-kicker">Trao đổi trực tiếp</div>
-      <h1 class="font-display" style="font-size:24px; color:#0B192C; margin:0;">Tin nhắn</h1>
-    </div>
-    <span style="font-size:12px; color:#10B981; font-weight:600;">● Tự động cập nhật</span>
-  </div>
-
-  <div style="display:grid; grid-template-columns:minmax(220px, 280px) 1fr; gap:16px; height:70vh; min-height:480px;">
-    <aside class="panel" style="padding:12px; margin:0; overflow-y:auto; display:flex; flex-direction:column;">
-      <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#6B7280; margin-bottom:10px; padding:0 4px;">
-        Danh sách liên hệ (<%= contacts.length %>)
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E] py-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Trao đổi trực tiếp</span>
+        <h1 class="font-display text-2xl font-bold text-[#0F232E]">Tin nhắn</h1>
       </div>
-      <% if (contacts.length === 0) { %>
-        <p style="font-size:13px; color:#6B7280; padding:0 4px;">Chưa có người liên hệ.</p>
-      <% } else { %>
-        <div style="display:flex; flex-direction:column; gap:6px;">
-          <% contacts.forEach(c => { %>
-            <% const isActive = activeContact && activeContact._id.toString() === c._id.toString(); %>
-            <a href="/messages?to=<%= c._id %>"
-               style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; text-decoration:none; border:1px solid <%= isActive ? '#0B192C' : '#E5E7EB' %>; background:<%= isActive ? '#0B192C' : '#FFFFFF' %>; color:<%= isActive ? '#FFFFFF' : '#111827' %>; min-width:0;">
-              <span style="width:34px; height:34px; border-radius:50%; background:<%= isActive ? '#1E3A5F' : '#E5E7EB' %>; color:<%= isActive ? '#FFFFFF' : '#0B192C' %>; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0;">
-                <%= c.fullName.charAt(0).toUpperCase() %>
-              </span>
-              <div style="min-width:0; flex:1;">
-                <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= c.fullName %></div>
-                <div style="font-size:11px; opacity:0.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><%= c.email %></div>
-              </div>
-            </a>
-          <% }) %>
-        </div>
-      <% } %>
-    </aside>
+      <span class="text-xs font-semibold text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded">● Tự động cập nhật</span>
+    </div>
 
-    <section class="panel" style="padding:0; margin:0; display:flex; flex-direction:column; overflow:hidden;">
-      <% if (!activeContact) { %>
-        <div style="margin:auto; text-align:center; color:#6B7280; padding:24px;">
-          Chọn một liên hệ bên trái để bắt đầu trò chuyện.
+    <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-4 min-h-[520px] md:h-[70vh]">
+      <!-- Contacts Sidebar -->
+      <aside class="bg-white border border-[#D5E0E8] rounded-md p-3 overflow-y-auto flex flex-col shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#475D6B] mb-2.5 px-2">
+          Danh sách liên hệ (<%= contacts.length %>)
         </div>
-      <% } else { %>
-        <div style="padding:14px 18px; border-bottom:1px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; background:#F9FAFB;">
-          <div style="min-width:0;">
-            <div style="font-weight:700; font-size:15px; color:#0B192C;"><%= activeContact.fullName %></div>
-            <div style="font-size:12px; color:#6B7280;"><%= activeContact.phone || activeContact.email %></div>
+        <% if (contacts.length === 0) { %>
+          <p class="text-xs text-[#64748B] px-2">Chưa có người liên hệ.</p>
+        <% } else { %>
+          <div class="flex flex-col gap-1.5">
+            <% contacts.forEach(c => { %>
+              <% const isActive = activeContact && activeContact._id.toString() === c._id.toString(); %>
+              <a href="/messages?to=<%= c._id %>"
+                 class="flex items-center gap-2.5 p-2.5 rounded-md border transition-colors min-w-0 <%= isActive ? 'border-[#0E4D64] bg-[#0E4D64] text-white' : 'border-[#D5E0E8] bg-white text-[#0F232E] hover:border-[#0284C7]' %>">
+                <span class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 <%= isActive ? 'bg-white/20 text-white' : 'bg-[#E0F2FE] text-[#0E4D64]' %>">
+                  <%= c.fullName.charAt(0).toUpperCase() %>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-xs truncate"><%= c.fullName %></div>
+                  <div class="text-[11px] opacity-75 truncate"><%= c.email %></div>
+                </div>
+              </a>
+            <% }) %>
           </div>
-        </div>
+        <% } %>
+      </aside>
 
-        <div id="chat-box" style="flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:#F3F4F6;">
-          <% if (messages.length === 0) { %>
-            <div id="chat-empty" style="margin:auto; color:#6B7280; font-size:13px;">Chưa có tin nhắn nào. Hãy gửi lời chào!</div>
-          <% } else { %>
-            <% messages.forEach(m => { %>
-              <% const isMe = m.sender.toString() === currentUser._id.toString(); %>
-              <div style="display:flex; justify-content:<%= isMe ? 'flex-end' : 'flex-start' %>;">
-                <div style="max-width:72%; padding:9px 13px; border-radius:14px; font-size:13px; line-height:1.45; background:<%= isMe ? '#0B192C' : '#FFFFFF' %>; color:<%= isMe ? '#FFFFFF' : '#111827' %>; box-shadow:0 1px 2px rgba(0,0,0,0.06); word-break:break-word;">
-                  <div><%= m.content %></div>
-                  <div style="font-size:10px; opacity:0.65; margin-top:4px; text-align:right;">
-                    <%= new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) %>
+      <!-- Chat Panel -->
+      <section class="bg-white border border-[#D5E0E8] rounded-md flex flex-col overflow-hidden shadow-sm">
+        <% if (!activeContact) { %>
+          <div class="m-auto text-center text-sm text-[#475D6B] p-6">
+            Chọn một liên hệ bên trái để bắt đầu trò chuyện.
+          </div>
+        <% } else { %>
+          <div class="px-5 py-3.5 border-b border-[#D5E0E8] flex items-center justify-between bg-[#F4F7F9]">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-[#0F232E]"><%= activeContact.fullName %></div>
+              <div class="text-xs text-[#475D6B]"><%= activeContact.phone || activeContact.email %></div>
+            </div>
+          </div>
+
+          <div id="chat-box" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-2.5 bg-[#F4F7F9]">
+            <% if (messages.length === 0) { %>
+              <div id="chat-empty" class="m-auto text-xs text-[#64748B]">Chưa có tin nhắn nào. Hãy gửi lời chào!</div>
+            <% } else { %>
+              <% messages.forEach(m => { %>
+                <% const isMe = m.sender.toString() === currentUser._id.toString(); %>
+                <div class="flex <%= isMe ? 'justify-end' : 'justify-start' %>">
+                  <div class="max-w-[75%] px-3.5 py-2.5 rounded-md text-xs sm:text-sm leading-relaxed shadow-sm break-words <%= isMe ? 'bg-[#0E4D64] text-white' : 'bg-white text-[#0F232E] border border-[#D5E0E8]' %>">
+                    <div><%= m.content %></div>
+                    <div class="text-[10px] opacity-70 mt-1 text-right font-mono">
+                      <%= new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) %>
+                    </div>
                   </div>
                 </div>
-              </div>
-            <% }) %>
-          <% } %>
-        </div>
+              <% }) %>
+            <% } %>
+          </div>
 
-        <div style="padding:8px 16px; border-top:1px solid #E5E7EB; display:flex; gap:6px; flex-wrap:wrap; background:#F9FAFB;">
-          <button type="button" class="qn-quick-reply" data-msg="Chào bạn, phòng này hiện vẫn còn trống ạ." style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Phòng còn trống</button>
-          <button type="button" class="qn-quick-reply" data-msg="Bạn muốn ghé xem phòng lúc mấy giờ ạ?" style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Hẹn giờ xem</button>
-          <button type="button" class="qn-quick-reply" data-msg="Em muốn đặt lịch xem phòng này trong tuần ạ." style="font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid #D1D5DB; background:#fff; cursor:pointer;">Xin xem phòng</button>
-        </div>
-        <form id="chat-form" action="/messages" method="POST" style="padding:12px 16px; border-top:1px solid #E5E7EB; display:flex; gap:10px; background:#FFFFFF;">
-          <input type="hidden" name="receiverId" value="<%= activeContact._id %>">
-          <input type="text" id="chat-input" name="content" class="form-control" placeholder="Nhập tin nhắn..." autocomplete="off" required style="flex:1;">
-          <button type="submit" class="btn btn-primary" style="padding:0 20px;">Gửi</button>
-        </form>
-      <% } %>
-    </section>
+          <div class="px-4 py-2 border-t border-[#D5E0E8] flex gap-1.5 flex-wrap bg-[#F4F7F9]">
+            <button type="button" class="qn-quick-reply text-[11px] px-3 py-1 rounded border border-[#D5E0E8] bg-white text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] cursor-pointer" data-msg="Chào bạn, phòng này hiện vẫn còn trống ạ.">Phòng còn trống</button>
+            <button type="button" class="qn-quick-reply text-[11px] px-3 py-1 rounded border border-[#D5E0E8] bg-white text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] cursor-pointer" data-msg="Bạn muốn ghé xem phòng lúc mấy giờ ạ?">Hẹn giờ xem</button>
+            <button type="button" class="qn-quick-reply text-[11px] px-3 py-1 rounded border border-[#D5E0E8] bg-white text-[#0F232E] hover:border-[#0284C7] hover:text-[#0284C7] cursor-pointer" data-msg="Em muốn đặt lịch xem phòng này trong tuần ạ.">Xin xem phòng</button>
+          </div>
+          <form id="chat-form" action="/messages" method="POST" class="p-3 sm:p-4 border-t border-[#D5E0E8] flex gap-2.5 bg-white">
+            <input type="hidden" name="receiverId" value="<%= activeContact._id %>">
+            <input type="text" id="chat-input" name="content" class="flex-1 min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white" placeholder="Nhập tin nhắn..." autocomplete="off" required>
+            <button type="submit" class="min-h-[44px] px-5 rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition cursor-pointer">Gửi</button>
+          </form>
+        <% } %>
+      </section>
+    </div>
   </div>
 </main>
 
@@ -91,7 +96,6 @@
     const chatBox = document.getElementById('chat-box');
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
-    let lastCount = <%= messages.length %>;
 
     function scrollToBottom() {
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -110,12 +114,11 @@
       const isMe = String(m.sender) === myId;
       const time = new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
       const wrapper = document.createElement('div');
-      wrapper.style.display = 'flex';
-      wrapper.style.justifyContent = isMe ? 'flex-end' : 'flex-start';
+      wrapper.className = 'flex ' + (isMe ? 'justify-end' : 'justify-start');
       wrapper.innerHTML = `
-        <div style="max-width:72%; padding:9px 13px; border-radius:14px; font-size:13px; line-height:1.45; background:${isMe ? '#0B192C' : '#FFFFFF'}; color:${isMe ? '#FFFFFF' : '#111827'}; box-shadow:0 1px 2px rgba(0,0,0,0.06); word-break:break-word;">
+        <div class="max-w-[75%] px-3.5 py-2.5 rounded-md text-xs sm:text-sm leading-relaxed shadow-sm break-words ${isMe ? 'bg-[#0E4D64] text-white' : 'bg-white text-[#0F232E] border border-[#D5E0E8]'}">
           <div>${escapeHtml(m.content)}</div>
-          <div style="font-size:10px; opacity:0.65; margin-top:4px; text-align:right;">${time}</div>
+          <div class="text-[10px] opacity-70 mt-1 text-right font-mono">${time}</div>
         </div>
       `;
       chatBox.appendChild(wrapper);

@@ -1,242 +1,68 @@
-﻿<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QNRent Admin — 06. Quản lý danh mục</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-navy': '#0B192C',
-        'electric-blue': '#1D4ED8',
-        'warm-accent': '#9A4D22',
-        'warm-accent-container': '#F5EAE2',
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#0B192C',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#162A45',
-        'light-on-primary-container': '#D6E3F3',
-        'light-secondary': '#1D4ED8',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#DBEAFE',
-        'light-on-secondary-container': '#1E3A8A',
-        'light-tertiary': '#9A4D22',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#F5EAE2',
-        'light-on-tertiary-container': '#5C2B0E',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF9F6',
-        'light-on-background': '#1A1D23',
-        'light-surface': '#FAF9F6',
-        'light-surface-dim': '#E7E5E0',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F2ED',
-        'light-surface-container': '#ECEAE4',
-        'light-surface-container-high': '#E4E1DA',
-        'light-surface-container-highest': '#DAD6CE',
-        'light-on-surface': '#1A1D23',
-        'light-surface-variant': '#E7E5E0',
-        'light-on-surface-variant': '#4B5058',
-        'light-outline': '#6E737D',
-        'light-outline-variant': '#D5D2CA',
-        'light-inverse-surface': '#1A1D23',
-        'light-inverse-on-surface': '#FAF9F6',
-        'light-inverse-primary': '#93C5FD',
-        'dark-primary': '#93C5FD',
-        'dark-on-primary': '#0B192C',
-        'dark-primary-container': '#162A45',
-        'dark-on-primary-container': '#DBEAFE',
-        'dark-secondary': '#60A5FA',
-        'dark-on-secondary': '#0B192C',
-        'dark-secondary-container': '#1E3A8A',
-        'dark-on-secondary-container': '#DBEAFE',
-        'dark-tertiary': '#E5A982',
-        'dark-on-tertiary': '#431D06',
-        'dark-tertiary-container': '#5C2B0E',
-        'dark-on-tertiary-container': '#F5EAE2',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#0B131E',
-        'dark-on-background': '#F4F2ED',
-        'dark-surface': '#0B131E',
-        'dark-surface-dim': '#0B131E',
-        'dark-surface-bright': '#212B38',
-        'dark-surface-container-lowest': '#070D16',
-        'dark-surface-container-low': '#111A27',
-        'dark-surface-container': '#172231',
-        'dark-surface-container-high': '#1F2C3D',
-        'dark-surface-container-highest': '#28374B',
-        'dark-on-surface': '#F4F2ED',
-        'dark-surface-variant': '#343B46',
-        'dark-on-surface-variant': '#C5C8CE',
-        'dark-outline': '#8C919B',
-        'dark-outline-variant': '#343B46',
-        'dark-inverse-surface': '#FAF9F6',
-        'dark-inverse-on-surface': '#1A1D23',
-        'dark-inverse-primary': '#1D4ED8',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '48px',
-        'section-lg': '80px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
-        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.9px', fontWeight: '600' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
-        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css?v=bvp1">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+﻿<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/menu-quantri') %>
 
-    <!-- ADMIN DEEP NAVY SIDEBAR -->
-    <aside class="w-full lg:w-64 bg-light-primary text-light-on-primary shrink-0 flex flex-col">
-      <div class="px-gutter-lg py-gutter-md border-b border-light-primary-container flex items-center justify-between">
-        <span class='font-headline text-sm font-bold uppercase tracking-wider text-light-primary'>Bảng điều khiển</span>
-        <span class="rounded-sm bg-light-secondary text-light-on-secondary px-2 py-0.5 font-label text-label-sm">Admin</span>
+<main class="container admin-main">
+  <%- include('../partials/thongbaonhanh') %>
+  <h1 class="font-display" style="font-size:28px; color:var(--text-primary); margin-bottom:24px;">Quản lý Danh mục &amp; Khu vực</h1>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start;">
+    <section class="panel" style="margin-bottom:0;">
+      <h2 class="panel-title">Loại hình phòng</h2>
+      <% if (byType && byType.length > 0) { %>
+        <div style="display:flex; flex-direction:column;">
+          <% byType.forEach(item => { %>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:14px;">
+              <span style="color:var(--text-primary);"><%= item._id || 'Khác' %></span>
+              <span class="font-mono" style="color:var(--color-secondary); font-weight:600;"><%= item.count %> tin</span>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p style="font-size:14px; color:var(--text-muted); margin:0;">Chưa có dữ liệu loại hình phòng.</p>
+      <% } %>
+    </section>
+
+    <section class="panel" style="margin-bottom:0;">
+      <h2 class="panel-title">Tiện ích &amp; Danh mục tùy chỉnh</h2>
+      <form action="/admin/categories" method="POST" style="display:flex; gap:8px; margin-bottom:16px;">
+        <input type="text" name="name" required placeholder="Thêm tiện ích / danh mục..." class="form-control" style="min-height:40px;">
+        <button type="submit" class="btn btn-primary btn-sm" style="min-height:40px;">Thêm</button>
+      </form>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <% if (customCategories && customCategories.length > 0) { %>
+          <% customCategories.forEach(cat => { %>
+            <form action="/admin/categories/<%= cat._id %>/delete" method="POST" style="display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:var(--radius-sm); background:var(--bg-elevated); border:1px solid var(--border-hairline); font-size:13px; font-weight:600;">
+              <span><%= cat.name %></span>
+              <button type="submit" style="background:none; border:none; color:var(--status-err); font-weight:700; cursor:pointer; padding:0 2px;">&times;</button>
+            </form>
+          <% }) %>
+        <% } else { %>
+          <p style="font-size:13px; color:var(--text-muted); margin:0;">Chưa có danh mục tùy chỉnh nào.</p>
+        <% } %>
       </div>
+    </section>
 
-      <nav aria-label="Điều hướng Quản trị viên" class="p-gutter-md flex flex-row lg:flex-col gap-1 overflow-x-auto">
-        <a href="/admin/analytics" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Tổng quan</a>
-        <a href="/admin/users" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý người dùng</a>
-        <a href="/admin/landlords" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý chủ trọ</a>
-        <a href="/admin/rooms" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Kiểm duyệt tin đăng</a>
-        <a href="/admin/reports" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Báo cáo vi phạm</a>
-        <a href="/admin/categories" class="rounded px-3 py-2 font-label text-label-lg bg-light-secondary text-light-on-secondary shrink-0">Quản lý danh mục</a>
-        <a href="/admin/content" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Quản lý nội dung</a>
-        <a href="/admin/analytics" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Thống kê &amp; Báo cáo</a>
-        <a href="/admin/settings" class="rounded px-3 py-2 font-label text-label-md text-light-on-primary-container hover:bg-light-primary-container shrink-0">Cài đặt hệ thống</a>
-      </nav>
-
-      <div class="hidden lg:block mt-auto p-gutter-lg border-t border-light-primary-container">
-        <span class="block font-label text-label-md text-light-on-primary">Quản trị viên cấp cao</span>
-        <span class="block font-mono text-mono-md text-light-on-primary-container">admin@qnrent.vn</span>
-        <a href="/" class="block mt-2 font-label text-label-sm text-light-on-primary-container hover:underline">Về trang chủ QNRent</a>
+    <section class="panel" style="margin-bottom:0;">
+      <h2 class="panel-title">Tỉnh / TP · Quận / Phường</h2>
+      <div style="display:flex; flex-direction:column;">
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:14px;">
+          <strong style="color:var(--text-primary);">Bình Định · TP. Quy Nhơn</strong>
+          <span class="font-mono" style="color:var(--accent-primary); font-weight:600;"><%= (byWard || []).length %> khu vực</span>
+        </div>
+        <% if (byWard && byWard.length > 0) { %>
+          <% byWard.forEach(w => { %>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:14px;">
+              <span style="color:var(--text-secondary);"><%= w._id || 'Khác' %></span>
+              <span class="font-mono" style="color:var(--color-secondary); font-weight:600;"><%= w.count %> tin</span>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p style="font-size:14px; color:var(--text-muted); margin:8px 0 0;">Chưa có tin đăng theo phường.</p>
+        <% } %>
       </div>
-    </aside>
-
-    <div class="flex-1 flex flex-col min-w-0">
-      <%- include('../partials/dautrang') %>
-
-      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
-        <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-          <h2 class="font-headline text-title-md text-light-on-surface pb-2 border-b border-light-outline-variant">Loại hình phòng</h2>
-          <div class="divide-y divide-light-outline-variant font-body text-body-md">
-            <% if (byType && byType.length > 0) { %>
-              <% byType.forEach(item => { %>
-                <div class="py-2 flex justify-between"><span><%= item._id || 'Khác' %></span><span class="font-mono text-light-secondary"><%= item.count %> tin</span></div>
-              <% }) %>
-            <% } else { %>
-              <p class="py-2 text-light-on-surface-variant">Chưa có dữ liệu loại hình phòng.</p>
-            <% } %>
-          </div>
-        </section>
-
-        <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-          <h2 class="font-headline text-title-md text-light-on-surface pb-2 border-b border-light-outline-variant">Tiện ích &amp; Danh mục tùy chỉnh</h2>
-          <form action="/admin/categories" method="POST" class="flex gap-2 pt-1">
-            <input type="text" name="name" required placeholder="Thêm tiện ích / danh mục..." class="flex-1 rounded border border-light-outline-variant bg-light-background px-2.5 py-1.5 font-body text-sm">
-            <button type="submit" class="rounded bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm shrink-0">Thêm</button>
-          </form>
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <% if (customCategories && customCategories.length > 0) { %>
-              <% customCategories.forEach(cat => { %>
-                <form action="/admin/categories/<%= cat._id %>/delete" method="POST" class="inline-flex items-center gap-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 font-label text-label-sm">
-                  <span><%= cat.name %></span>
-                  <button type="submit" class="text-red-600 font-bold ml-1">&times;</button>
-                </form>
-              <% }) %>
-            <% } else { %>
-              <p class="text-xs text-light-on-surface-variant">Chưa có danh mục tùy chỉnh nào.</p>
-            <% } %>
-          </div>
-        </section>
-
-        <section class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-          <h2 class="font-headline text-title-md text-light-on-surface pb-2 border-b border-light-outline-variant">Tỉnh / TP · Quận / Phường</h2>
-          <div class="divide-y divide-light-outline-variant font-body text-body-md">
-            <div class="py-2 flex justify-between"><span>Bình Định · TP. Quy Nhơn</span><span class="font-mono text-light-primary"><%= (byWard || []).length %> khu vực có tin</span></div>
-            <% if (byWard && byWard.length > 0) { %>
-              <% byWard.forEach(w => { %>
-                <div class="py-2 flex justify-between"><span><%= w._id || 'Khác' %></span><span class="font-mono text-light-secondary"><%= w.count %> tin</span></div>
-              <% }) %>
-            <% } else { %>
-              <p class="py-2 text-light-on-surface-variant">Chưa có tin đăng theo phường.</p>
-            <% } %>
-          </div>
-        </section>
-      </main>
-    </div>
+    </section>
   </div>
+</main>
 
-
-  <script src="/js/header.js"></script>
-</body></html>
+<%- include('../partials/chantrang') %>

@@ -1,327 +1,285 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'light-primary': '#0B192C',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#162A45',
-            'light-secondary': '#1D4ED8',
-            'light-secondary-container': '#DBEAFE',
-            'light-on-secondary-container': '#1E3A8A',
-            'light-tertiary': '#9A4D22',
-            'light-tertiary-container': '#F5EAE2',
-            'light-on-tertiary-container': '#5C2B0E',
-            'light-background': '#FAF9F6',
-            'light-on-background': '#1A1D23',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F4F2ED',
-            'light-on-surface': '#1A1D23',
-            'light-on-surface-variant': '#4B5058',
-            'light-outline-variant': '#D5D2CA'
-          },
-          fontFamily: {
-            'display': ['"Be Vietnam Pro"', 'sans-serif'],
-            'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-            'body': ['"Be Vietnam Pro"', 'sans-serif'],
-            'label': ['"Be Vietnam Pro"', 'sans-serif'],
-            'mono': ['"Spline Sans Mono"', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/components/header.css?v=bvp1">
-  <link rel="stylesheet" href="/css/ui-polish.css?v=2">
-</head>
-<body class="bg-light-background text-light-on-background font-body antialiased">
-  <div class="min-h-screen flex flex-col">
-    <%- include('../partials/dautrang') %>
+<%- include('../partials/thehead') %>
+<%- include('../partials/dautrang') %>
+<%- include('../partials/thongbaonhanh') %>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 
-    <!-- PAGE INTRO -->
-    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4">
-        <div class="flex flex-col gap-0.5">
-          <h1 class="font-headline text-xl lg:text-2xl font-semibold text-light-on-surface">
-            Đăng bài tìm trọ &amp; Tìm bạn ở ghép
-          </h1>
-          <p class="text-xs sm:text-sm text-light-on-surface-variant">
-            Đăng nhu cầu thuê phòng hoặc tìm bạn ở ghép theo ngân sách, khu vực và giờ giấc sinh hoạt.
-          </p>
-        </div>
+<main class="flex-1 bg-[#F4F7F9] text-[#0F232E]">
+  <!-- PAGE INTRO -->
+  <section class="bg-white border-b border-[#D5E0E8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Cộng đồng sinh viên Quy Nhơn</span>
+        <h1 class="font-display text-2xl lg:text-3xl font-bold text-[#0F232E] mt-1">
+          Đăng bài tìm trọ &amp; Tìm bạn ở ghép
+        </h1>
+        <p class="text-sm text-[#475D6B] mt-1">
+          Đăng nhu cầu thuê phòng hoặc tìm bạn ở ghép theo ngân sách, khu vực và giờ giấc sinh hoạt.
+        </p>
       </div>
-    </section>
+      <button
+        type="button"
+        id="toggle-post-form-btn"
+        onclick="const p = document.getElementById('student-post-panel'); p.classList.toggle('hidden');"
+        class="min-h-[44px] px-5 py-2.5 rounded-md bg-[#0E4D64] text-white text-sm font-semibold hover:bg-[#093849] transition cursor-pointer shrink-0"
+      >
+        + Đăng bài tìm trọ / ở ghép
+      </button>
+    </div>
+  </section>
 
-    <!-- MAIN 2-COLUMN WORKSPACE -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- LEFT: FORM ĐĂNG BÀI (5 cols) -->
-        <section class="lg:col-span-5 rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-6">
-          <div class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant mb-6">
-            <h2 class="font-headline text-lg font-semibold text-light-on-surface">Tạo bài đăng mới</h2>
-            <p class="text-sm text-light-on-surface-variant">Điền rõ ngân sách và thói quen để tìm đúng người phù hợp.</p>
-          </div>
+      <!-- LEFT: COLLAPSIBLE FORM ĐĂNG BÀI (5 cols) -->
+      <section id="student-post-panel" class="lg:col-span-5 rounded-md bg-white shadow-sm border border-[#D5E0E8] p-6">
+        <div class="flex flex-col gap-1 pb-4 border-b border-[#D5E0E8] mb-5">
+          <h2 class="font-display text-lg font-bold text-[#0F232E]">Tạo bài đăng mới</h2>
+          <p class="text-sm text-[#475D6B]">Điền rõ ngân sách và thói quen để tìm đúng người phù hợp.</p>
+        </div>
 
-          <% if (currentUser && (currentUser.role === 'nguoithue' || currentUser.role === 'chutro')) { %>
-            <form action="/student-posts" method="POST" class="flex flex-col gap-4">
-              <div class="flex flex-col gap-1">
-                <span class="text-xs font-semibold text-light-on-surface">Nhu cầu của bạn</span>
-                <div class="grid <%= currentUser.role === 'chutro' ? 'grid-cols-3' : 'grid-cols-2' %> gap-2">
+        <% if (currentUser && (currentUser.role === 'nguoithue' || currentUser.role === 'chutro')) { %>
+          <form action="/student-posts" method="POST" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs font-semibold text-[#0F232E]">Nhu cầu của bạn</span>
+              <div class="grid <%= currentUser.role === 'chutro' ? 'grid-cols-3' : 'grid-cols-2' %> gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="roomType" value="Ở ghép" <%= currentUser.role !== 'chutro' ? 'checked' : '' %> class="peer sr-only">
+                  <span class="flex items-center justify-center min-h-[40px] text-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-xs font-semibold text-[#0F232E] peer-checked:border-[#0E4D64] peer-checked:bg-[#0E4D64] peer-checked:text-white transition">
+                    Tìm bạn ở ghép
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="roomType" value="Phòng trọ" class="peer sr-only">
+                  <span class="flex items-center justify-center min-h-[40px] text-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-xs font-semibold text-[#0F232E] peer-checked:border-[#0E4D64] peer-checked:bg-[#0E4D64] peer-checked:text-white transition">
+                    Cần tìm phòng trọ
+                  </span>
+                </label>
+                <% if (currentUser.role === 'chutro') { %>
                   <label class="cursor-pointer">
-                    <input type="radio" name="roomType" value="Ở ghép" <%= currentUser.role !== 'chutro' ? 'checked' : '' %> class="peer sr-only">
-                    <span class="block text-center rounded border border-light-outline-variant bg-light-background px-3 py-2 text-xs font-semibold text-light-on-surface peer-checked:border-light-primary peer-checked:bg-light-primary peer-checked:text-light-on-primary">
-                      Tìm bạn ở ghép
+                    <input type="radio" name="roomType" value="Phòng trọ" checked class="peer sr-only">
+                    <span class="flex items-center justify-center min-h-[40px] text-center rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-xs font-semibold text-[#0F232E] peer-checked:border-[#0E4D64] peer-checked:bg-[#0E4D64] peer-checked:text-white transition">
+                      Cho thuê phòng trọ
                     </span>
                   </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="roomType" value="Phòng trọ" class="peer sr-only">
-                    <span class="block text-center rounded border border-light-outline-variant bg-light-background px-3 py-2 text-xs font-semibold text-light-on-surface peer-checked:border-light-primary peer-checked:bg-light-primary peer-checked:text-light-on-primary">
-                      Cần tìm phòng trọ
-                    </span>
-                  </label>
-                  <% if (currentUser.role === 'chutro') { %>
-                    <label class="cursor-pointer">
-                      <input type="radio" name="roomType" value="Phòng trọ" checked class="peer sr-only">
-                      <span class="block text-center rounded border border-light-outline-variant bg-light-background px-3 py-2 text-xs font-semibold text-light-on-surface peer-checked:border-light-primary peer-checked:bg-light-primary peer-checked:text-light-on-primary">
-                        Cho thuê phòng trọ
-                      </span>
-                    </label>
-                  <% } %>
-                </div>
+                <% } %>
               </div>
-
-              <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold text-light-on-surface">Tiêu đề bài đăng</label>
-                <input type="text" name="title" required placeholder="VD: Nữ SV ĐH Quy Nhơn tìm 1 bạn ở ghép đường Ngô Mây" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="flex flex-col gap-1">
-                  <label class="text-xs font-semibold text-light-on-surface">Khu vực ưu tiên</label>
-                  <select name="ward" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
-                    <option value="Nguyễn Văn Cừ">Nguyễn Văn Cừ</option>
-                    <option value="Ngô Mây">Ngô Mây</option>
-                    <option value="Ghềnh Ráng">Ghềnh Ráng</option>
-                    <option value="Trung tâm Quy Nhơn">Trung tâm Quy Nhơn</option>
-                  </select>
-                </div>
-                <div class="flex flex-col gap-1">
-                  <label class="text-xs font-semibold text-light-on-surface">Ngân sách tối đa (VNĐ)</label>
-                  <input type="number" name="budget" required placeholder="1500000" class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
-                </div>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold text-light-on-surface">Số điện thoại liên hệ</label>
-                <input type="text" name="contactPhone" value="<%= currentUser.phone || '' %>" required class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm">
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold text-light-on-surface">Mô tả chi tiết &amp; thói quen sinh hoạt</label>
-                <textarea name="description" rows="3" required placeholder="Chia sẻ thêm về phòng bạn đang có hoặc yêu cầu phòng bạn cần tìm (giá điện nước, giờ giấc, thói quen)..." class="w-full rounded border border-light-outline-variant bg-light-background px-3 py-2 text-sm"></textarea>
-              </div>
-
-              <button type="submit" class="w-full rounded bg-light-primary text-light-on-primary py-3 text-sm font-semibold hover:bg-light-primary-container">
-                Đăng bài tìm trọ &amp; ở ghép
-              </button>
-            </form>
-          <% } else if (currentUser) { %>
-            <p class="text-sm text-light-on-surface-variant">Chỉ tài khoản Sinh viên mới có thể đăng bài tìm trọ tại đây.</p>
-          <% } else { %>
-            <p class="text-sm text-light-on-surface-variant mb-4">Vui lòng đăng nhập bằng tài khoản Sinh viên để đăng bài tìm trọ.</p>
-            <a href="/login" class="inline-flex rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-sm font-semibold">Đăng nhập ngay</a>
-          <% } %>
-        </section>
-
-        <!-- RIGHT: BẢNG TIN SINH VIÊN (7 cols) -->
-        <section class="lg:col-span-7 flex flex-col gap-6">
-          <div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
-              <div>
-                <h2 class="font-headline text-base font-semibold text-light-on-surface">Bộ lọc bài đăng tìm trọ &amp; ở ghép</h2>
-                <span class="text-xs text-light-on-surface-variant">Chọn nhanh tiêu chí để tìm bạn cùng phòng hoặc sinh viên phù hợp</span>
-              </div>
-              <button id="feed-reset-btn" type="button" class="text-xs font-semibold text-light-secondary hover:underline">Xóa bộ lọc</button>
             </div>
 
-            <div class="flex flex-col gap-3">
-              <div role="tablist" class="flex flex-wrap items-center gap-2">
-                <button type="button" data-tab="all" class="feed-tab min-h-[40px] whitespace-nowrap rounded-lg bg-light-primary text-light-on-primary px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98]">Tất cả bài đăng</button>
-                <button type="button" data-tab="Ở ghép" class="feed-tab min-h-[40px] whitespace-nowrap rounded-lg border border-light-outline-variant bg-light-background text-light-on-surface px-3.5 py-2 text-xs font-semibold hover:border-light-primary transition-all active:scale-[0.98]">Tìm bạn ở ghép</button>
-                <button type="button" data-tab="Phòng trọ" class="feed-tab min-h-[40px] whitespace-nowrap rounded-lg border border-light-outline-variant bg-light-background text-light-on-surface px-3.5 py-2 text-xs font-semibold hover:border-light-primary transition-all active:scale-[0.98]">Cần tìm phòng trọ</button>
-              </div>
-              <input id="feed-keyword" type="text" placeholder="Tìm đường, tên trường, từ khóa..." class="w-full min-h-[44px] rounded-lg border border-light-outline-variant bg-light-background px-3.5 py-2 text-sm focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-[#0F232E]">Tiêu đề bài đăng</label>
+              <input type="text" name="title" required placeholder="VD: Nữ SV ĐH Quy Nhơn tìm 1 bạn ở ghép đường Ngô Mây" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex flex-col gap-1">
-                <span class="text-xs text-light-on-surface-variant">Khu vực Quy Nhơn</span>
-                <select id="feed-area-filter" class="rounded border border-light-outline-variant bg-light-background px-3 py-1.5 text-sm">
-                  <option value="all">Tất cả khu vực</option>
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#0F232E]">Khu vực ưu tiên</label>
+                <select name="ward" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
                   <option value="Nguyễn Văn Cừ">Nguyễn Văn Cừ</option>
                   <option value="Ngô Mây">Ngô Mây</option>
                   <option value="Ghềnh Ráng">Ghềnh Ráng</option>
                   <option value="Trung tâm Quy Nhơn">Trung tâm Quy Nhơn</option>
                 </select>
-              </label>
-              <label class="flex flex-col gap-1">
-                <span class="text-xs text-light-on-surface-variant">Ngân sách / người</span>
-                <select id="feed-budget-filter" class="rounded border border-light-outline-variant bg-light-background px-3 py-1.5 text-sm">
-                  <option value="99999999">Mọi mức ngân sách</option>
-                  <option value="1300000">Dưới 1.300.000 VNĐ</option>
-                  <option value="1800000">Dưới 1.800.000 VNĐ</option>
-                  <option value="2500000">Dưới 2.500.000 VNĐ</option>
-                </select>
-              </label>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#0F232E]">Ngân sách tối đa (VNĐ)</label>
+                <input type="number" name="budget" required placeholder="1500000" class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+              </div>
             </div>
+
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-[#0F232E]">Số điện thoại liên hệ</label>
+              <input type="text" name="contactPhone" value="<%= currentUser.phone || '' %>" required class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-[#0F232E]">Mô tả chi tiết &amp; thói quen sinh hoạt</label>
+              <textarea name="description" rows="3" required placeholder="Chia sẻ thêm về phòng bạn đang có hoặc yêu cầu phòng bạn cần tìm (giá điện nước, giờ giấc, thói quen)..." class="w-full rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2.5 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white"></textarea>
+            </div>
+
+            <button type="submit" class="w-full min-h-[44px] rounded-md bg-[#0E4D64] text-white py-3 text-sm font-semibold hover:bg-[#093849] transition cursor-pointer">
+              Đăng bài tìm trọ &amp; ở ghép
+            </button>
+          </form>
+        <% } else if (currentUser) { %>
+          <p class="text-sm text-[#475D6B]">Chỉ tài khoản Sinh viên hoặc Chủ trọ mới có thể đăng bài tại đây.</p>
+        <% } else { %>
+          <p class="text-sm text-[#475D6B] mb-4">Vui lòng đăng nhập bằng tài khoản Sinh viên để đăng bài tìm trọ.</p>
+          <a href="/login" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#0E4D64] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[#093849]">Đăng nhập ngay</a>
+        <% } %>
+      </section>
+
+      <!-- RIGHT: BẢNG TIN SINH VIÊN (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-5">
+        <div class="rounded-md bg-white shadow-sm border border-[#D5E0E8] p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D5E0E8]">
+            <div>
+              <h2 class="font-display text-base font-bold text-[#0F232E]">Bộ lọc bài đăng tìm trọ &amp; ở ghép</h2>
+              <span class="text-xs text-[#475D6B]">Chọn nhanh tiêu chí để tìm bạn cùng phòng hoặc sinh viên phù hợp</span>
+            </div>
+            <button id="feed-reset-btn" type="button" class="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer">Xóa bộ lọc</button>
           </div>
 
-          <div class="flex items-center justify-between">
-            <span id="feed-count" class="font-headline text-base font-semibold text-light-on-surface tabular-nums"><%= posts.length %> bài đăng đang hoạt động</span>
+          <div class="flex flex-col gap-3">
+            <div role="tablist" class="flex flex-wrap items-center gap-2">
+              <button type="button" data-tab="all" class="feed-tab min-h-[40px] whitespace-nowrap rounded-md bg-[#0E4D64] text-white px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer">Tất cả bài đăng</button>
+              <button type="button" data-tab="Ở ghép" class="feed-tab min-h-[40px] whitespace-nowrap rounded-md border border-[#D5E0E8] bg-[#F4F7F9] text-[#0F232E] px-3.5 py-2 text-xs font-semibold hover:border-[#0284C7] transition-all cursor-pointer">Tìm bạn ở ghép</button>
+              <button type="button" data-tab="Phòng trọ" class="feed-tab min-h-[40px] whitespace-nowrap rounded-md border border-[#D5E0E8] bg-[#F4F7F9] text-[#0F232E] px-3.5 py-2 text-xs font-semibold hover:border-[#0284C7] transition-all cursor-pointer">Cần tìm phòng trọ</button>
+            </div>
+            <input id="feed-keyword" type="text" placeholder="Tìm đường, tên trường, từ khóa..." class="w-full min-h-[44px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3.5 py-2 text-sm text-[#0F232E] focus:border-[#0284C7] focus:bg-white focus:ring-1 focus:ring-[#0284C7]">
           </div>
 
-          <div id="posts-feed" class="flex flex-col gap-4"></div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-auto">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-light-on-surface-variant">
-        <span>© 2026 QNRent · TP. Quy Nhơn, Bình Định.</span>
-        <div class="flex gap-6">
-          <a href="/" class="hover:text-light-primary">Trang chủ</a>
-          <a href="/search" class="hover:text-light-primary">Tìm phòng</a>
-          <a href="/huongdanthue" class="hover:text-light-primary">Hướng dẫn thuê</a>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-[#475D6B]">Khu vực Quy Nhơn</span>
+              <select id="feed-area-filter" class="min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E]">
+                <option value="all">Tất cả khu vực</option>
+                <option value="Nguyễn Văn Cừ">Nguyễn Văn Cừ</option>
+                <option value="Ngô Mây">Ngô Mây</option>
+                <option value="Ghềnh Ráng">Ghềnh Ráng</option>
+                <option value="Trung tâm Quy Nhơn">Trung tâm Quy Nhơn</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-[#475D6B]">Ngân sách / người</span>
+              <select id="feed-budget-filter" class="min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-3 py-1.5 text-sm text-[#0F232E]">
+                <option value="99999999">Mọi mức ngân sách</option>
+                <option value="1300000">Dưới 1.300.000 VNĐ</option>
+                <option value="1800000">Dưới 1.800.000 VNĐ</option>
+                <option value="2500000">Dưới 2.500.000 VNĐ</option>
+              </select>
+            </label>
+          </div>
         </div>
-      </div>
-    </footer>
+
+        <div class="flex items-center justify-between">
+          <span id="feed-count" class="font-display text-base font-bold text-[#0F232E] tabular-nums"><%= posts.length %> bài đăng đang hoạt động</span>
+        </div>
+
+        <div id="posts-feed" class="flex flex-col gap-4"></div>
+      </section>
+    </div>
   </div>
+</main>
 
-  <script src="/js/header.js"></script>
-  <script>
-    (function () {
-      const currentUserId = <%- JSON.stringify(currentUser ? String(currentUser._id) : '').replace(/</g, '\\u003c') %>;
-      const posts = <%- JSON.stringify(posts.map(p => ({
-        id: p._id,
-        kind: p.roomType || 'Phòng trọ',
-        title: p.title,
-        author: p.author ? p.author.fullName : 'Sinh viên',
-        authorId: p.author ? p.author._id : '',
-        school: p.author && p.author.university ? p.author.university : 'Quy Nhơn',
-        date: new Date(p.createdAt).toLocaleDateString('vi-VN'),
-        area: p.ward,
-        budgetNum: p.budget || 0,
-        phone: p.contactPhone,
-        note: p.description
-      }))).replace(/</g, '\\u003c') %>;
+<script>
+  (function () {
+    const currentUserId = <%- JSON.stringify(currentUser ? String(currentUser._id) : '').replace(/</g, '\\u003c') %>;
+    const posts = <%- JSON.stringify(posts.map(p => ({
+      id: p._id,
+      kind: p.roomType || 'Phòng trọ',
+      title: p.title,
+      author: p.author ? p.author.fullName : 'Sinh viên',
+      authorId: p.author ? p.author._id : '',
+      school: p.author && p.author.university ? p.author.university : 'Quy Nhơn',
+      date: new Date(p.createdAt).toLocaleDateString('vi-VN'),
+      area: p.ward,
+      budgetNum: p.budget || 0,
+      phone: p.contactPhone,
+      note: p.description
+    }))).replace(/</g, '\\u003c') %>;
 
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let activeTab = 'all';
+    let activeArea = 'all';
+    let activeBudgetMax = 99999999;
+    let activeKeyword = '';
+
+    const feedEl = document.getElementById('posts-feed');
+    const countEl = document.getElementById('feed-count');
+
+    function renderFeed() {
+      const filtered = posts.filter((p) => {
+        if (activeTab !== 'all' && p.kind !== activeTab) return false;
+        if (activeArea !== 'all' && p.area !== activeArea) return false;
+        if (p.budgetNum > activeBudgetMax) return false;
+        if (activeKeyword) {
+          const q = activeKeyword.toLowerCase();
+          if (!(p.title + ' ' + p.note + ' ' + p.area + ' ' + p.school).toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = filtered.length + ' bài đăng đang hoạt động';
+
+      if (filtered.length === 0) {
+        feedEl.innerHTML = '<div class="rounded-md bg-white shadow-sm border border-[#D5E0E8] p-10 text-center text-sm text-[#475D6B]">Chưa có bài đăng nào phù hợp.</div>';
+        return;
       }
 
-      let activeTab = 'all';
-      let activeArea = 'all';
-      let activeBudgetMax = 99999999;
-      let activeKeyword = '';
-
-      const feedEl = document.getElementById('posts-feed');
-      const countEl = document.getElementById('feed-count');
-
-      function renderFeed() {
-        const filtered = posts.filter((p) => {
-          if (activeTab !== 'all' && p.kind !== activeTab) return false;
-          if (activeArea !== 'all' && p.area !== activeArea) return false;
-          if (p.budgetNum > activeBudgetMax) return false;
-          if (activeKeyword) {
-            const q = activeKeyword.toLowerCase();
-            if (!(p.title + ' ' + p.note + ' ' + p.area + ' ' + p.school).toLowerCase().includes(q)) return false;
-          }
-          return true;
-        });
-
-        countEl.textContent = filtered.length + ' bài đăng đang hoạt động';
-
-        if (filtered.length === 0) {
-          feedEl.innerHTML = '<div class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-10 text-center text-sm text-light-on-surface-variant">Chưa có bài đăng nào phù hợp.</div>';
-          return;
-        }
-
-        feedEl.innerHTML = filtered.map((post) => `
-          <article class="rounded-2xl bg-light-surface-container-lowest shadow-sm border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 text-xs font-semibold">${escapeHtml(post.kind)}</span>
-                <span class="font-mono text-xs text-light-on-surface-variant">${escapeHtml(post.date)}</span>
-              </div>
-              <span class="text-xs font-semibold text-light-primary">${escapeHtml(post.school)}</span>
+      feedEl.innerHTML = filtered.map((post) => `
+        <article class="rounded-md bg-white shadow-sm border border-[#D5E0E8] p-6 flex flex-col gap-4 hover:border-[#0284C7] transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-[#FFF1EB] text-[#E05A2B] px-3 py-0.5 text-xs font-semibold">${escapeHtml(post.kind)}</span>
+              <span class="font-mono text-xs text-[#64748B]">${escapeHtml(post.date)}</span>
+            </div>
+            <span class="text-xs font-semibold text-[#0E4D64] bg-[#E0F2FE] px-2.5 py-0.5 rounded">${escapeHtml(post.school)}</span>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-[#0F232E]">${escapeHtml(post.title)}</h3>
+            <p class="text-xs font-semibold text-[#475D6B] mt-0.5 mb-2">${escapeHtml(post.author)}</p>
+            <p class="text-sm text-[#0F232E] leading-relaxed">${escapeHtml(post.note)}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-md bg-[#F4F7F9] border border-[#D5E0E8] p-3.5 text-xs">
+            <div>
+              <span class="text-[#64748B] block">Ngân sách</span>
+              <span class="font-mono font-bold text-[#E05A2B]">${String(Math.round(Number(post.budgetNum) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} VNĐ/tháng</span>
             </div>
             <div>
-              <h3 class="font-headline text-lg font-semibold text-light-on-surface">${escapeHtml(post.title)}</h3>
-              <p class="text-xs font-semibold text-light-on-surface-variant mb-2">${escapeHtml(post.author)}</p>
-              <p class="text-sm text-light-on-surface">${escapeHtml(post.note)}</p>
+              <span class="text-[#64748B] block">Khu vực</span>
+              <span class="font-semibold text-[#0F232E]">Phường ${escapeHtml(post.area)}</span>
             </div>
-            <div class="grid grid-cols-3 gap-3 rounded bg-light-surface-container-low border border-light-outline-variant p-3 text-xs">
-              <div>
-                <span class="text-light-on-surface-variant block">Ngân sách</span>
-                <span class="font-mono font-semibold text-light-primary">${String(Math.round(Number(post.budgetNum) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} VNĐ/tháng</span>
-              </div>
-              <div>
-                <span class="text-light-on-surface-variant block">Khu vực</span>
-                <span class="font-semibold text-light-on-surface">Phường ${escapeHtml(post.area)}</span>
-              </div>
-              <div>
-                <span class="text-light-on-surface-variant block">Liên hệ</span>
-                <span class="font-mono font-semibold text-light-on-surface">${escapeHtml(post.phone)}</span>
-              </div>
+            <div>
+              <span class="text-[#64748B] block">Liên hệ</span>
+              <span class="font-mono font-semibold text-[#0F232E]">${escapeHtml(post.phone)}</span>
             </div>
-            <div class="flex justify-end gap-2">
-              ${currentUserId && post.authorId && String(post.authorId) === currentUserId ? `<form action="/student-posts/${encodeURIComponent(post.id)}/close" method="POST"><button type="submit" class="rounded border border-light-outline-variant bg-light-background px-4 py-2 text-xs font-semibold text-light-on-surface hover:border-light-primary">Đóng bài</button></form>` : ''}
-              ${post.authorId ? `<a href="/messages?to=${encodeURIComponent(post.authorId)}" class="rounded bg-light-primary text-light-on-primary px-4 py-2 text-xs font-semibold hover:bg-light-primary-container">Nhắn tin kết nối</a>` : ''}
-            </div>
-          </article>
-        `).join('');
-      }
+          </div>
+          <div class="flex justify-end gap-2">
+            ${currentUserId && post.authorId && String(post.authorId) === currentUserId ? `<form action="/student-posts/${encodeURIComponent(post.id)}/close" method="POST"><button type="submit" class="min-h-[40px] rounded-md border border-[#D5E0E8] bg-[#F4F7F9] px-4 py-2 text-xs font-semibold text-[#0F232E] hover:border-[#BA1A1A] hover:text-[#BA1A1A] cursor-pointer">Đóng bài</button></form>` : ''}
+            ${post.authorId ? `<a href="/messages?to=${encodeURIComponent(post.authorId)}" class="min-h-[40px] inline-flex items-center rounded-md bg-[#0E4D64] text-white px-4 py-2 text-xs font-semibold hover:bg-[#093849]">Nhắn tin kết nối</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
 
-      document.querySelectorAll('.feed-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          activeTab = tab.getAttribute('data-tab');
-          document.querySelectorAll('.feed-tab').forEach((t) => {
-            t.className = t === tab
-              ? 'feed-tab rounded-sm bg-light-primary text-light-on-primary px-3 py-1.5 text-xs font-semibold'
-              : 'feed-tab rounded-sm border border-light-outline-variant bg-light-background text-light-on-surface px-3 py-1.5 text-xs font-semibold';
-          });
-          renderFeed();
+    const activeTabCls = 'feed-tab min-h-[40px] whitespace-nowrap rounded-md bg-[#0E4D64] text-white px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer';
+    const inactiveTabCls = 'feed-tab min-h-[40px] whitespace-nowrap rounded-md border border-[#D5E0E8] bg-[#F4F7F9] text-[#0F232E] px-3.5 py-2 text-xs font-semibold hover:border-[#0284C7] transition-all cursor-pointer';
+
+    document.querySelectorAll('.feed-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.getAttribute('data-tab');
+        document.querySelectorAll('.feed-tab').forEach((t) => {
+          t.className = t === tab ? activeTabCls : inactiveTabCls;
         });
-      });
-
-      document.getElementById('feed-keyword').addEventListener('input', (e) => { activeKeyword = e.target.value.trim(); renderFeed(); });
-      document.getElementById('feed-area-filter').addEventListener('change', (e) => { activeArea = e.target.value; renderFeed(); });
-      document.getElementById('feed-budget-filter').addEventListener('change', (e) => { activeBudgetMax = Number(e.target.value); renderFeed(); });
-      document.getElementById('feed-reset-btn').addEventListener('click', () => {
-        activeTab = 'all'; activeArea = 'all'; activeBudgetMax = 99999999; activeKeyword = '';
-        document.getElementById('feed-keyword').value = '';
-        document.getElementById('feed-area-filter').value = 'all';
-        document.getElementById('feed-budget-filter').value = '99999999';
         renderFeed();
       });
+    });
 
+    document.getElementById('feed-keyword').addEventListener('input', (e) => { activeKeyword = e.target.value.trim(); renderFeed(); });
+    document.getElementById('feed-area-filter').addEventListener('change', (e) => { activeArea = e.target.value; renderFeed(); });
+    document.getElementById('feed-budget-filter').addEventListener('change', (e) => { activeBudgetMax = Number(e.target.value); renderFeed(); });
+    document.getElementById('feed-reset-btn').addEventListener('click', () => {
+      activeTab = 'all'; activeArea = 'all'; activeBudgetMax = 99999999; activeKeyword = '';
+      document.getElementById('feed-keyword').value = '';
+      document.getElementById('feed-area-filter').value = 'all';
+      document.getElementById('feed-budget-filter').value = '99999999';
+      document.querySelectorAll('.feed-tab').forEach((t) => {
+        t.className = t.getAttribute('data-tab') === 'all' ? activeTabCls : inactiveTabCls;
+      });
       renderFeed();
-    })();
-  </script>
-</body>
-</html>
+    });
+
+    renderFeed();
+  })();
+</script>
+
+<%- include('../partials/chantrang') %>

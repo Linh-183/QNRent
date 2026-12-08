@@ -2,11 +2,154 @@
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
 
-<div class="container tenant-shell">
-  <%- include('../partials/menu-nguoithue') %>
-  <h1 class="font-display" style="font-size:28px; margin-bottom:24px;">Lịch xem phòng &amp; Yêu cầu thuê</h1>
+<style>
+  .tenant-bookings {
+    --tb-surface: var(--color-surface, #FFFFFF);
+    --tb-canvas: var(--color-canvas, #F4F7F9);
+    --tb-primary: var(--color-primary, #0E4D64);
+    --tb-action: var(--color-secondary, #0284C7);
+    --tb-ink: var(--color-text, #0F232E);
+    --tb-secondary: var(--color-text-secondary, #475D6B);
+    --tb-border: var(--color-border, #D5E0E8);
+    color: var(--tb-ink);
+  }
+  .tenant-bookings .tb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .tenant-bookings .tb-title {
+    font-size: clamp(22px, 3.5vw, 28px);
+    color: var(--tb-ink);
+    margin: 0;
+  }
+  .tenant-bookings .tb-btn-new {
+    min-height: 44px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tb-action);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+  }
+  .tenant-bookings .tb-btn-new:hover { background: #0369A1; }
+  .tenant-bookings .tb-table-wrap {
+    background: var(--tb-surface);
+    border: 1px solid var(--tb-border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 35, 46, 0.04);
+  }
+  .tenant-bookings table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tenant-bookings th {
+    background: var(--tb-canvas);
+    color: var(--tb-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tb-border);
+  }
+  .tenant-bookings td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tb-border);
+    color: var(--tb-ink);
+    vertical-align: middle;
+  }
+  .tenant-bookings tr:last-child td { border-bottom: none; }
+  .tenant-bookings .tb-room-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--tb-action);
+  }
+  .tenant-bookings .tb-room-link:hover { text-decoration: underline; }
+  .tenant-bookings .tb-btn-cancel {
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tb-surface);
+    color: var(--color-danger, #BA1A1A);
+    border: 1px solid var(--tb-border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tenant-bookings .tb-btn-cancel:hover {
+    border-color: var(--color-danger, #BA1A1A);
+    background: var(--color-danger-bg, #FFDAD6);
+  }
+  @media (max-width: 768px) {
+    .tenant-bookings .tb-table-wrap {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .tenant-bookings table,
+    .tenant-bookings thead,
+    .tenant-bookings tbody,
+    .tenant-bookings th,
+    .tenant-bookings td,
+    .tenant-bookings tr { display: block; width: 100%; }
+    .tenant-bookings thead { display: none; }
+    .tenant-bookings tbody tr {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 35, 46, 0.04);
+    }
+    .tenant-bookings td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--tb-border);
+      text-align: right;
+    }
+    .tenant-bookings td:last-child { border-bottom: none; padding-bottom: 0; }
+    .tenant-bookings td::before {
+      content: attr(data-label);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tb-secondary);
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .tenant-bookings td.tb-empty-cell {
+      display: block;
+      text-align: center;
+      padding: 20px 8px;
+    }
+    .tenant-bookings td.tb-empty-cell::before { content: none; }
+  }
+</style>
 
-  <div class="table-wrap">
+<div class="container tenant-shell tenant-bookings">
+  <%- include('../partials/menu-nguoithue') %>
+
+  <div class="tb-head">
+    <h1 class="font-display tb-title">Lịch xem phòng &amp; Yêu cầu thuê</h1>
+    <a href="/search" class="tb-btn-new">Đặt lịch xem phòng</a>
+  </div>
+
+  <div class="tb-table-wrap">
     <table>
       <thead>
         <tr>
@@ -20,24 +163,36 @@
       </thead>
       <tbody>
         <% if (bookings.length === 0) { %>
-          <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có lịch hẹn nào.</td></tr>
+          <tr>
+            <td colspan="6" class="tb-empty-cell" style="text-align:center; color:var(--tb-secondary);">Chưa có lịch hẹn nào.</td>
+          </tr>
         <% } %>
         <% bookings.forEach(b => { %>
           <tr>
-            <td><a href="/rooms/<%= b.room._id %>" style="font-weight:600; color:var(--accent-primary);"><%= b.room.title %></a></td>
-            <td><%= b.type === 'rental' ? 'Yêu cầu thuê' : 'Đặt lịch xem' %></td>
-            <td><%= b.visitDate ? new Date(b.visitDate).toLocaleString('vi-VN') : 'Linh hoạt' %></td>
-            <td><%= b.landlord.fullName %> (<%= b.landlord.phone %>)</td>
-            <td>
+            <td data-label="Phòng">
+              <a href="/rooms/<%= b.room._id %>" class="tb-room-link"><%= b.room.title %></a>
+            </td>
+            <td data-label="Loại yêu cầu">
+              <%= b.type === 'rental' ? 'Yêu cầu thuê' : 'Đặt lịch xem' %>
+            </td>
+            <td data-label="Ngày hẹn">
+              <%= b.visitDate ? new Date(b.visitDate).toLocaleString('vi-VN') : 'Linh hoạt' %>
+            </td>
+            <td data-label="Chủ trọ">
+              <%= b.landlord.fullName %> (<%= b.landlord.phone %>)
+            </td>
+            <td data-label="Trạng thái">
               <span class="badge <%= b.status === 'confirmed' ? 'badge-ok' : (b.status === 'rejected' || b.status === 'cancelled') ? 'badge-err' : b.status === 'completed' ? 'badge-neutral' : 'badge-warn' %>">
                 <%= b.status === 'confirmed' ? 'Đã xác nhận' : b.status === 'rejected' ? 'Từ chối' : b.status === 'cancelled' ? 'Đã hủy' : b.status === 'completed' ? 'Hoàn thành' : 'Chờ duyệt' %>
               </span>
             </td>
-            <td>
+            <td data-label="Thao tác">
               <% if (b.status === 'pending') { %>
                 <form action="/tenant/bookings/<%= b._id %>/cancel" method="POST" data-confirm="Hủy lịch hẹn này?">
-                  <button type="submit" class="btn btn-outline btn-sm">Hủy</button>
+                  <button type="submit" class="tb-btn-cancel">Hủy</button>
                 </form>
+              <% } else { %>
+                <span style="font-size:12px; color:var(--tb-secondary);">—</span>
               <% } %>
             </td>
           </tr>

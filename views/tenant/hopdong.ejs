@@ -2,14 +2,162 @@
 <%- include('../partials/dautrang') %>
 <%- include('../partials/thongbaonhanh') %>
 
-<div class="container tenant-shell">
+<style>
+  .tenant-contracts {
+    --tc-surface: var(--color-surface, #FFFFFF);
+    --tc-canvas: var(--color-canvas, #F4F7F9);
+    --tc-primary: var(--color-primary, #0E4D64);
+    --tc-action: var(--color-secondary, #0284C7);
+    --tc-price: var(--color-warning, #E05A2B);
+    --tc-ink: var(--color-text, #0F232E);
+    --tc-secondary: var(--color-text-secondary, #475D6B);
+    --tc-border: var(--color-border, #D5E0E8);
+    color: var(--tc-ink);
+  }
+  .tenant-contracts .tc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .tenant-contracts .tc-title {
+    font-size: clamp(22px, 3.5vw, 28px);
+    color: var(--tc-ink);
+    margin: 0;
+  }
+  .tenant-contracts .tc-table-wrap {
+    background: var(--tc-surface);
+    border: 1px solid var(--tc-border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 35, 46, 0.04);
+  }
+  .tenant-contracts table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tenant-contracts th {
+    background: var(--tc-canvas);
+    color: var(--tc-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tc-border);
+  }
+  .tenant-contracts td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tc-border);
+    color: var(--tc-ink);
+    vertical-align: top;
+  }
+  .tenant-contracts tr:last-child td { border-bottom: none; }
+  .tenant-contracts .tc-price {
+    color: var(--tc-price);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .tenant-contracts .tc-btn-primary,
+  .tenant-contracts .tc-btn-outline {
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tenant-contracts .tc-btn-primary {
+    background: var(--tc-action);
+    color: #FFFFFF;
+    border: 1px solid var(--tc-action);
+  }
+  .tenant-contracts .tc-btn-primary:hover { background: #0369A1; }
+  .tenant-contracts .tc-btn-outline {
+    background: var(--tc-surface);
+    color: var(--tc-ink);
+    border: 1px solid var(--tc-border);
+  }
+  .tenant-contracts .tc-btn-outline:hover {
+    border-color: var(--tc-primary);
+    color: var(--tc-primary);
+  }
+  .tenant-contracts .tc-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 768px) {
+    .tenant-contracts .tc-table-wrap {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .tenant-contracts table,
+    .tenant-contracts thead,
+    .tenant-contracts tbody,
+    .tenant-contracts th,
+    .tenant-contracts td,
+    .tenant-contracts tr { display: block; width: 100%; }
+    .tenant-contracts thead { display: none; }
+    .tenant-contracts tbody tr {
+      background: var(--tc-surface);
+      border: 1px solid var(--tc-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 35, 46, 0.04);
+    }
+    .tenant-contracts td {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--tc-border);
+      text-align: right;
+    }
+    .tenant-contracts td:last-child {
+      border-bottom: none;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+    .tenant-contracts td::before {
+      content: attr(data-label);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tc-secondary);
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .tenant-contracts td.tc-empty-cell {
+      display: block;
+      text-align: center;
+      padding: 20px 8px;
+    }
+    .tenant-contracts td.tc-empty-cell::before { content: none; }
+    .tenant-contracts .tc-actions form,
+    .tenant-contracts .tc-actions button { width: 100%; }
+  }
+</style>
+
+<div class="container tenant-shell tenant-contracts">
   <%- include('../partials/menu-nguoithue') %>
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-    <h1 class="font-display" style="font-size:28px; margin:0;">Hợp đồng thuê phòng</h1>
-    <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">In hợp đồng</button>
+
+  <div class="tc-head">
+    <h1 class="font-display tc-title">Hợp đồng thuê phòng</h1>
+    <button type="button" onclick="window.print()" class="tc-btn-outline">In hợp đồng</button>
   </div>
 
-  <div class="table-wrap">
+  <div class="tc-table-wrap">
     <table>
       <thead>
         <tr>
@@ -23,36 +171,50 @@
       </thead>
       <tbody>
         <% if (contracts.length === 0) { %>
-          <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có hợp đồng nào.</td></tr>
+          <tr>
+            <td colspan="6" class="tc-empty-cell" style="text-align:center; color:var(--tc-secondary);">Chưa có hợp đồng nào.</td>
+          </tr>
         <% } %>
         <% contracts.forEach(c => { %>
           <tr>
-            <td>
-              <strong><%= c.room ? ((c.room.roomCode ? c.room.roomCode + ' — ' : '') + c.room.title) : 'Phòng đã xóa' %></strong><br>
-              <span style="font-size:12px; color:var(--text-muted);"><%= c.property ? c.property.name : '—' %></span>
+            <td data-label="Phòng / Khu trọ">
+              <div>
+                <strong><%= c.room ? ((c.room.roomCode ? c.room.roomCode + ' — ' : '') + c.room.title) : 'Phòng đã xóa' %></strong><br>
+                <span style="font-size:12px; color:var(--tc-secondary);"><%= c.property ? c.property.name : '—' %></span>
+              </div>
             </td>
-            <td><%= new Date(c.startDate).toLocaleDateString('vi-VN') %> - <%= new Date(c.endDate).toLocaleDateString('vi-VN') %></td>
-            <td class="font-mono"><%= formatVND(c.monthlyRent) %></td>
-            <td class="font-mono"><%= formatVND(c.deposit) %></td>
-            <td><%= c.landlord ? (c.landlord.fullName + (c.landlord.phone ? ' (' + c.landlord.phone + ')' : '')) : 'Chủ trọ' %></td>
-            <td>
-              <span class="badge <%= c.status === 'active' ? 'badge-ok' : 'badge-neutral' %>"><%= c.status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' %></span>
-              <% if (c.tenantSignedAt) { %>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Đã ký: <%= new Date(c.tenantSignedAt).toLocaleDateString('vi-VN') %></div>
-              <% } %>
-              <% if (c.status === 'active') { %>
-                <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
-                  <% if (!c.tenantSignedAt) { %>
-                    <form action="/tenant/contracts/<%= c._id %>/sign" method="POST" data-confirm="Xác nhận đồng ý và ký hợp đồng thuê phòng này?">
-                      <button type="submit" class="btn btn-primary btn-sm">Ký xác nhận</button>
+            <td data-label="Thời hạn">
+              <%= new Date(c.startDate).toLocaleDateString('vi-VN') %> - <%= new Date(c.endDate).toLocaleDateString('vi-VN') %>
+            </td>
+            <td data-label="Giá thuê" class="font-mono tc-price"><%= formatVND(c.monthlyRent) %></td>
+            <td data-label="Tiền cọc" class="font-mono"><%= formatVND(c.deposit) %></td>
+            <td data-label="Chủ trọ">
+              <%= c.landlord ? (c.landlord.fullName + (c.landlord.phone ? ' (' + c.landlord.phone + ')' : '')) : 'Chủ trọ' %>
+            </td>
+            <td data-label="Trạng thái">
+              <div>
+                <span class="badge <%= c.status === 'active' ? 'badge-ok' : 'badge-neutral' %>">
+                  <%= c.status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' %>
+                </span>
+                <% if (c.tenantSignedAt) { %>
+                  <div style="font-size:12px; color:var(--tc-secondary); margin-top:6px;">
+                    Đã ký: <%= new Date(c.tenantSignedAt).toLocaleDateString('vi-VN') %>
+                  </div>
+                <% } %>
+                <% if (c.status === 'active') { %>
+                  <div class="tc-actions">
+                    <% if (!c.tenantSignedAt) { %>
+                      <form action="/tenant/contracts/<%= c._id %>/sign" method="POST" data-confirm="Xác nhận đồng ý và ký hợp đồng thuê phòng này?">
+                        <button type="submit" class="tc-btn-primary">Ký xác nhận</button>
+                      </form>
+                    <% } %>
+                    <form action="/tenant/contracts/<%= c._id %>/renew" method="POST" data-confirm="Gia hạn hợp đồng thêm 6 tháng?">
+                      <button type="submit" class="tc-btn-outline">Gia hạn 6 tháng</button>
                     </form>
-                  <% } %>
-                  <form action="/tenant/contracts/<%= c._id %>/renew" method="POST" data-confirm="Gia hạn hợp đồng thêm 6 tháng?">
-                    <button type="submit" class="btn btn-outline btn-sm">Gia hạn 6 tháng</button>
-                  </form>
-                  <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">In / Xuất PDF</button>
-                </div>
-              <% } %>
+                    <button type="button" onclick="window.print()" class="tc-btn-outline">In / Xuất PDF</button>
+                  </div>
+                <% } %>
+              </div>
             </td>
           </tr>
         <% }) %>
